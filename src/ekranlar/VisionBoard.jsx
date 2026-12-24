@@ -1,0 +1,232 @@
+// Vision board: hayal kartları ve yeni hayal ekleme.
+import { useEffect, useState } from 'react'
+import { KATEGORILER } from '../data/ornekVeri'
+import { durum, fotografKontrol, hayalEkle, hayalleriGetir, ilerleme } from '../lib/hayaller'
+import { Fotograf, Hata, IlerlemeCubugu, KATEGORI_SIMGE, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
+
+export default function VisionBoard({ git }) {
+  const [hayaller, setHayaller] = useState(null)
+  const [hata, setHata] = useState(null)
+  const [formAcik, setFormAcik] = useState(false)
+
+  async function yukle() {
+    try {
+      setHayaller(await hayalleriGetir())
+    } catch (e) {
+      setHata(e.message)
+    }
+  }
+  useEffect(() => {
+    yukle()
+  }, [])
+
+  if (hata) return <div className="pt-8"><Hata mesaj={hata} /></div>
+  if (!hayaller) return <Yukleniyor />
+
+  return (
+    <section className="pt-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold">Hayallerim</h1>
+          <p className="mt-1 text-emerald-100">
+            {hayaller.length === 0
+              ? 'Bu yıl gerçekleştirmek istediğin ilk hayali ekle.'
+              : 'Her biten adım ağacına bir süs takar.'}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setFormAcik(true)}
+          className="rounded-xl bg-red-600 px-5 py-3 font-semibold shadow-lg hover:bg-red-700"
+        >
+          + Yeni hayal
+        </button>
+      </div>
+
+      {formAcik && (
+        <YeniHayalFormu
+          kapat={() => setFormAcik(false)}
+          eklendi={(goal) => {
+            setFormAcik(false)
+            git('sorular', goal.id) // eklenir eklenmez sorulara geç
+          }}
+        />
+      )}
+
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {hayaller.map((g) => (
+          <HayalKarti key={g.id} goal={g} git={git} />
+        ))}
+        {hayaller.length === 0 && !formAcik && (
+          <button
+            type="button"
+            onClick={() => setFormAcik(true)}
+            className="flex min-h-56 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/30 text-emerald-100 hover:border-white/60"
+          >
+            <span className="text-4xl">🎁</span>
+            <span className="mt-2 font-medium">İlk hayalini ekle</span>
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function HayalKarti({ goal, git }) {
+  const d = durum(goal)
+  const { biten, toplam, yuzde } = ilerleme(goal)
+
+  const eylem = {
+    yeni: { metin: 'Soruları cevapla', ekran: 'sorular' },
+    yolda: { metin: 'Yol haritasına git', ekran: 'yol' },
+    bitti: { metin: 'Gerçek fotoğrafını ekle', ekran: 'yilsonu' },
+    gerceklesti: { metin: 'Hayal ve gerçek', ekran: 'yilsonu' },
+  }[d]
+
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl">
+      <div className="relative">
+        {d === 'gerceklesti' ? (
+          <div className="grid h-44 grid-cols-2">
+            <Fotograf url={goal.dream_photo_url} alt="Hayal" className="h-full w-full" />
+            <Fotograf url={goal.real_photo_url} alt="Gerçek" className="h-full w-full" />
+          </div>
+        ) : (
+          <Fotograf url={goal.dream_photo_url} alt={goal.title} className="h-44 w-full" />
+        )}
+        {(d === 'bitti' || d === 'gerceklesti') && (
+          <span className="absolute left-3 top-3 rounded-full bg-altin px-2.5 py-1 text-xs font-bold text-slate-900">
+            ⭐ {d === 'gerceklesti' ? 'Gerçekleşti' : 'Adımlar bitti'}
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <KategoriEtiketi kategori={goal.category} />
+        <h2 className="text-lg font-bold leading-snug">{goal.title}</h2>
+        {d !== 'yeni' && (
+          <div>
+            <div className="mb-1 flex justify-between text-xs text-slate-600">
+              <span>{biten} / {toplam} adım</span>
+              <span>%{yuzde}</span>
+            </div>
+            <IlerlemeCubugu yuzde={yuzde} />
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => git(eylem.ekran, goal.id)}
+          className={`mt-auto rounded-lg px-4 py-2.5 text-sm font-semibold ${
+            d === 'yeni' ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-emerald-900 text-white hover:bg-emerald-800'
+          }`}
+        >
+          {eylem.metin} →
+        </button>
+      </div>
+    </article>
+  )
+}
+
+function YeniHayalFormu({ kapat, eklendi }) {
+  const [title, setTitle] = useState('')
+  const [category, setCategory] = useState('')
+  const [fotograf, setFotograf] = useState(null)
+  const [onizleme, setOnizleme] = useState(null)
+  const [hata, setHata] = useState(null)
+  const [bekliyor, setBekliyor] = useState(false)
+
+  function fotoSec(e) {
+    const dosya = e.target.files?.[0] ?? null
+    const sorun = fotografKontrol(dosya)
+    setHata(sorun)
+    if (sorun) {
+      e.target.value = ''
+      return
+    }
+    setFotograf(dosya)
+    setOnizleme(dosya ? URL.createObjectURL(dosya) : null)
+  }
+
+  async function gonder(e) {
+    e.preventDefault()
+    if (!category) return setHata('Bir kategori seç.')
+    setBekliyor(true)
+    setHata(null)
+    try {
+      eklendi(await hayalEkle({ title: title.trim(), category, fotograf }))
+    } catch (err) {
+      setHata(err.message)
+      setBekliyor(false)
+    }
+  }
+
+  return (
+    <form onSubmit={gonder} className="mt-6 rounded-2xl bg-white p-5 text-slate-900 shadow-xl">
+      <h2 className="text-xl font-bold">Yeni hayal</h2>
+
+      <label className="mt-4 block">
+        <span className="text-sm font-medium">Hayalin ne?</span>
+        <input
+          required
+          maxLength={120}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Örn. Japonya'ya gitmek"
+          className="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 text-base"
+        />
+      </label>
+
+      <fieldset className="mt-4">
+        <legend className="text-sm font-medium">Kategori</legend>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {Object.entries(KATEGORILER).map(([anahtar, ad]) => (
+            <label
+              key={anahtar}
+              className={`cursor-pointer rounded-xl border-2 p-3 text-center text-sm font-medium transition ${
+                category === anahtar ? 'border-red-600 bg-red-50' : 'border-slate-200 hover:border-slate-400'
+              }`}
+            >
+              <input
+                type="radio"
+                name="kategori"
+                value={anahtar}
+                checked={category === anahtar}
+                onChange={() => setCategory(anahtar)}
+                className="sr-only"
+              />
+              <span className="block text-2xl" aria-hidden>{KATEGORI_SIMGE[anahtar]}</span>
+              {ad}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label className="mt-4 block">
+        <span className="text-sm font-medium">Hayal fotoğrafı (isteğe bağlı)</span>
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={fotoSec}
+          className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-900 file:px-3 file:py-2 file:text-white"
+        />
+        <span className="mt-1 block text-xs text-slate-500">JPG, PNG veya WebP · en çok 5 MB</span>
+      </label>
+      {onizleme && <img src={onizleme} alt="Seçilen fotoğraf" className="mt-3 h-32 rounded-lg object-cover" />}
+
+      <div className="mt-4"><Hata mesaj={hata} /></div>
+
+      <div className="mt-4 flex gap-3">
+        <button
+          type="submit"
+          disabled={bekliyor}
+          className="rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+        >
+          {bekliyor ? 'Ekleniyor…' : 'Ekle ve sorulara geç'}
+        </button>
+        <button type="button" onClick={kapat} className="rounded-lg px-4 py-2.5 font-medium text-slate-700 hover:bg-slate-100">
+          Vazgeç
+        </button>
+      </div>
+    </form>
+  )
+}

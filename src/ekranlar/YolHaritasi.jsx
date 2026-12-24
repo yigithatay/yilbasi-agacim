@@ -1,0 +1,160 @@
+// Yol haritası: adımlar sırayla, her biri "Tamamladım" düğmesiyle.
+//
+// Ağaç (C) ve sürpriz kutusu için: bir adım tamamlanınca pencereye
+// 'adim-tamamlandi' olayı gönderilir. Dinlemek için:
+//   window.addEventListener('adim-tamamlandi', (e) => console.log(e.detail))
+// e.detail = { adim, goal, bitenSayisi, hedefBitti }
+import { useEffect, useState } from 'react'
+import SORULAR from '../data/sorular.json'
+import { adimIsaretle, gecikti, hayalGetir, ilerleme } from '../lib/hayaller'
+import { guzelTarih } from '../lib/tarih'
+import { Fotograf, GeriButonu, Hata, IlerlemeCubugu, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
+
+export default function YolHaritasi({ goalId, git }) {
+  const [goal, setGoal] = useState(null)
+  const [hata, setHata] = useState(null)
+  const [isleniyor, setIsleniyor] = useState(null) // id'si işlenen adım
+  const [kutlama, setKutlama] = useState(null)
+
+  useEffect(() => {
+    hayalGetir(goalId).then(setGoal).catch((e) => setHata(e.message))
+  }, [goalId])
+
+  if (hata && !goal) return <div className="pt-8"><Hata mesaj={hata} /></div>
+  if (!goal) return <Yukleniyor />
+
+  const yol = SORULAR.kategoriler[goal.category]?.yollar.find((y) => y.id === goal.chosen_option)
+  const { biten, toplam, yuzde } = ilerleme(goal)
+  const siradaki = goal.steps.find((s) => !s.done_at)
+  const hepsiBitti = toplam > 0 && biten === toplam
+
+  async function isaretle(adim, bitti) {
+    setIsleniyor(adim.id)
+    setHata(null)
+    try {
+      const yeni = await adimIsaretle(adim, bitti)
+      const steps = goal.steps.map((s) => (s.id === adim.id ? { ...s, ...yeni } : s))
+      const g = { ...goal, steps }
+      setGoal(g)
+      if (bitti) {
+        const bitenSayisi = steps.filter((s) => s.done_at).length
+        const hedefBitti = bitenSayisi === steps.length
+        setKutlama(hedefBitti ? 'Tüm adımlar bitti! Ağacına büyük süs takıldı ⭐' : 'Ağacına bir süs takıldı 🎄')
+        setTimeout(() => setKutlama(null), 2500)
+        window.dispatchEvent(new CustomEvent('adim-tamamlandi', { detail: { adim: yeni, goal: g, bitenSayisi, hedefBitti } }))
+      }
+    } catch (e) {
+      setHata(e.message)
+    } finally {
+      setIsleniyor(null)
+    }
+  }
+
+  return (
+    <section className="mx-auto max-w-2xl pt-8">
+      <div className="flex gap-4">
+        <Fotograf url={goal.dream_photo_url} alt={goal.title} className="h-24 w-24 shrink-0 rounded-2xl" />
+        <div className="min-w-0">
+          <KategoriEtiketi kategori={goal.category} />
+          <h1 className="mt-1 text-2xl font-bold">{goal.title}</h1>
+          {yol && <p className="text-emerald-100">Yol: {yol.baslik}</p>}
+        </div>
+      </div>
+
+      <div className="mt-5 rounded-2xl bg-white/10 p-4">
+        <div className="mb-2 flex justify-between text-sm">
+          <span>{biten} / {toplam} adım tamamlandı</span>
+          <span className="font-bold">%{yuzde}</span>
+        </div>
+        <div className="rounded-full bg-white/90 p-0.5"><IlerlemeCubugu yuzde={yuzde} /></div>
+        {goal.answers?.neden && (
+          <p className="mt-3 text-sm italic text-emerald-100">“{goal.answers.neden}”</p>
+        )}
+      </div>
+
+      {kutlama && (
+        <div role="status" className="fixed inset-x-0 bottom-6 z-20 mx-auto w-fit rounded-full bg-altin px-5 py-2 font-bold text-slate-900 shadow-xl">
+          {kutlama}
+        </div>
+      )}
+
+      <div className="mt-3"><Hata mesaj={hata} /></div>
+
+      <ol className="relative mt-6 space-y-3 border-l-2 border-white/20 pl-6">
+        {goal.steps.map((adim) => {
+          const bitti = !!adim.done_at
+          const sirada = siradaki?.id === adim.id
+          const gec = gecikti(adim)
+          return (
+            <li key={adim.id} className="relative">
+              <span
+                className={`absolute -left-[33px] top-4 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-emerald-950 ${
+                  bitti ? 'bg-red-500' : sirada ? 'bg-white' : 'bg-white/30'
+                }`}
+                aria-hidden
+              />
+              <div
+                className={`flex items-center gap-3 rounded-xl p-4 ${
+                  bitti ? 'bg-white/10 text-emerald-100' : 'bg-white text-slate-900 shadow-lg'
+                } ${sirada ? 'ring-2 ring-altin' : ''}`}
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-medium opacity-70">
+                    {adim.step_order}. adım · {guzelTarih(adim.due_date)}
+                    {gec && <span className="ml-2 rounded bg-red-100 px-1.5 py-0.5 text-red-800">Gecikti</span>}
+                  </p>
+                  <p className={`font-semibold ${bitti ? 'line-through decoration-2' : ''}`}>
+                    {adim.is_surprise && <span aria-label="Sürpriz görev">🎁 </span>}
+                    {adim.title}
+                  </p>
+                </div>
+                {bitti ? (
+                  <button
+                    type="button"
+                    disabled={isleniyor === adim.id}
+                    onClick={() => isaretle(adim, false)}
+                    className="shrink-0 rounded-lg px-3 py-2 text-xs font-medium text-emerald-100 hover:bg-white/10"
+                    title="Geri al"
+                  >
+                    ✓ Bitti · geri al
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isleniyor === adim.id}
+                    onClick={() => isaretle(adim, true)}
+                    className={`shrink-0 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60 ${
+                      sirada ? 'bg-red-600 text-white hover:bg-red-700' : 'border border-slate-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    {isleniyor === adim.id ? '…' : 'Tamamladım'}
+                  </button>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+
+      {hepsiBitti && (
+        <div className="mt-8 rounded-2xl bg-altin p-6 text-center text-slate-900 shadow-xl">
+          <p className="text-3xl">⭐</p>
+          <h2 className="mt-1 text-xl font-bold">Bütün adımları bitirdin!</h2>
+          <p className="mt-1">Gerçekleşmiş hâlinin fotoğrafını ekle, hayalinle yan yana dursun.</p>
+          <button
+            type="button"
+            onClick={() => git('yilsonu', goal.id)}
+            className="mt-4 rounded-xl bg-emerald-950 px-6 py-3 font-semibold text-white hover:bg-emerald-900"
+          >
+            Yıl sonu fotoğrafını ekle →
+          </button>
+        </div>
+      )}
+
+      <div className="flex flex-wrap gap-4">
+        <GeriButonu onClick={() => git('board')} />
+        <GeriButonu onClick={() => git('sorular', goal.id)}>Yolu değiştir</GeriButonu>
+      </div>
+    </section>
+  )
+}
