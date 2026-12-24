@@ -31,14 +31,15 @@ yukarıdaki komutları yaz. Tarayıcıda http://localhost:5173 açılır.
 
 ## Ekipe bağlantı noktaları
 
-- **Streak sayacı (B):** `src/bilesenler/UstMenu.jsx` içindeki yorumun yerine.
+- **Streak (B):** Hesap ve kayıt `src/lib/seri.js`, sayaç, takvim ve uyarı `src/bilesenler/StreakSayaci.jsx`.
 - **Ağaç ve sürpriz kutusu (C):** Adım tamamlanınca pencereye olay gider:
   ```js
   window.addEventListener('adim-tamamlandi', (e) => {
     const { adim, goal, bitenSayisi, hedefBitti } = e.detail
   })
   ```
-- **Demo modu (B):** `import { gunKaydir } from './lib/tarih'` → `gunKaydir(2)`.
+- **Demo modu (B):** `src/bilesenler/DemoModu.jsx`, sol alttaki düğme. "Bugün" gereken her yerde `new Date()` yerine
+  `lib/tarih` içindeki `simdi()` ya da `isoGun()` kullanın, yoksa demo o ekranı etkilemez.
 
 ## Vercel'e yayın
 

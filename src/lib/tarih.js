@@ -1,9 +1,36 @@
-// Uygulamanın "bugün"ü. B'nin demo modu tarihi ileri almak için
-// yalnızca gunKaydir() fonksiyonunu çağırması yeterli.
+import { useSyncExternalStore } from 'react'
+
+// Uygulamanın "bugün"ü. Demo modu tarihi gunKaydir() ile ileri alır.
+// Kayma yalnızca bellekte durur: sayfa yenilenince gerçek güne dönülür.
 let kayma = 0 // gün
+const dinleyenler = new Set() // tarih değişince haber verilecekler
 
 export function gunKaydir(gun) {
   kayma += gun
+  dinleyenler.forEach((haberVer) => haberVer())
+}
+
+export function gunSifirla() {
+  gunKaydir(-kayma)
+}
+
+export function demoGunSayisi() {
+  return kayma
+}
+
+function tarihiDinle(haberVer) {
+  dinleyenler.add(haberVer)
+  // Sekme gece boyunca açık kaldıysa, geri dönüldüğünde yeni günü fark et.
+  document.addEventListener('visibilitychange', haberVer)
+  return () => {
+    dinleyenler.delete(haberVer)
+    document.removeEventListener('visibilitychange', haberVer)
+  }
+}
+
+// Uygulamanın bugünü ('YYYY-MM-DD'). Gün değişince kullanan bileşen yeniden çizilir.
+export function useBugun() {
+  return useSyncExternalStore(tarihiDinle, () => isoGun())
 }
 
 export function simdi() {
