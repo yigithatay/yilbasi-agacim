@@ -1,0 +1,568 @@
+{
+  "_not": "Sorular ve yollar burada. 'anahtar' ve 'id' alanlarını değiştirmeyin, veritabanında saklanıyor. 'uygunsa': bu cevaplar verilirse seçenek 'Sana uygun' etiketi alır. 'plan': adımlar buradan üretilir (src/lib/adimUretici.js). hazirlik = başta bir kez yapılan küçük işler; seans = süre boyunca tekrarlanan küçük görev ({deger} sayı, {i} sıra no, {konu} sırayla konular listesinden); araHedefler = yolun belli bir oranında araya giren kilometre taşları; final = son adım (hedef günü).",
+  "ortak": [
+    {
+      "anahtar": "neden",
+      "soru": "Bu hayal senin için neden önemli?",
+      "tip": "metin",
+      "ipucu": "Bir cümle yeter. Zorlandığında bunu hatırlatacağız."
+    },
+    {
+      "anahtar": "ne_zaman",
+      "soru": "Ne zamana kadar gerçekleşsin?",
+      "tip": "tarih"
+    },
+    {
+      "anahtar": "haftada_gun",
+      "soru": "Haftada kaç gün ayırabilirsin?",
+      "tip": "sayi",
+      "en_az": 1,
+      "en_cok": 7
+    },
+    {
+      "anahtar": "denedin_mi",
+      "soru": "Daha önce denedin mi?",
+      "tip": "evethayir"
+    }
+  ],
+  "kategoriler": {
+    "spor": {
+      "sorular": [
+        {
+          "anahtar": "siklik",
+          "soru": "Şu an ne sıklıkla hareket ediyorsun?",
+          "tip": "secim",
+          "secenekler": [
+            {
+              "deger": "hic",
+              "etiket": "Neredeyse hiç"
+            },
+            {
+              "deger": "ara-sira",
+              "etiket": "Ara sıra"
+            },
+            {
+              "deger": "duzenli",
+              "etiket": "Haftada birkaç kez"
+            }
+          ]
+        },
+        {
+          "anahtar": "yer",
+          "soru": "Ev mi, salon mu?",
+          "tip": "secim",
+          "secenekler": [
+            {
+              "deger": "ev",
+              "etiket": "Ev / dışarısı"
+            },
+            {
+              "deger": "salon",
+              "etiket": "Spor salonu"
+            }
+          ]
+        }
+      ],
+      "yollar": [
+        {
+          "id": "yuruyusle-basla",
+          "baslik": "Yürüyüşle başla",
+          "aciklama": "Vücudu yormadan, her gün biraz daha fazla.",
+          "uygunsa": {
+            "siklik": "hic"
+          },
+          "plan": {
+            "hazirlik": [
+              "Rahat bir ayakkabı ve kıyafet hazırla",
+              "Evinin çevresinde 2-3 km'lik bir rota belirle"
+            ],
+            "seans": {
+              "sablon": "{deger} dakika tempolu yürü",
+              "baslangic": {
+                "anahtar": "siklik",
+                "degerler": {
+                  "hic": 10,
+                  "ara-sira": 20,
+                  "duzenli": 30
+                },
+                "varsayilan": 15
+              },
+              "bitis": 45,
+              "yuvarla": 5
+            },
+            "araHedefler": [
+              {
+                "oran": 0.35,
+                "baslik": "Yürüyüşün içine 3 kez 1 dakikalık hafif koşu ekle"
+              },
+              {
+                "oran": 0.7,
+                "baslik": "Yürüyüş süreni ve mesafeni not et, ilk günle karşılaştır"
+              }
+            ],
+            "final": "Hedefini dene ve kutla 🎉"
+          }
+        },
+        {
+          "id": "salon-programi",
+          "baslik": "Salon programı",
+          "aciklama": "Belirli bir program, ölçülebilir ilerleme.",
+          "uygunsa": {
+            "yer": "salon"
+          },
+          "plan": {
+            "hazirlik": [
+              "Yakındaki 2 salonun fiyatına bak",
+              "Üyeliğini başlat",
+              "Haftalık antrenman günlerini takvimine yaz"
+            ],
+            "seans": {
+              "sablon": "Salonda {deger} dakika çalış: {konu}",
+              "konular": [
+                "tüm vücut",
+                "bacak + karın",
+                "üst vücut",
+                "kardiyo + esneme"
+              ],
+              "baslangic": {
+                "anahtar": "siklik",
+                "degerler": {
+                  "hic": 30,
+                  "ara-sira": 40,
+                  "duzenli": 50
+                },
+                "varsayilan": 40
+              },
+              "bitis": 60,
+              "yuvarla": 5
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Ağırlıklarını ya da sürelerini bir kademe artır"
+              }
+            ],
+            "final": "Hedefini dene ve kutla 🎉"
+          }
+        },
+        {
+          "id": "takim-sporu",
+          "baslik": "Takım sporu",
+          "aciklama": "Arkadaşlarla oynarken farkında olmadan çalış.",
+          "uygunsa": {
+            "siklik": "duzenli"
+          },
+          "plan": {
+            "hazirlik": [
+              "Hangi sporu oynayacağını seç",
+              "Yakındaki bir takım, kulüp veya grup bul",
+              "Gruba yaz ve ilk antrenman gününü öğren"
+            ],
+            "seans": {
+              "sablon": "{i}. antrenmana katıl ({deger} dk)",
+              "baslangic": 60,
+              "bitis": 90,
+              "yuvarla": 15,
+              "haftalik": true
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Takımdan biriyle ekstra 20 dakika pas/şut çalış"
+              },
+              {
+                "oran": 0.8,
+                "baslik": "Bir maça veya turnuvaya katıl"
+              }
+            ],
+            "final": "Hedefini dene ve kutla 🎉"
+          }
+        }
+      ]
+    },
+    "egitim": {
+      "sorular": [
+        {
+          "anahtar": "seviye",
+          "soru": "Bu konuda seviyen ne?",
+          "tip": "secim",
+          "secenekler": [
+            {
+              "deger": "baslangic",
+              "etiket": "Yeni başlıyorum"
+            },
+            {
+              "deger": "orta",
+              "etiket": "Biraz biliyorum"
+            },
+            {
+              "deger": "ileri",
+              "etiket": "İyiyim, ilerlemek istiyorum"
+            }
+          ]
+        },
+        {
+          "anahtar": "ogrenme",
+          "soru": "Nasıl daha iyi öğreniyorsun?",
+          "tip": "secim",
+          "secenekler": [
+            {
+              "deger": "izleyerek",
+              "etiket": "İzleyerek / dinleyerek"
+            },
+            {
+              "deger": "proje",
+              "etiket": "Yaparak"
+            },
+            {
+              "deger": "grup",
+              "etiket": "Başkalarıyla birlikte"
+            }
+          ]
+        }
+      ],
+      "yollar": [
+        {
+          "id": "online-kurs",
+          "baslik": "Online kurs",
+          "aciklama": "Hazır bir müfredatı adım adım takip et.",
+          "uygunsa": {
+            "ogrenme": "izleyerek"
+          },
+          "plan": {
+            "hazirlik": [
+              "Konuyla ilgili 3 kursu karşılaştır",
+              "Birini seç ve kaydol"
+            ],
+            "seans": {
+              "sablon": "Kursun {i}. dersini bitir ve 1 cümlelik not al",
+              "baslangic": {
+                "anahtar": "seviye",
+                "degerler": {
+                  "baslangic": 20,
+                  "orta": 30,
+                  "ileri": 40
+                },
+                "varsayilan": 25
+              },
+              "bitis": 45,
+              "yuvarla": 5
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Şimdiye kadar öğrendiklerinle küçük bir alıştırma yap"
+              }
+            ],
+            "final": "Kursu bitir, öğrendiğinle küçük bir şey yap 🎉"
+          }
+        },
+        {
+          "id": "proje-yaparak",
+          "baslik": "Proje yaparak",
+          "aciklama": "Önce hedefi koy, gerektikçe öğren.",
+          "uygunsa": {
+            "ogrenme": "proje"
+          },
+          "plan": {
+            "hazirlik": [
+              "Ne yapmak istediğini bir paragrafla yaz",
+              "Gereken konuları listele"
+            ],
+            "seans": {
+              "sablon": "Projende {deger} dakika çalış: {konu}",
+              "konular": [
+                "bir sonraki küçük parçayı yap",
+                "takıldığın yeri araştır",
+                "yaptığını dene, hataları düzelt"
+              ],
+              "baslangic": {
+                "anahtar": "seviye",
+                "degerler": {
+                  "baslangic": 20,
+                  "orta": 30,
+                  "ileri": 45
+                },
+                "varsayilan": 30
+              },
+              "bitis": 60,
+              "yuvarla": 5
+            },
+            "araHedefler": [
+              {
+                "oran": 0.3,
+                "baslik": "İlk çalışan parçayı birine göster"
+              },
+              {
+                "oran": 0.65,
+                "baslik": "Projenin yarısını tamamladığını kontrol et, listeni güncelle"
+              }
+            ],
+            "final": "Projeyi bitir ve paylaş 🎉"
+          }
+        },
+        {
+          "id": "calisma-grubu",
+          "baslik": "Çalışma grubu",
+          "aciklama": "Birlikte çalışan bırakmaz.",
+          "uygunsa": {
+            "ogrenme": "grup"
+          },
+          "plan": {
+            "hazirlik": [
+              "Aynı hedefi olan 2 kişi bul",
+              "Haftalık buluşma saatini belirleyin"
+            ],
+            "seans": {
+              "sablon": "Grupla {i}. buluşmayı yap ({deger} dk)",
+              "baslangic": 45,
+              "bitis": 90,
+              "yuvarla": 15,
+              "haftalik": true
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Birbirinize 5 soruluk mini sınav hazırlayın"
+              }
+            ],
+            "final": "Grupla birlikte hedefi tamamla 🎉"
+          }
+        }
+      ]
+    },
+    "para": {
+      "sorular": [
+        {
+          "anahtar": "hedef_tutar",
+          "soru": "Hedef tutar ne kadar? (TL)",
+          "tip": "sayi",
+          "en_az": 1
+        },
+        {
+          "anahtar": "duzenli_gelir",
+          "soru": "Düzenli bir gelirin var mı?",
+          "tip": "evethayir"
+        }
+      ],
+      "yollar": [
+        {
+          "id": "aylik-sabit",
+          "baslik": "Aylık sabit birikim",
+          "aciklama": "Her ay aynı tutar, otomatik.",
+          "uygunsa": {
+            "duzenli_gelir": true
+          },
+          "plan": {
+            "hazirlik": [
+              "Aylık ne kadar ayırabileceğini hesapla",
+              "Ayrı bir birikim hesabı veya kumbara belirle"
+            ],
+            "seans": {
+              "sablon": "Birikimine ₺{deger} ekle",
+              "toplam": "hedef_tutar",
+              "dagit": "esit",
+              "haftalik": true,
+              "varsayilanToplam": 10000
+            },
+            "araHedefler": [
+              {
+                "oran": 0.25,
+                "baslik": "Otomatik talimat kur, unutsan da birikim devam etsin"
+              },
+              {
+                "oran": 0.5,
+                "baslik": "Hedefin yarısına ulaştın mı kontrol et"
+              }
+            ],
+            "final": "Hedef tutara ulaş 🎉"
+          }
+        },
+        {
+          "id": "haftalik-artan",
+          "baslik": "Haftalık artan birikim",
+          "aciklama": "Küçük başla, her hafta biraz artır.",
+          "plan": {
+            "hazirlik": [
+              "Birikim kumbarası veya hesabı belirle"
+            ],
+            "seans": {
+              "sablon": "₺{deger} biriktir",
+              "toplam": "hedef_tutar",
+              "dagit": "artan",
+              "haftalik": true,
+              "varsayilanToplam": 10000
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Hedefin yarısına ulaştın mı kontrol et"
+              }
+            ],
+            "final": "Hedef tutara ulaş 🎉"
+          }
+        },
+        {
+          "id": "ek-gelir",
+          "baslik": "Ek gelir",
+          "aciklama": "Biriktirmek yerine yeni gelir yarat.",
+          "uygunsa": {
+            "duzenli_gelir": false
+          },
+          "plan": {
+            "hazirlik": [
+              "Yapabileceğin 3 ek iş fikri yaz",
+              "Birini seç, ilk müşteriyi/işi nerede bulacağını yaz"
+            ],
+            "seans": {
+              "sablon": "Ek işin için {deger} dakika çalış: {konu}",
+              "konular": [
+                "iş ara / teklif ver",
+                "işi yap",
+                "kazancını kumbaraya at"
+              ],
+              "baslangic": 45,
+              "bitis": 90,
+              "yuvarla": 15
+            },
+            "araHedefler": [
+              {
+                "oran": 0.3,
+                "baslik": "İlk ek gelirini kumbaraya koy"
+              },
+              {
+                "oran": 0.6,
+                "baslik": "Hedefin yarısına ulaştın mı kontrol et"
+              }
+            ],
+            "final": "Hedef tutara ulaş 🎉"
+          }
+        }
+      ]
+    },
+    "seyahat": {
+      "sorular": [
+        {
+          "anahtar": "butce_gerekli",
+          "soru": "Bunun için bütçe gerekiyor mu?",
+          "tip": "evethayir"
+        },
+        {
+          "anahtar": "tek_mi",
+          "soru": "Tek mi, birlikte mi?",
+          "tip": "secim",
+          "secenekler": [
+            {
+              "deger": "tek",
+              "etiket": "Tek başıma"
+            },
+            {
+              "deger": "birlikte",
+              "etiket": "Birileriyle"
+            }
+          ]
+        }
+      ],
+      "yollar": [
+        {
+          "id": "once-planla",
+          "baslik": "Önce planla",
+          "aciklama": "Ne, nerede, nasıl: önce kâğıt üzerinde.",
+          "uygunsa": {
+            "tek_mi": "birlikte"
+          },
+          "plan": {
+            "hazirlik": [
+              "Gitmek/yapmak istediklerini listele",
+              "Tarihleri belirle"
+            ],
+            "seans": {
+              "sablon": "15 dakika planla: {konu}",
+              "konular": [
+                "ulaşım seçeneklerine bak",
+                "konaklama/yer seçeneklerine bak",
+                "yapılacaklar listesine 3 şey ekle",
+                "kaba bütçeyi güncelle",
+                "gereken belgeleri/eşyaları kontrol et"
+              ],
+              "haftalik": true
+            },
+            "araHedefler": [
+              {
+                "oran": 0.6,
+                "baslik": "Rezervasyonları/kayıtları yap"
+              }
+            ],
+            "final": "Yola çık / başla 🎉"
+          }
+        },
+        {
+          "id": "once-biriktir",
+          "baslik": "Önce biriktir",
+          "aciklama": "Para hazır olunca gerisi kolay.",
+          "uygunsa": {
+            "butce_gerekli": true
+          },
+          "plan": {
+            "hazirlik": [
+              "Hedef bütçeyi yaz",
+              "Ayrı bir birikim hesabı veya kumbara aç"
+            ],
+            "seans": {
+              "sablon": "Kumbarana para ayır ve 10 dakika {konu}",
+              "konular": [
+                "fiyatları izle",
+                "gideceğin yeri araştır",
+                "birkaç yerel kelime öğren"
+              ],
+              "haftalik": true
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Bütçenin yarısına ulaştın mı kontrol et"
+              },
+              {
+                "oran": 0.85,
+                "baslik": "Biletini/kaydını al"
+              }
+            ],
+            "final": "Hayalini gerçekleştir 🎉"
+          }
+        },
+        {
+          "id": "kucuk-deneme",
+          "baslik": "Küçük denemeyle başla",
+          "aciklama": "Büyüğünden önce küçük bir tadımlık.",
+          "uygunsa": {
+            "butce_gerekli": false
+          },
+          "plan": {
+            "hazirlik": [
+              "Yakında yapılabilecek küçük bir versiyon bul"
+            ],
+            "seans": {
+              "sablon": "{deger} dakika ayır: {konu}",
+              "konular": [
+                "küçük denemeyi planla",
+                "küçük denemeyi yap",
+                "neyi sevdiğini not al",
+                "büyük plan için 1 şey araştır"
+              ],
+              "baslangic": 30,
+              "bitis": 60,
+              "yuvarla": 15
+            },
+            "araHedefler": [
+              {
+                "oran": 0.5,
+                "baslik": "Büyük planın ilk somut adımını at"
+              }
+            ],
+            "final": "Hayalini gerçekleştir 🎉"
+          }
+        }
+      ]
+    }
+  }
+}

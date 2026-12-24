@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cam: #0b3d2e;
+  --color-altin: #f2c14e;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
