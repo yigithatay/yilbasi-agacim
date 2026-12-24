@@ -5,8 +5,11 @@ import SoruSihirbazi from './ekranlar/SoruSihirbazi'
 import YolHaritasi from './ekranlar/YolHaritasi'
 import YilSonu from './ekranlar/YilSonu'
 import UstMenu from './bilesenler/UstMenu'
+import DemoModu from './bilesenler/DemoModu'
+import { useBugun } from './lib/tarih'
 
 export default function App() {
+  useBugun() // gün değişince ekranlar yeniden çizilsin (ör. "Gecikti" etiketi)
   // { ad: 'board' } | { ad: 'sorular', goalId } | { ad: 'yol', goalId } | { ad: 'yilsonu', goalId }
   const [ekran, setEkran] = useState({ ad: 'board' })
   const git = (ad, goalId) => {
@@ -23,6 +26,7 @@ export default function App() {
         {ekran.ad === 'yol' && <YolHaritasi goalId={ekran.goalId} git={git} />}
         {ekran.ad === 'yilsonu' && <YilSonu goalId={ekran.goalId} git={git} />}
       </main>
+      <DemoModu />
     </div>
   )
 }
