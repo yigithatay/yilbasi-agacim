@@ -1,19 +1,24 @@
 // Kayıt ve giriş ekranı. Renk ve yazı tipi için yalnızca className'leri değiştirmek yeterli.
 import { useState } from 'react'
+import ProfilAlanlari from '../bilesenler/ProfilAlanlari'
+import { BOS_PROFIL } from '../lib/profil'
 import { girisYap, kayitOl } from './oturum'
+import { SIFRE_KURALLARI, sifreUygun } from './sifre'
 
 export default function GirisEkrani() {
   const [yeniHesap, setYeniHesap] = useState(false)
   const [email, setEmail] = useState('')
   const [sifre, setSifre] = useState('')
+  const [profil, setProfil] = useState(BOS_PROFIL)
   const [mesaj, setMesaj] = useState(null)
   const [bekliyor, setBekliyor] = useState(false)
 
   async function gonder(e) {
     e.preventDefault() // tarayıcının sayfayı yenilemesini engeller
+    if (yeniHesap && !sifreUygun(sifre)) return setMesaj('Şifren listedeki kuralların hepsine uymalı.')
     setBekliyor(true)
     setMesaj(null)
-    const sonuc = yeniHesap ? await kayitOl(email, sifre) : await girisYap(email, sifre)
+    const sonuc = yeniHesap ? await kayitOl(email, sifre, profil) : await girisYap(email, sifre)
     // Başarılıysa yönlendirmeye gerek yok: GirisKapisi oturumu görüp uygulamayı açar.
     setMesaj(sonuc)
     setBekliyor(false)
@@ -28,6 +33,8 @@ export default function GirisEkrani() {
         </p>
 
         <form onSubmit={gonder} className="mt-6 space-y-4">
+          {yeniHesap && <ProfilAlanlari deger={profil} degistir={setProfil} />}
+
           <label className="block">
             <span className="text-sm font-medium">E-posta</span>
             <input
@@ -48,13 +55,13 @@ export default function GirisEkrani() {
               name="password"
               autoComplete={yeniHesap ? 'new-password' : 'current-password'}
               required
-              minLength={yeniHesap ? 8 : undefined}
+              aria-describedby={yeniHesap ? 'sifre-kurallari' : undefined}
               value={sifre}
               onChange={(e) => setSifre(e.target.value)}
               className="mt-1 w-full rounded-lg border border-slate-400 px-3 py-2 text-base"
             />
-            {yeniHesap && <span className="mt-1 block text-sm text-slate-600">En az 8 karakter</span>}
           </label>
+          {yeniHesap && <SifreKurallari sifre={sifre} />}
 
           {mesaj && (
             <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
@@ -83,5 +90,23 @@ export default function GirisEkrani() {
         </button>
       </div>
     </main>
+  )
+}
+
+// Şifre yazıldıkça karşılanan kurallar işaretlenir.
+function SifreKurallari({ sifre }) {
+  return (
+    <ul id="sifre-kurallari" className="-mt-2 space-y-0.5 text-sm">
+      {SIFRE_KURALLARI.map(({ ad, uyar }) => {
+        const tamam = uyar(sifre)
+        return (
+          <li key={ad} className={tamam ? 'font-medium text-emerald-800' : 'text-slate-600'}>
+            <span aria-hidden className="inline-block w-5">{tamam ? '✓' : '○'}</span>
+            {ad}
+            {tamam && <span className="sr-only">, tamam</span>}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
