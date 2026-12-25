@@ -1,0 +1,40 @@
+{
+  "_not": "Hediye kutusundan çıkan küçük sürpriz görevler. Her 3 tamamlanan adımda bir kutu açılır; kategoriye ait listeden ve 'genel' listesinden rastgele, daha önce çıkmamış bir görev seçilir. İstediğiniz kadar ekleyebilirsiniz.",
+  "genel": [
+    "Hayalinin neden önemli olduğunu bir cümleyle yaz ve telefonuna duvar kâğıdı yap",
+    "Şimdiye kadarki ilerlemeni bir arkadaşına anlat",
+    "Kendine küçük bir ödül ver: sevdiğin bir şarkıyı aç ve 3 dakika dans et",
+    "Hayalinle ilgili ilham veren bir fotoğraf bul ve kaydet",
+    "Yarın için tek bir küçük hedef belirle ve not al",
+    "Bu hafta seni en çok zorlayan şeyi yaz, yanına bir çözüm fikri ekle",
+    "5 dakika telefonsuz otur ve hayal gerçekleştiğinde nasıl hissedeceğini düşün"
+  ],
+  "spor": [
+    "Bugün asansör yerine merdiven kullan",
+    "1 bardak fazladan su iç",
+    "5 dakika esneme hareketi yap",
+    "Sevdiğin bir şarkı boyunca yerinde koş",
+    "Bir sporcunun antrenman videosunu izle, 1 hareket öğren"
+  ],
+  "egitim": [
+    "Bu konuda bir terimi öğren ve birine anlat",
+    "10 dakikalık bir video izle, 3 madde not al",
+    "Öğrendiğin bir şeyi 1 paragrafla kendi cümlelerinle yaz",
+    "Bu alanda çalışan birini sosyal medyada takip et",
+    "Çalışma masanı 5 dakikada toparla"
+  ],
+  "para": [
+    "Bugün bir harcamandan vazgeç, parasını kumbaraya at",
+    "Son bir haftanın harcamalarını yaz, en büyük kalemi bul",
+    "Bozuk paralarını topla ve say",
+    "Kullanmadığın bir aboneliği kontrol et",
+    "Birikim hedefini büyük harflerle yazıp görebileceğin bir yere as"
+  ],
+  "seyahat": [
+    "Gideceğin yerin dilinde 3 kelime öğren",
+    "Oranın meşhur bir yemeğini araştır",
+    "Gideceğin yerle ilgili kısa bir video izle",
+    "Gitmek istediğin 3 yeri haritada işaretle",
+    "Oranın bir şarkısını dinle"
+  ]
+}

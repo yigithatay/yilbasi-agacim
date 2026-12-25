@@ -6,7 +6,8 @@
 // e.detail = { adim, goal, bitenSayisi, hedefBitti }
 import { useEffect, useState } from 'react'
 import SORULAR from '../data/sorular.json'
-import { adimIsaretle, gecikti, hayalGetir, ilerleme } from '../lib/hayaller'
+import { adimIsaretle, asilAdimlar, gecikti, hayalGetir, ilerleme, kutuDurumu } from '../lib/hayaller'
+import SurprizKutusu from '../bilesenler/SurprizKutusu'
 import { guzelTarih } from '../lib/tarih'
 import { Fotograf, GeriButonu, Hata, IlerlemeCubugu, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
@@ -25,7 +26,9 @@ export default function YolHaritasi({ goalId, git }) {
 
   const yol = SORULAR.kategoriler[goal.category]?.yollar.find((y) => y.id === goal.chosen_option)
   const { biten, toplam, yuzde } = ilerleme(goal)
-  const siradaki = goal.steps.find((s) => !s.done_at)
+  const asil = asilAdimlar(goal)
+  const surprizler = goal.steps.filter((s) => s.is_surprise)
+  const siradaki = asil.find((s) => !s.done_at)
   const hepsiBitti = toplam > 0 && biten === toplam
 
   async function isaretle(adim, bitti) {
@@ -37,9 +40,18 @@ export default function YolHaritasi({ goalId, git }) {
       const g = { ...goal, steps }
       setGoal(g)
       if (bitti) {
-        const bitenSayisi = steps.filter((s) => s.done_at).length
-        const hedefBitti = bitenSayisi === steps.length
-        setKutlama(hedefBitti ? 'Tüm adımlar bitti! Ağacına büyük süs takıldı ⭐' : 'Ağacına bir süs takıldı 🎄')
+        const asilYeni = asilAdimlar(g)
+        const bitenSayisi = asilYeni.filter((s) => s.done_at).length
+        const hedefBitti = !adim.is_surprise && bitenSayisi === asilYeni.length
+        setKutlama(
+          adim.is_surprise
+            ? 'Sürpriz görev tamam! 🎁'
+            : hedefBitti
+              ? 'Tüm adımlar bitti! Ağacına büyük süs takıldı ⭐'
+              : kutuDurumu(g).hazir
+                ? 'Hediye kutun açılmaya hazır! 🎁'
+                : 'Ağacına bir süs takıldı 🎄',
+        )
         setTimeout(() => setKutlama(null), 2500)
         window.dispatchEvent(new CustomEvent('adim-tamamlandi', { detail: { adim: yeni, goal: g, bitenSayisi, hedefBitti } }))
       }
@@ -80,8 +92,39 @@ export default function YolHaritasi({ goalId, git }) {
 
       <div className="mt-3"><Hata mesaj={hata} /></div>
 
+      <SurprizKutusu goal={goal} eklendi={(adim) => setGoal((g) => ({ ...g, steps: [...g.steps, adim] }))} />
+
+      {surprizler.length > 0 && (
+        <div className="mt-4 rounded-2xl border-2 border-dashed border-altin/50 p-4">
+          <h2 className="mb-3 font-bold text-altin">🎁 Sürpriz görevlerin</h2>
+          <ul className="space-y-2">
+            {surprizler.map((adim) => {
+              const bitti = !!adim.done_at
+              return (
+                <li
+                  key={adim.id}
+                  className={`flex items-center gap-3 rounded-xl p-3 ${bitti ? 'bg-white/10 text-emerald-100' : 'bg-white text-slate-900'}`}
+                >
+                  <p className={`min-w-0 flex-1 text-sm font-semibold ${bitti ? 'line-through' : ''}`}>{adim.title}</p>
+                  <button
+                    type="button"
+                    disabled={isleniyor === adim.id}
+                    onClick={() => isaretle(adim, !bitti)}
+                    className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-60 ${
+                      bitti ? 'text-emerald-100 hover:bg-white/10' : 'bg-altin text-slate-900 hover:brightness-95'
+                    }`}
+                  >
+                    {bitti ? '✓ Bitti · geri al' : 'Tamamladım'}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
+
       <ol className="relative mt-6 space-y-3 border-l-2 border-white/20 pl-6">
-        {goal.steps.map((adim) => {
+        {asil.map((adim) => {
           const bitti = !!adim.done_at
           const sirada = siradaki?.id === adim.id
           const gec = gecikti(adim)

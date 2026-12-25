@@ -7,7 +7,7 @@
 //    Veritabanı hazır olmadan ekranları denemek için.
 import * as ornek from '../data/ornekVeri'
 import { fotografHazirla } from './foto'
-import { isoGun, simdi } from './tarih'
+import { gunEkle, isoGun, simdi } from './tarih'
 
 export const ORNEK_MOD = import.meta.env.MODE === 'ornek' // "npm run ornek" bu modu açar
 
@@ -233,9 +233,15 @@ export async function gercekFotografSil(goal) {
 
 // ---- Yardımcılar (ekranlar için) ---------------------------------------------
 
+// İlerleme yalnız yolun asıl adımlarını sayar; sürpriz görevler ayrı tutulur.
+export function asilAdimlar(goal) {
+  return (goal.steps ?? []).filter((s) => !s.is_surprise)
+}
+
 export function ilerleme(goal) {
-  const toplam = goal.steps?.length ?? 0
-  const biten = goal.steps?.filter((s) => s.done_at).length ?? 0
+  const asil = asilAdimlar(goal)
+  const toplam = asil.length
+  const biten = asil.filter((s) => s.done_at).length
   return { toplam, biten, yuzde: toplam ? Math.round((biten / toplam) * 100) : 0 }
 }
 
@@ -245,6 +251,42 @@ export function durum(goal) {
   if (goal.real_photo) return 'gerceklesti'
   const { toplam, biten } = ilerleme(goal)
   return biten === toplam ? 'bitti' : 'yolda'
+}
+
+// ---- Sürpriz kutusu ---------------------------------------------------------
+export const KUTU_ADIM = 3 // her 3 tamamlanan adımda bir kutu
+
+// { biten, acilan, hazir: açılmayı bekleyen kutu var mı, kalan: sonraki kutuya kaç adım }
+export function kutuDurumu(goal) {
+  const { biten } = ilerleme(goal)
+  const acilan = (goal.steps ?? []).filter((s) => s.is_surprise).length
+  // Sıradaki kutu, (açılan kutu + 1) × 3 adım bitince açılır
+  const hedef = (acilan + 1) * KUTU_ADIM
+  const hazir = biten >= hedef
+  const kalan = Math.max(0, hedef - biten)
+  const dolu = Math.max(0, KUTU_ADIM - kalan) // sıradaki kutunun kaç adımı doldu
+  return { biten, acilan, hazir, kalan, dolu }
+}
+
+// Kutudan çıkan görevi sürpriz adım olarak ekler (yarına tarihli). Eklenen adımı döndürür.
+export async function surprizEkle(goal, title) {
+  const sonSira = Math.max(0, ...(goal.steps ?? []).map((s) => s.step_order))
+  const yeni = {
+    goal_id: goal.id,
+    step_order: sonSira + 1,
+    title: title.slice(0, 200),
+    due_date: gunEkle(isoGun(), 1),
+    done_at: null,
+    is_surprise: true,
+  }
+  if (ORNEK_MOD) {
+    const adim = { ...yeni, id: crypto.randomUUID(), user_id: 'ornek' }
+    bellek.steps.push(adim)
+    return { ...adim }
+  }
+  const { data, error } = await (await sb()).from('steps').insert(yeni).select().single()
+  hataVer(error)
+  return data
 }
 
 export function gecikti(adim) {
