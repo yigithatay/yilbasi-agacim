@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import SORULAR from '../data/sorular.json'
 import { hayalGetir, yolSec } from '../lib/hayaller'
-import { gunEkle, isoGun } from '../lib/tarih'
+import { adimlariUret } from '../lib/adimUretici'
+import { gunEkle, guzelTarih, isoGun } from '../lib/tarih'
 import { GeriButonu, Hata, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
 export default function SoruSihirbazi({ goalId, git }) {
@@ -76,8 +77,11 @@ function SoruKarti({ soru, no, toplam, deger, ileri, geri }) {
     ileri(soru.tip === 'sayi' ? Number(v) : v)
   }
 
-  // Seçim ve evet/hayır sorularında tıklayınca hemen sonraki soruya geçilir.
-  const hemenSec = (deger) => ileri(deger)
+  // Seçenekli sorularda tıklayınca seçilir, "Devam" ile geçilir.
+  const hemenSec = (deger) => {
+    setV(deger)
+    setHata(null)
+  }
 
   return (
     <form onSubmit={gonder} className="mt-6 rounded-2xl bg-white p-6 text-slate-900 shadow-xl">
@@ -192,11 +196,9 @@ function SoruKarti({ soru, no, toplam, deger, ileri, geri }) {
         ) : (
           <span />
         )}
-        {['metin', 'tarih'].includes(soru.tip) || (soru.tip === 'sayi' && soru.en_cok !== 7) ? (
-          <button type="submit" className="rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white hover:bg-red-700">
-            Devam →
-          </button>
-        ) : null}
+        <button type="submit" className="rounded-lg bg-red-600 px-5 py-2.5 font-semibold text-white hover:bg-red-700">
+          {no === toplam ? 'Yolları göster →' : 'Devam →'}
+        </button>
       </div>
     </form>
   )
@@ -228,12 +230,14 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
   const [bekliyor, setBekliyor] = useState(false)
   const [hata, setHata] = useState(null)
 
+  // Her yolun adımları cevaplara göre üretilir (süre × haftada kaç gün)
+  const uretilen = Object.fromEntries(yollar.map((y) => [y.id, adimlariUret(y.plan, cevaplar)]))
+
   async function onayla() {
-    const yol = yollar.find((y) => y.id === secilen)
     setBekliyor(true)
     setHata(null)
     try {
-      await yolSec(goal, cevaplar, yol.id, yol.adimlar)
+      await yolSec(goal, cevaplar, secilen, uretilen[secilen])
       git('yol', goal.id)
     } catch (e) {
       setHata(e.message)
@@ -244,7 +248,10 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
   return (
     <div className="mt-6">
       <h2 className="text-xl font-bold">Sana 3 yol hazırladık</h2>
-      <p className="mt-1 text-emerald-100">Birini seç, adımlar ve tarihleri cevaplarına göre ayarlanacak.</p>
+      <p className="mt-1 text-emerald-100">
+        Adımlar {cevaplar.ne_zaman ? `${guzelTarih(cevaplar.ne_zaman)} tarihine kadar` : '3 ay boyunca'}, haftada{' '}
+        {cevaplar.haftada_gun} gün çalışacağın şekilde küçük parçalara bölündü.
+      </p>
       {goal.chosen_option && (
         <p className="mt-2 rounded-lg bg-altin/20 px-3 py-2 text-sm text-altin">
           Bu hayalin zaten bir yolu var. Yeni yol seçersen eski adımlar silinir.
@@ -279,12 +286,15 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
                 onClick={() => setAcik(acik === yol.id ? null : yol.id)}
                 className="mt-3 text-sm font-medium text-emerald-800 underline"
               >
-                {acik === yol.id ? 'Adımları gizle' : `${yol.adimlar.length} adımı gör`}
+                {acik === yol.id ? 'Adımları gizle' : `${uretilen[yol.id].length} küçük adımı gör`}
               </button>
               {acik === yol.id && (
-                <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-700">
-                  {yol.adimlar.map((a) => (
-                    <li key={a}>{a}</li>
+                <ol className="mt-2 max-h-64 space-y-1 overflow-y-auto pr-2 text-sm text-slate-700">
+                  {uretilen[yol.id].map((a, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="w-20 shrink-0 text-xs leading-5 text-slate-500">{guzelTarih(a.due_date).replace(/ \d{4}$/, '')}</span>
+                      <span>{a.title}</span>
+                    </li>
                   ))}
                 </ol>
               )}

@@ -6,7 +6,7 @@
 //  - Örnek mod ("npm run ornek"): src/data/ornekVeri.js'teki verilerle, bellekte çalışır.
 //    Veritabanı hazır olmadan ekranları denemek için.
 import * as ornek from '../data/ornekVeri'
-import { adimTarihleri, isoGun, simdi } from './tarih'
+import { isoGun, simdi } from './tarih'
 
 export const ORNEK_MOD = import.meta.env.MODE === 'ornek' // "npm run ornek" bu modu açar
 
@@ -149,15 +149,14 @@ export async function hayalSil(goal) {
   hataVer(error)
 }
 
-// Cevapları ve seçilen yolu kaydeder, yolun adımlarını tarihleriyle oluşturur.
-// adimBasliklari: seçilen yolun adım metinleri (sorular.json'dan)
-export async function yolSec(goal, answers, secenekId, adimBasliklari) {
-  const tarihler = adimTarihleri(adimBasliklari.length, answers.ne_zaman, answers.haftada_gun)
-  const yeniAdimlar = adimBasliklari.map((title, i) => ({
+// Cevapları ve seçilen yolu kaydeder, adımları oluşturur.
+// adimlar: adimlariUret()'in döndürdüğü [{ title, due_date }]
+export async function yolSec(goal, answers, secenekId, adimlar) {
+  const yeniAdimlar = adimlar.map(({ title, due_date }, i) => ({
     goal_id: goal.id,
     step_order: i + 1,
-    title,
-    due_date: tarihler[i],
+    title: title.slice(0, 200), // veritabanı sınırı
+    due_date,
     done_at: null,
     is_surprise: false,
   }))
