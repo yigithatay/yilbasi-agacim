@@ -103,7 +103,7 @@ function HayalKarti({ goal, git, silindi }) {
   }[d]
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl">
+    <article className="kar-ust relative flex flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl">
       {soruyor && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white p-6 text-center">
           <p className="text-3xl" aria-hidden>🗑️</p>

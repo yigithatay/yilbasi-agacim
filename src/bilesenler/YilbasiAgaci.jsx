@@ -19,11 +19,28 @@ const SUSLER = [
   { x: 120, y: 70, renk: '#ef4444' },
 ]
 
+// Ağaca sarılı ışık zincirleri: [başlangıç, eğri noktası, bitiş]
+const ZINCIRLER = [
+  [[84, 104], [120, 124], [156, 104]],
+  [[64, 160], [120, 188], [176, 160]],
+  [[52, 222], [120, 254], [188, 222]],
+]
+const ISIK_RENK = ['#fde047', '#f87171', '#60a5fa', '#4ade80', '#f0abfc']
+
+// Eğri üzerinde eşit aralıklı noktalar
+function noktalar([[x0, y0], [cx, cy], [x1, y1]], adet) {
+  return Array.from({ length: adet }, (_, i) => {
+    const t = (i + 0.5) / adet
+    const u = 1 - t
+    return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1]
+  })
+}
+
 export default function YilbasiAgaci({ hayaller }) {
   const { biten, toplam, sus, yildiz } = agacDurumu(hayaller)
 
   return (
-    <div className="mt-6 flex items-center gap-4 rounded-2xl bg-white/10 p-4 sm:gap-8 sm:px-8">
+    <div className="kar-ust relative mt-6 flex items-center gap-4 rounded-2xl bg-white/10 p-4 sm:gap-8 sm:px-8">
       <svg
         viewBox="0 0 240 284"
         role="img"
@@ -36,6 +53,24 @@ export default function YilbasiAgaci({ hayaller }) {
           <path d="M120 84 L194 182 H46 Z" fill="#16a34a" stroke="#16a34a" />
           <path d="M120 42 L172 118 H68 Z" fill="#22b35a" stroke="#22b35a" />
         </g>
+
+        {/* Işık zincirleri */}
+        {ZINCIRLER.map((z, zi) => (
+          <g key={zi}>
+            <path d={`M${z[0]} Q${z[1]} ${z[2]}`} stroke="#14532d" strokeWidth="1.5" fill="none" />
+            {noktalar(z, 6 + zi * 2).map(([x, y], i) => (
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r="3"
+                fill={ISIK_RENK[(i + zi) % ISIK_RENK.length]}
+                className="agac-isik"
+                style={{ animationDelay: `${((i + zi) % 4) * 0.4}s`, filter: 'drop-shadow(0 0 3px currentColor)' }}
+              />
+            ))}
+          </g>
+        ))}
 
         {SUSLER.map(({ x, y, renk }, i) =>
           i < sus ? (

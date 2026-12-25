@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import SORULAR from '../data/sorular.json'
 import { adimIsaretle, asilAdimlar, gecikti, hayalGetir, ilerleme, kutuDurumu } from '../lib/hayaller'
 import SurprizKutusu from '../bilesenler/SurprizKutusu'
+import { ozelYolBaslik } from '../lib/hayalBul'
 import { guzelTarih } from '../lib/tarih'
 import { Fotograf, GeriButonu, Hata, IlerlemeCubugu, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
@@ -24,7 +25,9 @@ export default function YolHaritasi({ goalId, git }) {
   if (hata && !goal) return <div className="pt-8"><Hata mesaj={hata} /></div>
   if (!goal) return <Yukleniyor />
 
-  const yol = SORULAR.kategoriler[goal.category]?.yollar.find((y) => y.id === goal.chosen_option)
+  const yolAdi =
+    SORULAR.kategoriler[goal.category]?.yollar.find((y) => y.id === goal.chosen_option)?.baslik ??
+    ozelYolBaslik(goal.chosen_option)
   const { biten, toplam, yuzde } = ilerleme(goal)
   const asil = asilAdimlar(goal)
   const surprizler = goal.steps.filter((s) => s.is_surprise)
@@ -69,7 +72,7 @@ export default function YolHaritasi({ goalId, git }) {
         <div className="min-w-0">
           <KategoriEtiketi kategori={goal.category} />
           <h1 className="mt-1 text-2xl font-bold">{goal.title}</h1>
-          {yol && <p className="text-emerald-100">Yol: {yol.baslik}</p>}
+          {yolAdi && <p className="text-emerald-100">Yol: {yolAdi}</p>}
         </div>
       </div>
 

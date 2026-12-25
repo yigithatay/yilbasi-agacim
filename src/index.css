@@ -32,3 +32,110 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .kutu-salla, .kutu-ac, .kutu-belir { animation: none; }
 }
+
+/* ---- Mevsim teması ---- */
+@keyframes p-dus {
+  from { transform: translate3d(0, -10vh, 0); }
+  50% { transform: translate3d(2vw, 50vh, 0); }
+  to { transform: translate3d(-1vw, 110vh, 0); }
+}
+@keyframes p-suzul {
+  from { transform: translate3d(0, -10vh, 0) rotate(0); }
+  25% { transform: translate3d(5vw, 25vh, 0) rotate(90deg); }
+  50% { transform: translate3d(-3vw, 55vh, 0) rotate(200deg); }
+  75% { transform: translate3d(4vw, 80vh, 0) rotate(280deg); }
+  to { transform: translate3d(0, 110vh, 0) rotate(360deg); }
+}
+@keyframes p-yuksel {
+  from { transform: translate3d(0, 105vh, 0); opacity: 0; }
+  20% { opacity: 0.8; }
+  to { transform: translate3d(3vw, 20vh, 0); opacity: 0; }
+}
+@keyframes p-pirilti {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+@keyframes ampul {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px 3px var(--renk); }
+  50% { opacity: 0.35; box-shadow: 0 0 2px 0 var(--renk); }
+}
+@keyframes agac-isik {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes soz-belir {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dalga {
+  from { transform: translateX(0); }
+  50% { transform: translateX(-30px); }
+  to { transform: translateX(0); }
+}
+.p-dus, .p-suzul, .p-yuksel { top: 0; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+.p-dus { animation-name: p-dus; }
+.p-suzul { animation-name: p-suzul; }
+.p-yuksel { animation-name: p-yuksel; }
+.p-pirilti { animation: p-pirilti 3.5s ease-in-out infinite; }
+.ampul { background: var(--renk); animation: ampul 1.8s ease-in-out infinite; }
+.agac-isik { animation: agac-isik 1.6s ease-in-out infinite; }
+.soz-belir { animation: soz-belir 0.6s ease-out; }
+.dalga { animation: dalga 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .p-dus, .p-suzul, .p-yuksel { display: none; }
+  .p-pirilti, .ampul, .agac-isik, .soz-belir, .dalga { animation: none; }
+}
+@keyframes top-salla {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.top-salla { animation: top-salla 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .top-salla { animation: none; } }
+
+/* Kış ve yılbaşında kutuların ve üst menünün üstünde kar örtüsü */
+[data-tema="yilbasi"] .kar-ust::before,
+[data-tema="kis"] .kar-ust::before,
+[data-tema="yilbasi"] header::after,
+[data-tema="kis"] header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) top / 100% 4px no-repeat,
+    radial-gradient(circle at 9px 0, #fff 8px, transparent 9px) 0 0 / 26px 12px repeat-x,
+    radial-gradient(circle at 20px 0, #f1f7ff 6px, transparent 7px) 0 0 / 34px 10px repeat-x;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.18));
+}
+[data-tema="yilbasi"] .kar-ust::before,
+[data-tema="kis"] .kar-ust::before { top: 0; border-radius: 16px 16px 0 0; }
+[data-tema="yilbasi"] header::after,
+[data-tema="kis"] header::after { top: 100%; }
+
+@keyframes kizak {
+  from { transform: translate(-30vw, 30px); }
+  50% { transform: translate(50vw, -10px); }
+  to { transform: translate(130vw, 20px); }
+}
+.kizak { left: 0; animation: kizak 26s linear infinite; }
+
+@keyframes kivilcim {
+  0% { transform: rotate(var(--aci)) translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(var(--aci)) translateX(70px) scale(0.3); opacity: 0; }
+}
+.kivilcim { animation: kivilcim 2.2s ease-out infinite; }
+
+@keyframes rozet-parilti {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.0); }
+  50% { box-shadow: 0 0 18px 2px rgba(242, 193, 78, 0.45); }
+}
+.rozet-parilti { animation: rozet-parilti 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kizak { display: none; }
+  .kivilcim, .rozet-parilti { animation: none; }
+}

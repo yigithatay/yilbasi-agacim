@@ -9,7 +9,7 @@ export default function UstMenu({ anaSayfa, profilAc, profilde }) {
   const { profil } = useProfil()
 
   return (
-    <header className="sticky top-0 z-10 border-b border-white/10 bg-emerald-950/90 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-white/10 bg-black/35 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <button type="button" onClick={anaSayfa} className="flex items-center gap-2 whitespace-nowrap text-lg font-bold">
           <span aria-hidden>🎄</span> Yılbaşı Ağacım
