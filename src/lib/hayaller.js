@@ -6,13 +6,14 @@
 //  - Örnek mod ("npm run ornek"): src/data/ornekVeri.js'teki verilerle, bellekte çalışır.
 //    Veritabanı hazır olmadan ekranları denemek için.
 import * as ornek from '../data/ornekVeri'
+import { fotografHazirla } from './foto'
 import { isoGun, simdi } from './tarih'
 
 export const ORNEK_MOD = import.meta.env.MODE === 'ornek' // "npm run ornek" bu modu açar
 
 const DEPO = 'photos'
 const IZINLI_TURLER = ['image/jpeg', 'image/png', 'image/webp']
-const EN_BUYUK = 5 * 1024 * 1024 // 5 MB, veritabanındaki sınırla aynı
+const EN_BUYUK = 25 * 1024 * 1024 // seçilen dosya için; yüklenmeden önce küçülür (depo sınırı 5 MB)
 
 // supabase.js anahtar yoksa hata fırlatıyor; örnek modda hiç yüklemiyoruz.
 let _sb
@@ -47,19 +48,19 @@ const bellek = {
 export function fotografKontrol(dosya) {
   if (!dosya) return null
   if (!IZINLI_TURLER.includes(dosya.type)) return 'Yalnızca JPG, PNG veya WebP fotoğraf yükleyebilirsin.'
-  if (dosya.size > EN_BUYUK) return 'Fotoğraf en çok 5 MB olabilir.'
+  if (dosya.size > EN_BUYUK) return 'Fotoğraf en çok 25 MB olabilir.'
   return null
 }
 
 async function fotografYukle(dosya) {
   const hata = fotografKontrol(dosya)
   if (hata) throw new Error(hata)
-  if (ORNEK_MOD) return { yol: `ornek/${dosya.name}`, url: URL.createObjectURL(dosya) }
+  const jpg = await fotografHazirla(dosya) // küçültür, konum bilgisini siler
+  if (ORNEK_MOD) return { yol: `ornek/${dosya.name}`, url: URL.createObjectURL(jpg) }
 
   const uid = await kullaniciId()
-  const uzanti = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[dosya.type]
-  const yol = `${uid}/${crypto.randomUUID()}.${uzanti}` // ilk klasör kullanıcının id'si olmak zorunda
-  const { error } = await (await sb()).storage.from(DEPO).upload(yol, dosya, { contentType: dosya.type })
+  const yol = `${uid}/${crypto.randomUUID()}.jpg` // ilk klasör kullanıcının id'si olmak zorunda
+  const { error } = await (await sb()).storage.from(DEPO).upload(yol, jpg, { contentType: 'image/jpeg' })
   hataVer(error)
   return { yol, url: await imzaliBaglanti(yol) }
 }
