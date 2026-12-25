@@ -1,7 +1,7 @@
 // Vision board: hayal kartları ve yeni hayal ekleme.
 import { useEffect, useState } from 'react'
 import { KATEGORILER } from '../data/ornekVeri'
-import { durum, fotografKontrol, hayalEkle, hayalleriGetir, ilerleme } from '../lib/hayaller'
+import { durum, fotografKontrol, hayalEkle, hayalleriGetir, hayalSil, ilerleme } from '../lib/hayaller'
 import { Fotograf, Hata, IlerlemeCubugu, KATEGORI_SIMGE, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
 export default function VisionBoard({ git }) {
@@ -55,7 +55,7 @@ export default function VisionBoard({ git }) {
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {hayaller.map((g) => (
-          <HayalKarti key={g.id} goal={g} git={git} />
+          <HayalKarti key={g.id} goal={g} git={git} silindi={() => setHayaller((h) => h.filter((x) => x.id !== g.id))} />
         ))}
         {hayaller.length === 0 && !formAcik && (
           <button
@@ -72,8 +72,24 @@ export default function VisionBoard({ git }) {
   )
 }
 
-function HayalKarti({ goal, git }) {
+function HayalKarti({ goal, git, silindi }) {
+  const [soruyor, setSoruyor] = useState(false) // "Silinsin mi?" kutusu açık mı
+  const [siliniyor, setSiliniyor] = useState(false)
+  const [hata, setHata] = useState(null)
   const d = durum(goal)
+
+  async function sil() {
+    setSiliniyor(true)
+    setHata(null)
+    try {
+      await hayalSil(goal)
+      window.dispatchEvent(new CustomEvent('hayal-silindi', { detail: { goal } }))
+      silindi()
+    } catch (e) {
+      setHata(e.message)
+      setSiliniyor(false)
+    }
+  }
   const { biten, toplam, yuzde } = ilerleme(goal)
 
   const eylem = {
@@ -84,8 +100,43 @@ function HayalKarti({ goal, git }) {
   }[d]
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl">
+    <article className="relative flex flex-col overflow-hidden rounded-2xl bg-white text-slate-900 shadow-xl">
+      {soruyor && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white p-6 text-center">
+          <p className="text-3xl" aria-hidden>🗑️</p>
+          <p className="font-bold">“{goal.title}” silinsin mi?</p>
+          <p className="text-sm text-slate-600">Adımları ve fotoğrafları da silinir. Bu geri alınamaz.</p>
+          <Hata mesaj={hata} />
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={sil}
+              disabled={siliniyor}
+              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+            >
+              {siliniyor ? 'Siliniyor…' : 'Evet, sil'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSoruyor(false)}
+              disabled={siliniyor}
+              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Vazgeç
+            </button>
+          </div>
+        </div>
+      )}
       <div className="relative">
+        <button
+          type="button"
+          onClick={() => setSoruyor(true)}
+          aria-label={`${goal.title} hayalini sil`}
+          title="Hayali sil"
+          className="absolute right-3 top-3 z-[1] flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-sm text-white hover:bg-red-600"
+        >
+          ✕
+        </button>
         {d === 'gerceklesti' ? (
           <div className="grid h-44 grid-cols-2">
             <Fotograf url={goal.dream_photo_url} alt="Hayal" className="h-full w-full" />

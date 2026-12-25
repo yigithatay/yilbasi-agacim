@@ -136,6 +136,7 @@ export async function hayalEkle({ title, category, fotograf }) {
   return data
 }
 
+// Hayali, adımlarını ve fotoğraflarını siler. Geri alınamaz.
 export async function hayalSil(goal) {
   if (ORNEK_MOD) {
     bellek.goals = bellek.goals.filter((g) => g.id !== goal.id)
@@ -143,10 +144,14 @@ export async function hayalSil(goal) {
     return
   }
   const s = await sb()
-  const fotolar = [goal.dream_photo, goal.real_photo].filter(Boolean)
-  if (fotolar.length) await s.storage.from(DEPO).remove(fotolar)
-  const { error } = await s.from('goals').delete().eq('id', goal.id) // adımlar da silinir
+  // Önce kayıt silinir (adımlar da birlikte gider); başarısız olursa fotoğraflar yerinde kalır
+  const { error } = await s.from('goals').delete().eq('id', goal.id)
   hataVer(error)
+  const fotolar = [goal.dream_photo, goal.real_photo].filter(Boolean)
+  if (fotolar.length) {
+    const { error: fotoHata } = await s.storage.from(DEPO).remove(fotolar)
+    if (fotoHata) console.error(fotoHata) // kayıt zaten silindi, kullanıcıya hata göstermiyoruz
+  }
 }
 
 // Cevapları ve seçilen yolu kaydeder, adımları oluşturur.
