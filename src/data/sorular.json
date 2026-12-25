@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "_not": "Sorular ve yollar burada. 'anahtar' ve 'id' alanlarını değiştirmeyin, veritabanında saklanıyor. 'uygunsa': bu cevaplar verilirse seçenek 'Sana uygun' etiketi alır. 'plan': adımlar buradan üretilir (src/lib/adimUretici.js). hazirlik = başta bir kez yapılan küçük işler; seans = süre boyunca tekrarlanan küçük görev ({deger} sayı, {i} sıra no, {konu} sırayla konular listesinden); araHedefler = yolun belli bir oranında araya giren kilometre taşları; final = son adım (hedef günü).",
   "ortak": [
     {
@@ -25,19 +24,10 @@
       "soru": "Daha önce denedin mi?",
       "tip": "evethayir"
     }
-=======
-  "_not": "Sorular ve yollar burada. C metinleri ve adımları değiştirebilir; 'anahtar' ve 'id' alanlarını değiştirmeyin, veritabanında bunlar saklanıyor. 'uygunsa': bu cevaplar verilirse seçenek 'Sana uygun' etiketi alır.",
-  "ortak": [
-    { "anahtar": "neden", "soru": "Bu hayal senin için neden önemli?", "tip": "metin", "ipucu": "Bir cümle yeter. Zorlandığında bunu hatırlatacağız." },
-    { "anahtar": "ne_zaman", "soru": "Ne zamana kadar gerçekleşsin?", "tip": "tarih" },
-    { "anahtar": "haftada_gun", "soru": "Haftada kaç gün ayırabilirsin?", "tip": "sayi", "en_az": 1, "en_cok": 7 },
-    { "anahtar": "denedin_mi", "soru": "Daha önce denedin mi?", "tip": "evethayir" }
->>>>>>> dbec5b6786f2ff2b00d99e29cbd79c8e541c09b0
   ],
   "kategoriler": {
     "spor": {
       "sorular": [
-<<<<<<< HEAD
         {
           "anahtar": "siklik",
           "soru": "Şu an ne sıklıkla hareket ediyorsun?",
@@ -188,25 +178,10 @@
             "final": "Hedefini dene ve kutla 🎉"
           }
         }
-=======
-        { "anahtar": "siklik", "soru": "Şu an ne sıklıkla hareket ediyorsun?", "tip": "secim",
-          "secenekler": [ { "deger": "hic", "etiket": "Neredeyse hiç" }, { "deger": "ara-sira", "etiket": "Ara sıra" }, { "deger": "duzenli", "etiket": "Haftada birkaç kez" } ] },
-        { "anahtar": "yer", "soru": "Ev mi, salon mu?", "tip": "secim",
-          "secenekler": [ { "deger": "ev", "etiket": "Ev / dışarısı" }, { "deger": "salon", "etiket": "Spor salonu" } ] }
-      ],
-      "yollar": [
-        { "id": "yuruyusle-basla", "baslik": "Yürüyüşle başla", "aciklama": "Vücudu yormadan, her gün biraz daha fazla.", "uygunsa": { "siklik": "hic" },
-          "adimlar": ["Rahat bir ayakkabı hazırla", "İlk 20 dakikalık yürüyüşü yap", "Bir hafta boyunca 3 yürüyüş yap", "Yürüyüşü 40 dakikaya çıkar", "Yürüyüşün arasına 1 dakikalık koşular ekle", "Hedefini dene ve kutla"] },
-        { "id": "salon-programi", "baslik": "Salon programı", "aciklama": "Belirli bir program, ölçülebilir ilerleme.", "uygunsa": { "yer": "salon" },
-          "adimlar": ["Yakındaki salonları karşılaştır", "Üyeliğini başlat", "Haftalık programını yaz", "İlk iki haftayı aksatmadan tamamla", "Ağırlıkları/süreleri artır", "Hedefini dene ve kutla"] },
-        { "id": "takim-sporu", "baslik": "Takım sporu", "aciklama": "Arkadaşlarla oynarken farkında olmadan çalış.", "uygunsa": { "siklik": "duzenli" },
-          "adimlar": ["Hangi sporu oynayacağını seç", "Bir takım veya grup bul", "İlk antrenmana katıl", "Dört hafta üst üste katıl", "Bir maça/turnuvaya katıl", "Hedefini dene ve kutla"] }
->>>>>>> dbec5b6786f2ff2b00d99e29cbd79c8e541c09b0
       ]
     },
     "egitim": {
       "sorular": [
-<<<<<<< HEAD
         {
           "anahtar": "seviye",
           "soru": "Bu konuda seviyen ne?",
@@ -354,25 +329,10 @@
             "final": "Grupla birlikte hedefi tamamla 🎉"
           }
         }
-=======
-        { "anahtar": "seviye", "soru": "Bu konuda seviyen ne?", "tip": "secim",
-          "secenekler": [ { "deger": "baslangic", "etiket": "Yeni başlıyorum" }, { "deger": "orta", "etiket": "Biraz biliyorum" }, { "deger": "ileri", "etiket": "İyiyim, ilerlemek istiyorum" } ] },
-        { "anahtar": "ogrenme", "soru": "Nasıl daha iyi öğreniyorsun?", "tip": "secim",
-          "secenekler": [ { "deger": "izleyerek", "etiket": "İzleyerek / dinleyerek" }, { "deger": "proje", "etiket": "Yaparak" }, { "deger": "grup", "etiket": "Başkalarıyla birlikte" } ] }
-      ],
-      "yollar": [
-        { "id": "online-kurs", "baslik": "Online kurs", "aciklama": "Hazır bir müfredatı adım adım takip et.", "uygunsa": { "ogrenme": "izleyerek" },
-          "adimlar": ["Konuyla ilgili 3 kursu karşılaştır", "Birini seç ve kaydol", "İlk bölümü bitir", "Kursun yarısını bitir", "Kursun son bölümünü bitir", "Öğrendiğinle küçük bir şey yap"] },
-        { "id": "proje-yaparak", "baslik": "Proje yaparak", "aciklama": "Önce hedefi koy, gerektikçe öğren.", "uygunsa": { "ogrenme": "proje" },
-          "adimlar": ["Ne yapmak istediğini bir paragrafla yaz", "Gereken konuları listele", "İlk çalışan parçayı yap", "Projenin yarısını tamamla", "Bitir ve birine göster", "Geri bildirime göre düzelt"] },
-        { "id": "calisma-grubu", "baslik": "Çalışma grubu", "aciklama": "Birlikte çalışan bırakmaz.", "uygunsa": { "ogrenme": "grup" },
-          "adimlar": ["Aynı hedefi olan 2 kişi bul", "Haftalık buluşma saati belirle", "İlk buluşmayı yap", "Dört buluşmayı tamamla", "Birbirinize mini sınav yapın", "Grupla birlikte hedefi tamamla"] }
->>>>>>> dbec5b6786f2ff2b00d99e29cbd79c8e541c09b0
       ]
     },
     "para": {
       "sorular": [
-<<<<<<< HEAD
         {
           "anahtar": "hedef_tutar",
           "soru": "Hedef tutar ne kadar? (TL)",
@@ -478,23 +438,10 @@
             "final": "Hedef tutara ulaş 🎉"
           }
         }
-=======
-        { "anahtar": "hedef_tutar", "soru": "Hedef tutar ne kadar? (TL)", "tip": "sayi", "en_az": 1 },
-        { "anahtar": "duzenli_gelir", "soru": "Düzenli bir gelirin var mı?", "tip": "evethayir" }
-      ],
-      "yollar": [
-        { "id": "aylik-sabit", "baslik": "Aylık sabit birikim", "aciklama": "Her ay aynı tutar, otomatik.", "uygunsa": { "duzenli_gelir": true },
-          "adimlar": ["Aylık ayıracağın tutarı hesapla", "Ayrı bir birikim hesabı aç", "İlk ayın birikimini ayır", "Otomatik talimat kur", "Hedefin yarısına ulaş", "Hedef tutara ulaş"] },
-        { "id": "haftalik-artan", "baslik": "Haftalık artan birikim", "aciklama": "Küçük başla, her hafta biraz artır.",
-          "adimlar": ["Birikim kumbarası/hesabı belirle", "İlk haftanın küçük tutarını ayır", "Dört hafta üst üste biriktir", "Haftalık tutarı artır", "Hedefin yarısına ulaş", "Hedef tutara ulaş"] },
-        { "id": "ek-gelir", "baslik": "Ek gelir", "aciklama": "Biriktirmek yerine yeni gelir yarat.", "uygunsa": { "duzenli_gelir": false },
-          "adimlar": ["Yapabileceğin 3 ek iş fikri yaz", "Birini seç ve ilk müşteriyi/işi bul", "İlk geliri biriktir", "Düzenli hâle getir", "Hedefin yarısına ulaş", "Hedef tutara ulaş"] }
->>>>>>> dbec5b6786f2ff2b00d99e29cbd79c8e541c09b0
       ]
     },
     "seyahat": {
       "sorular": [
-<<<<<<< HEAD
         {
           "anahtar": "butce_gerekli",
           "soru": "Bunun için bütçe gerekiyor mu?",
@@ -619,20 +566,3 @@
     }
   }
 }
-=======
-        { "anahtar": "butce_gerekli", "soru": "Bunun için bütçe gerekiyor mu?", "tip": "evethayir" },
-        { "anahtar": "tek_mi", "soru": "Tek mi, birlikte mi?", "tip": "secim",
-          "secenekler": [ { "deger": "tek", "etiket": "Tek başıma" }, { "deger": "birlikte", "etiket": "Birileriyle" } ] }
-      ],
-      "yollar": [
-        { "id": "once-planla", "baslik": "Önce planla", "aciklama": "Ne, nerede, nasıl: önce kâğıt üzerinde.", "uygunsa": { "tek_mi": "birlikte" },
-          "adimlar": ["Gitmek/yapmak istediklerini listele", "Tarihleri belirle", "Kabaca bütçe çıkar", "Ulaşım ve konaklamaya bak", "Rezervasyonları yap", "Yola çık / başla"] },
-        { "id": "once-biriktir", "baslik": "Önce biriktir", "aciklama": "Para hazır olunca gerisi kolay.", "uygunsa": { "butce_gerekli": true },
-          "adimlar": ["Hedef bütçeyi yaz", "Ayrı bir birikim hesabı aç", "İlk ayın birikimini ayır", "Fiyatları izlemeye başla", "Bütçenin yarısına ulaş", "Biletini/kaydını al"] },
-        { "id": "kucuk-deneme", "baslik": "Küçük denemeyle başla", "aciklama": "Büyüğünden önce küçük bir tadımlık.", "uygunsa": { "butce_gerekli": false },
-          "adimlar": ["Yakında yapılabilecek küçük bir versiyon bul", "Bir gün ayır", "Küçük denemeyi yap", "Neyi sevdiğini not al", "Büyük planın ilk adımını at", "Hayalini gerçekleştir"] }
-      ]
-    }
-  }
-}
->>>>>>> dbec5b6786f2ff2b00d99e29cbd79c8e541c09b0

@@ -34,26 +34,3 @@ export function guzelTarih(iso) {
   const [y, a, g] = iso.slice(0, 10).split('-').map(Number)
   return new Date(y, a - 1, g).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })
 }
-<<<<<<< HEAD
-=======
-
-// Adım tarihleri:
-// - "Ne zamana kadar" varsa adımlar bugünden o güne eşit aralıkla dağılır, son adım hedef gündür.
-// - "Haftada kaç gün" az ise adımlar arasında en az 7/gün kadar boşluk bırakılır
-//   (haftada 1 gün ayıran kişiye 2 günde bir adım verilmez).
-// - Hedef tarihi yoksa ara, ayrılan güne göre belirlenir.
-export function adimTarihleri(adimSayisi, neZaman, haftadaGun) {
-  const bugun = isoGun()
-  const gun = Math.max(1, Math.min(7, Number(haftadaGun) || 2))
-  const enAzAra = Math.ceil(7 / gun) // 7 gün → 1, 3 gün → 3, 1 gün → 7
-
-  if (neZaman && gunFarki(bugun, neZaman) > 0) {
-    const toplam = gunFarki(bugun, neZaman)
-    const ara = Math.max(toplam / adimSayisi, enAzAra)
-    return Array.from({ length: adimSayisi }, (_, i) =>
-      i === adimSayisi - 1 ? neZaman : gunEkle(bugun, Math.min(toplam, Math.round(ara * (i + 1)))),
-    )
-  }
-  return Array.from({ length: adimSayisi }, (_, i) => gunEkle(bugun, enAzAra * 2 * (i + 1)))
-}
->>>>>>> dbec5b6786f2ff2b00d99e29cbd79c8e541c09b0
