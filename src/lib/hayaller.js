@@ -253,6 +253,21 @@ export function durum(goal) {
   return biten === toplam ? 'bitti' : 'yolda'
 }
 
+// ---- Yılbaşı ağacı ----------------------------------------------------------
+export const SUS_SAYISI = 12 // ağaçtaki süs yeri
+
+// Bütün hayallerin adımları birlikte sayılır (sürpriz görevler hariç).
+// { biten, toplam, sus: takılı süs sayısı, yildiz: en az bir hayalin bütün adımları bitti mi }
+export function agacDurumu(hayaller) {
+  const hepsi = hayaller.map(ilerleme)
+  const toplam = hepsi.reduce((t, i) => t + i.toplam, 0)
+  const biten = hepsi.reduce((t, i) => t + i.biten, 0)
+  // Aşağı yuvarlanır ki 12. süs ancak bütün adımlar bitince takılsın; ilk adım her zaman bir süs takar
+  const sus = biten === 0 ? 0 : Math.max(1, Math.floor((biten * SUS_SAYISI) / toplam))
+  const yildiz = hepsi.some((i) => i.toplam > 0 && i.biten === i.toplam)
+  return { biten, toplam, sus, yildiz }
+}
+
 // ---- Sürpriz kutusu ---------------------------------------------------------
 export const KUTU_ADIM = 3 // her 3 tamamlanan adımda bir kutu
 
