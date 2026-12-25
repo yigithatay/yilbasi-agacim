@@ -47,10 +47,10 @@ export default function YolHaritasi({ goalId, git }) {
           adim.is_surprise
             ? 'Sürpriz görev tamam! 🎁'
             : hedefBitti
-              ? 'Tüm adımlar bitti! Ağacına büyük süs takıldı ⭐'
+              ? 'Tüm adımlar bitti! Ağacının yıldızı yandı ⭐'
               : kutuDurumu(g).hazir
                 ? 'Hediye kutun açılmaya hazır! 🎁'
-                : 'Ağacına bir süs takıldı 🎄',
+                : 'Adım tamam, ağacın süsleniyor 🎄',
         )
         setTimeout(() => setKutlama(null), 2500)
         window.dispatchEvent(new CustomEvent('adim-tamamlandi', { detail: { adim: yeni, goal: g, bitenSayisi, hedefBitti } }))

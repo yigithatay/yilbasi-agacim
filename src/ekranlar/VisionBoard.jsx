@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { KATEGORILER } from '../data/ornekVeri'
 import { durum, fotografKontrol, hayalEkle, hayalleriGetir, hayalSil, ilerleme } from '../lib/hayaller'
 import { Fotograf, Hata, IlerlemeCubugu, KATEGORI_SIMGE, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
+import YilbasiAgaci from '../bilesenler/YilbasiAgaci'
 
 export default function VisionBoard({ git }) {
   const [hayaller, setHayaller] = useState(null)
@@ -31,7 +32,7 @@ export default function VisionBoard({ git }) {
           <p className="mt-1 text-emerald-100">
             {hayaller.length === 0
               ? 'Bu yıl gerçekleştirmek istediğin ilk hayali ekle.'
-              : 'Her biten adım ağacına bir süs takar.'}
+              : 'Adımların bittikçe ağacın süslenir.'}
           </p>
         </div>
         <button
@@ -52,6 +53,8 @@ export default function VisionBoard({ git }) {
           }}
         />
       )}
+
+      <YilbasiAgaci hayaller={hayaller} />
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {hayaller.map((g) => (

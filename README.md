@@ -15,6 +15,7 @@ Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.
 
 - **Hayal panosu:** Hayaller fotoğraf ve kategoriyle eklenir (spor, eğitim, para, seyahat).
 - **Sana özel yol:** 6 soruya verilen cevaplara göre 3 yol hazırlanır. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Yapay zekâ kullanılmaz, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
+- **Yılbaşı ağacı:** Bütün hayallerin adımları bittikçe 12 süs yeri dolar: yarısında 6, hepsinde 12 süs. Bir hayalin bütün adımları bitince tepedeki yıldız yanar.
 - **Seri:** Her gün uğradıkça seri uzar. Ara verilirse uygulama bunu söyler.
 - **Hayal ve gerçek:** Hedef bitince gerçek fotoğraf eklenir, ikisi yan yana görünür.
 - **Profil:** İsim, soyisim, yaş ve iş kayıtta alınır, uygulama içinden değiştirilir.
@@ -69,7 +70,7 @@ Sonrasında `main`'e giden her değişiklik kendiliğinden yayınlanır.
 | Yol | İçerik |
 | --- | --- |
 | `src/ekranlar/` | Hayal panosu, sorular, yol haritası, yıl sonu, profil |
-| `src/bilesenler/` | Üst menü, seri sayacı, demo modu ve ortak parçalar |
+| `src/bilesenler/` | Üst menü, yılbaşı ağacı, seri sayacı, demo modu ve ortak parçalar |
 | `src/giris/` | Kayıt, giriş, çıkış |
 | `src/lib/` | Veri işlemleri, adım üretici, seri hesabı, tarih, fotoğraf hazırlama |
 | `src/data/` | Sorular, yollar ve örnek veri |
