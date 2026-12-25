@@ -260,7 +260,7 @@ function YeniHayalFormu({ kapat, eklendi }) {
           onChange={fotoSec}
           className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-900 file:px-3 file:py-2 file:text-white"
         />
-        <span className="mt-1 block text-xs text-slate-500">JPG, PNG veya WebP · en çok 5 MB</span>
+        <span className="mt-1 block text-xs text-slate-500">JPG, PNG veya WebP · en çok 25 MB</span>
       </label>
       {onizleme && <img src={onizleme} alt="Seçilen fotoğraf" className="mt-3 h-32 rounded-lg object-cover" />}
 

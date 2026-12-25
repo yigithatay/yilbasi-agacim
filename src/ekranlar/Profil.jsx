@@ -1,8 +1,12 @@
 // Profil sayfası: bilgileri gösterir, "Düzenle" ile değiştirir.
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import ProfilAlanlari from '../bilesenler/ProfilAlanlari'
 import { GeriButonu, Hata, Yukleniyor } from '../bilesenler/ortak'
+import { ORNEK_MOD } from '../lib/hayaller'
 import { BOS_PROFIL, profilKaydet, useProfil } from '../lib/profil'
+
+// lazy: örnek modda supabase.js yüklenmesin diye (bkz. main.jsx)
+const IkiFaktorAyari = lazy(() => import('../giris/IkiFaktorAyari'))
 
 export default function Profil({ git }) {
   const { profil, hata } = useProfil()
@@ -36,6 +40,11 @@ export default function Profil({ git }) {
           </>
         )}
       </div>
+      {!ORNEK_MOD && (
+        <Suspense fallback={null}>
+          <IkiFaktorAyari />
+        </Suspense>
+      )}
     </section>
   )
 }

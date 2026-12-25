@@ -8,17 +8,23 @@
 import { useEffect, useState } from 'react'
 import { oturumuDinle } from './oturum'
 import GirisEkrani from './GirisEkrani'
+import KodEkrani from './KodEkrani'
+import YeniSifreEkrani from './YeniSifreEkrani'
 
 export default function GirisKapisi({ children }) {
-  // undefined: henüz bilmiyoruz, null: giriş yok, dolu: giriş var
-  const [kullanici, setKullanici] = useState(undefined)
+  const [durum, setDurum] = useState(null) // null: henüz bilmiyoruz
 
-  useEffect(() => oturumuDinle(setKullanici), [])
+  useEffect(() => oturumuDinle(setDurum), [])
 
-  if (kullanici === undefined) {
+  if (!durum) {
     return <p className="p-8 text-center text-slate-600">Yükleniyor…</p>
   }
-  if (kullanici === null) return <GirisEkrani />
+
+  const { kullanici, kodGerekli, sifreYenileniyor } = durum
+  if (!kullanici) return <GirisEkrani />
+  // Önce kod: iki faktör açıkken Supabase kod girilmeden şifre değiştirtmez.
+  if (kodGerekli) return <KodEkrani />
+  if (sifreYenileniyor) return <YeniSifreEkrani />
 
   // key: başka bir hesapla girilince ekranlar sıfırdan kurulur,
   // önceki kişinin verisi ekranda kalmaz.

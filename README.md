@@ -1,49 +1,86 @@
-# Yılbaşı Ağacım
+# 🎄 Yılbaşı Ağacım
 
-Hayallerini ekle, adımlara böl, her adımda yılbaşı ağacını süsle.
-React + Vite + Tailwind, veri için Supabase, yayın için Vercel.
+Yeni yıl hayalini ekle, birkaç soruyu cevapla, sana uygun yolu seç ve hayalini küçük adımlarla gerçekleştir.
+Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.
+
+**Canlı site: https://t-tan-eta.vercel.app**
+
+| Hayallerim | Üç yoldan birini seç |
+| --- | --- |
+| ![Hayal kartları](docs/pano.png) | ![Cevaplara göre hazırlanan üç yol](docs/uc-yol.png) |
+| **Yol haritası** | **Hayal ve gerçek** |
+| ![Tarihli küçük adımlar](docs/yol-haritasi.png) | ![Hayal ve gerçek fotoğrafı yan yana](docs/hayal-ve-gercek.png) |
+
+## Neler yapıyor?
+
+- **Hayal panosu:** Hayaller fotoğraf ve kategoriyle eklenir (spor, eğitim, para, seyahat).
+- **Sana özel yol:** 6 soruya verilen cevaplara göre 3 yol hazırlanır. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Yapay zekâ kullanılmaz, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
+- **Seri:** Her gün uğradıkça seri uzar. Ara verilirse uygulama bunu söyler.
+- **Hayal ve gerçek:** Hedef bitince gerçek fotoğraf eklenir, ikisi yan yana görünür.
+- **Profil:** İsim, soyisim, yaş ve iş kayıtta alınır, uygulama içinden değiştirilir.
+- **Demo modu:** Sol alttaki düğme tarihi ileri alır, böylece bir yıl birkaç dakikada gösterilebilir. Atlanan günler seriye kaydedilmez. Demodayken eklenen hayaller ve biten adımlar ise kaydedilir, bu yüzden ayrı bir hesapla deneyin.
+
+## Teknolojiler
+
+React, Vite, Tailwind CSS · Supabase (giriş, PostgreSQL, fotoğraf deposu) · Vercel (yayın)
+
+## Güvenlik
+
+Tarayıcıdaki kod herkese açıktır. Bu yüzden korumayı ekranda değil, veritabanında yaptık.
+
+| Risk | Önlem |
+| --- | --- |
+| Birinin başkasının verisini görmesi | Bütün tablolarda Row Level Security: veritabanı herkese yalnız kendi satırlarını verir |
+| Başkasının adına kayıt eklemek | Satırın sahibi oturumdan kontrol edilir; adım yalnız aynı kişinin hayaline bağlanabilir |
+| Fotoğraflara dışarıdan ulaşmak | Depo gizlidir; fotoğraflar 1 saat geçerli imzalı bağlantıyla açılır |
+| Fotoğraftaki konum bilgisi | Fotoğraf yüklenmeden önce tarayıcıda yeniden çizilir; konum ve cihaz bilgisi silinir |
+| Zararlı dosya yüklemek | Depo yalnız JPG, PNG ve WebP kabul eder, en çok 5 MB; SVG kapalıdır |
+| Zayıf şifre | En az 8 karakter; büyük harf, küçük harf, rakam ve işaret |
+| Kimin üye olduğunu öğrenmek | Giriş hatası, e-postanın mı şifrenin mi yanlış olduğunu söylemez |
+
+**Nasıl denedik?** 25 Aralık 2026'da canlı veritabanında iki ayrı hesap açtık. Ekranı atlayıp doğrudan API'ye istek
+göndererek bir hesaptan ötekinin hayallerini, adımlarını, giriş günlerini ve fotoğraflarını okumayı, değiştirmeyi,
+silmeyi ve onun adına kayıt eklemeyi denedik. Girişsiz istekleri, SVG ve 5 MB üstü dosya yüklemeyi de denedik.
+32 kontrolün hepsi beklediğimiz gibi sonuçlandı. Profil tablosu aynı kurallarla yerel veritabanında denendi.
 
 ## Çalıştırma
 
 ```bash
 npm install
-npm run ornek    # Supabase olmadan, örnek veriyle (ekran denemek için)
+npm run ornek    # Supabase olmadan, örnek veriyle
 npm run dev      # gerçek mod: önce .env.example'ı .env.local olarak kopyalayıp doldur
 npm run build    # canlı sürüm (dist/)
 ```
 
-Visual Studio 2022: *Dosya > Aç > Klasör* ile bu klasörü aç, terminali *Görünüm > Terminal* ile açıp
-yukarıdaki komutları yaz. Tarayıcıda http://localhost:5173 açılır.
+### Supabase kurulumu
+
+1. SQL Editor'de sırayla `supabase/01-kurulum.sql` ve `supabase/03-profil.sql` dosyalarını çalıştır.
+   `02-ornek-veri.sql` isteğe bağlıdır: seçilen hesaba örnek veri ekler ama **o hesabın mevcut verisini siler**.
+2. E-postayla giriş ayarlarında *Confirm email* kapalı olsun. Şifre kuralını en az 8 karakter; küçük harf, büyük harf, rakam ve işaret olarak seç.
+3. Proje adresini ve *publishable* anahtarı `.env.local` dosyasına yaz. `service_role` anahtarı bu projede hiç kullanılmaz.
+
+### Vercel'e yayın
+
+GitHub reposunu Vercel'de içe aktar, `VITE_SUPABASE_URL` ve `VITE_SUPABASE_PUBLISHABLE_KEY` değişkenlerini ekle, *Deploy*'a bas.
+Sonrasında `main`'e giden her değişiklik kendiliğinden yayınlanır.
 
 ## Klasörler
 
-| Yol | İçerik | Kim |
-| --- | --- | --- |
-| `src/ekranlar/VisionBoard.jsx` | Hayal kartları, yeni hayal formu | A |
-| `src/ekranlar/SoruSihirbazi.jsx` | 4 ortak + 2 kategori sorusu, 3 yol kartı | A |
-| `src/ekranlar/YolHaritasi.jsx` | Adımlar, "Tamamladım" düğmesi | A |
-| `src/ekranlar/YilSonu.jsx` | Gerçek fotoğraf yükleme, hayal–gerçek yan yana | A |
-| `src/lib/hayaller.js` | Hayal/adım/fotoğraf veri işlemleri (Supabase + örnek mod) | A, B |
-| `src/lib/tarih.js` | Uygulamanın "bugün"ü; demo modu `gunKaydir(gun)` ile ileri alır | B |
-| `src/data/sorular.json` | Sorular, yollar, her yolun 6 adımı | C |
-| `src/giris/` | Kayıt, giriş, çıkış | B |
-| `supabase/` | Tablolar, RLS, fotoğraf deposu | B |
+| Yol | İçerik |
+| --- | --- |
+| `src/ekranlar/` | Hayal panosu, sorular, yol haritası, yıl sonu, profil |
+| `src/bilesenler/` | Üst menü, seri sayacı, demo modu ve ortak parçalar |
+| `src/giris/` | Kayıt, giriş, çıkış |
+| `src/lib/` | Veri işlemleri, adım üretici, seri hesabı, tarih, fotoğraf hazırlama |
+| `src/data/` | Sorular, yollar ve örnek veri |
+| `supabase/` | Tablolar, güvenlik kuralları, fotoğraf deposu |
 
-## Ekipe bağlantı noktaları
+## Geliştirirken
 
-- **Streak (B):** Hesap ve kayıt `src/lib/seri.js`, sayaç, takvim ve uyarı `src/bilesenler/StreakSayaci.jsx`.
-- **Ağaç ve sürpriz kutusu (C):** Adım tamamlanınca pencereye olay gider:
+- "Bugün" gereken her yerde `new Date()` yerine `lib/tarih` içindeki `simdi()` ya da `isoGun()` kullanın, yoksa demo modu o ekranı etkilemez.
+- Bir adım tamamlanınca pencereye olay gider; ağaç ve sürpriz kutusu bunu dinleyebilir:
   ```js
   window.addEventListener('adim-tamamlandi', (e) => {
     const { adim, goal, bitenSayisi, hedefBitti } = e.detail
   })
   ```
-- **Demo modu (B):** `src/bilesenler/DemoModu.jsx`, sol alttaki düğme. "Bugün" gereken her yerde `new Date()` yerine
-  `lib/tarih` içindeki `simdi()` ya da `isoGun()` kullanın, yoksa demo o ekranı etkilemez.
-
-## Vercel'e yayın
-
-1. vercel.com → *Add New > Project* → GitHub'daki `yilbasi-agacim` reposunu seç.
-2. Framework: **Vite** (kendisi bulur).
-3. *Environment Variables*: `VITE_SUPABASE_URL` ve `VITE_SUPABASE_PUBLISHABLE_KEY`.
-4. *Deploy*. Bundan sonra `main`'e her push otomatik yayınlanır.
