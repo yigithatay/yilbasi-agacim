@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import SORULAR from '../data/sorular.json'
 import { hayalGetir, yolSec } from '../lib/hayaller'
 import { adimlariUret } from '../lib/adimUretici'
+import { ozelYol } from '../lib/hayalBul'
 import { gunEkle, guzelTarih, isoGun } from '../lib/tarih'
 import { GeriButonu, Hata, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
@@ -26,6 +27,8 @@ export default function SoruSihirbazi({ goalId, git }) {
   if (!goal) return <Yukleniyor />
 
   const kategori = SORULAR.kategoriler[goal.category]
+  // Hayal listede varsa ona özel yol en başa eklenir, yoksa yalnız hazır 3 yol kalır.
+  const yollar = [ozelYol(goal.title, goal.category), ...kategori.yollar].filter(Boolean)
   const sorular = [...SORULAR.ortak, ...kategori.sorular]
   const yolSecimi = sira >= sorular.length
 
@@ -45,7 +48,7 @@ export default function SoruSihirbazi({ goalId, git }) {
       </ol>
 
       {yolSecimi ? (
-        <YolSecimi goal={goal} cevaplar={cevaplar} yollar={kategori.yollar} geri={() => setSira(sira - 1)} git={git} />
+        <YolSecimi goal={goal} cevaplar={cevaplar} yollar={yollar} geri={() => setSira(sira - 1)} git={git} />
       ) : (
         <SoruKarti
           key={sorular[sira].anahtar}
@@ -247,7 +250,7 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
 
   return (
     <div className="mt-6">
-      <h2 className="text-xl font-bold">Sana 3 yol hazırladık</h2>
+      <h2 className="text-xl font-bold">Sana {yollar.length} yol hazırladık</h2>
       <p className="mt-1 text-emerald-100">
         Adımlar {cevaplar.ne_zaman ? `${guzelTarih(cevaplar.ne_zaman)} tarihine kadar` : '3 ay boyunca'}, haftada{' '}
         {cevaplar.haftada_gun} gün çalışacağın şekilde küçük parçalara bölündü.
@@ -274,9 +277,9 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
                     <h3 className="text-lg font-bold">{yol.baslik}</h3>
                     <p className="text-slate-600">{yol.aciklama}</p>
                   </div>
-                  {uygunMu(yol, cevaplar) && (
+                  {(yol.ozel || uygunMu(yol, cevaplar)) && (
                     <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">
-                      Sana uygun
+                      {yol.ozel ? 'Hayaline özel' : 'Sana uygun'}
                     </span>
                   )}
                 </div>
