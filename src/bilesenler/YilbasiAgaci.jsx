@@ -159,18 +159,19 @@ const FOTO_SIRA = [8, 3, 7, 6, 4, 10, 11, 0, 1, 5, 9, 2]
 // viewBox: x 20–300, y -16–424
 const yuzde = ({ x, y }) => ({ left: `${((x - 20) / 280) * 100}%`, top: `${((y + 16) / 440) * 100}%` })
 
-export default function YilbasiAgaci({ hayaller }) {
+// sade: yalnız ağaç, kutu ve yazılar yok. fotografsiz: fotoğraf yerine süs (Yılın Özeti resmi için).
+export default function YilbasiAgaci({ hayaller, sade = false, fotografsiz = false }) {
   const { tamamlanan, sus, yildiz } = agacDurumu(hayaller)
   const [acik, setAcik] = useState(null) // penceresi açılan hayal
-  const gerceklesen = tamamlanan.filter((h) => h.real_photo_url).slice(-SUS_SAYISI)
+  const gerceklesen = tamamlanan.filter((h) => !fotografsiz && h.real_photo_url).slice(-SUS_SAYISI)
   // Fotoğraflar önce yerleşir, kalan süsler sırayla boş yerlere takılır.
   const fotoYeri = new Map(gerceklesen.map((h, i) => [FOTO_SIRA[i], h]))
   const bosYerler = SUSLER.map((_, i) => i).filter((i) => !fotoYeri.has(i))
   const takili = new Set(bosYerler.slice(0, Math.max(0, sus - gerceklesen.length)))
 
   return (
-    <div className="kar-ust relative mt-6 flex flex-col items-center gap-2 rounded-2xl bg-white/10 p-4 text-center sm:flex-row sm:gap-10 sm:px-10 sm:text-left">
-      <div className="relative w-60 shrink-0 sm:w-72">
+    <div className={sade ? '' : 'kar-ust relative mt-6 flex flex-col items-center gap-2 rounded-2xl bg-white/10 p-4 text-center sm:flex-row sm:gap-10 sm:px-10 sm:text-left'}>
+      <div className={sade ? 'relative w-full' : 'relative w-60 shrink-0 sm:w-72'}>
         <svg
           viewBox="20 -16 280 440"
           role="img"
@@ -274,7 +275,7 @@ export default function YilbasiAgaci({ hayaller }) {
         ))}
       </div>
 
-      <div className="min-w-0">
+      {!sade && <div className="min-w-0">
         <h2 className="text-xl font-bold sm:text-2xl">Yılbaşı ağacın</h2>
         <p className="mt-1 text-2xl font-bold text-altin sm:text-3xl">{sus} süs</p>
         <p className="mt-1 text-sm text-emerald-100">
@@ -286,7 +287,7 @@ export default function YilbasiAgaci({ hayaller }) {
         {gerceklesen.length > 0 && (
           <p className="mt-2 text-sm text-emerald-100">📸 Fotoğraflı süse dokun, hayalini gerçeğiyle yan yana gör.</p>
         )}
-      </div>
+      </div>}
 
       {acik && (
         <Pencere baslikId="hayal-gercek-baslik" kapat={() => setAcik(null)}>

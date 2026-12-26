@@ -4,6 +4,7 @@ import VisionBoard from './ekranlar/VisionBoard'
 import SoruSihirbazi from './ekranlar/SoruSihirbazi'
 import YolHaritasi from './ekranlar/YolHaritasi'
 import YilSonu from './ekranlar/YilSonu'
+import YilOzeti from './ekranlar/YilOzeti'
 import Profil from './ekranlar/Profil'
 import UstMenu from './bilesenler/UstMenu'
 import DemoModu from './bilesenler/DemoModu'
@@ -14,7 +15,7 @@ import MevsimTemasi, { IsikCercevesi, MotivasyonSozu, YeniYilSayaci } from './bi
 export default function App() {
   const bugun = useBugun() // gün değişince ekranlar yeniden çizilsin (ör. "Gecikti" etiketi)
   const tema = temaAdi(bugun) // tarihe göre mevsim teması (demo modunda da değişir)
-  // { ad: 'board' } | { ad: 'sorular', goalId } | { ad: 'yol', goalId } | { ad: 'yilsonu', goalId } | { ad: 'profil' }
+  // { ad: 'board' } | { ad: 'sorular', goalId } | { ad: 'yol', goalId } | { ad: 'yilsonu', goalId } | { ad: 'profil' } | { ad: 'ozet' }
   const [ekran, setEkran] = useState({ ad: 'board' })
   const git = (ad, goalId) => {
     setEkran({ ad, goalId })
@@ -32,6 +33,7 @@ export default function App() {
         {ekran.ad === 'sorular' && <SoruSihirbazi goalId={ekran.goalId} git={git} />}
         {ekran.ad === 'yol' && <YolHaritasi goalId={ekran.goalId} git={git} />}
         {ekran.ad === 'profil' && <Profil git={git} />}
+        {ekran.ad === 'ozet' && <YilOzeti git={git} />}
         {ekran.ad === 'yilsonu' && <YilSonu goalId={ekran.goalId} git={git} />}
       </main>
       <DemoModu />

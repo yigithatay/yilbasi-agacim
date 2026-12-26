@@ -3,10 +3,13 @@ import { useEffect, useState } from 'react'
 import { KATEGORILER } from '../data/ornekVeri'
 import { durum, fotografKontrol, hayalEkle, hayalleriGetir, hayalSil, ilerleme } from '../lib/hayaller'
 import { Fotograf, Hata, IlerlemeCubugu, KATEGORI_SIMGE, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
+import { ozetVar, ozetYili, ozetZamani } from '../lib/ozet'
+import { useBugun } from '../lib/tarih'
 import HayalKolaji from '../bilesenler/HayalKolaji'
 import YilbasiAgaci from '../bilesenler/YilbasiAgaci'
 
 export default function VisionBoard({ git }) {
+  const bugun = useBugun()
   const [hayaller, setHayaller] = useState(null)
   const [hata, setHata] = useState(null)
   const [formAcik, setFormAcik] = useState(false)
@@ -62,6 +65,21 @@ export default function VisionBoard({ git }) {
             git('sorular', goal.id) // eklenir eklenmez sorulara geç
           }}
         />
+      )}
+
+      {ozetZamani(bugun) && ozetVar(hayaller) && (
+        <button
+          type="button"
+          onClick={() => git('ozet')}
+          className="mt-6 flex w-full items-center gap-4 rounded-2xl bg-gradient-to-r from-red-700 to-emerald-800 p-4 text-left shadow-xl hover:brightness-110"
+        >
+          <span className="text-4xl" aria-hidden>🎁</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-bold">{ozetYili(bugun)} özetin hazır</span>
+            <span className="block text-sm text-white/85">Adımların, serin ve gerçek olan hayallerin.</span>
+          </span>
+          <span className="text-xl font-bold" aria-hidden>→</span>
+        </button>
       )}
 
       {hayaller.length > 0 && <HayalKolaji hayaller={hayaller} git={git} adimDegisti={adimDegisti} />}
