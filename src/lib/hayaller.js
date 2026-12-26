@@ -303,3 +303,17 @@ export async function surprizEkle(goal, title) {
 export function gecikti(adim) {
   return !adim.done_at && adim.due_date && adim.due_date < isoGun()
 }
+
+// Bir hayalin bugün yapılacakları: günü gelen ya da geciken adımlar ve bugün bitirilenler.
+// siradaki: günü henüz gelmemiş ilk adım (yoksa null)
+export function bugununGorevleri(goal) {
+  const bugun = isoGun()
+  const adimlar = goal.steps ?? []
+  const gorevler = adimlar.filter((s) =>
+    s.done_at ? isoGun(new Date(s.done_at)) === bugun : s.due_date && s.due_date <= bugun,
+  )
+  const siradaki = adimlar
+    .filter((s) => !s.done_at && !gorevler.includes(s))
+    .sort((a, b) => (a.due_date ?? '9999').localeCompare(b.due_date ?? '9999'))[0]
+  return { gorevler, siradaki: siradaki ?? null }
+}
