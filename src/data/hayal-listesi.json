@@ -1073,10 +1073,10 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "evde bir öğün hazırla",
-      "sofraya bir sebze ekle",
-      "alışveriş listeni önceden yaz",
-      "yavaş ve ekransız bir öğün ye"
+      "Evde bir öğün hazırla",
+      "Sofraya bir sebze ekle",
+      "Alışveriş listeni önceden yaz",
+      "Yavaş ve ekransız bir öğün ye"
      ]
     },
     "araHedefler": [
@@ -1117,10 +1117,10 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "yatmadan 1 saat önce ekranı kapat",
-      "hedef saatinde yat",
-      "aynı saatte kalk",
-      "öğleden sonra kafein içme"
+      "Yatmadan 1 saat önce ekranı kapat",
+      "Hedef saatinde yat",
+      "Aynı saatte kalk",
+      "Öğleden sonra kafein içme"
      ]
     },
     "araHedefler": [
@@ -1161,9 +1161,9 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "dünden 10 dakika erken yat",
-      "alarm çalınca hemen kalk",
-      "sabah 10 dakika kendine ayır"
+      "Dünden 10 dakika erken yat",
+      "Alarm çalınca hemen kalk",
+      "Sabah 10 dakika kendine ayır"
      ]
     },
     "araHedefler": [
@@ -1203,9 +1203,9 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "güne bir bardak suyla başla",
-      "şişeni yanına al",
-      "öğünde şekerli içecek yerine su iç"
+      "Güne bir bardak suyla başla",
+      "Şişeni yanına al",
+      "Öğünde şekerli içecek yerine su iç"
      ]
     },
     "araHedefler": [
@@ -1246,10 +1246,10 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "canın istediğinde 5 dakika yürü",
-      "tetikleyen bir durumu not al",
-      "bir yakınından destek iste",
-      "çakmak ve küllükleri ortadan kaldır"
+      "Canın istediğinde 5 dakika yürü",
+      "Tetikleyen bir durumu not al",
+      "Bir yakınından destek iste",
+      "Çakmak ve küllükleri ortadan kaldır"
      ]
     },
     "araHedefler": [
@@ -3172,7 +3172,14 @@
     "girisim",
     "startup",
     "sirket kur",
-    "isletme"
+    "isletme",
+    "kafe ac",
+    "dukkan ac",
+    "restoran ac",
+    "magaza ac",
+    "butik ac",
+    "atolye ac",
+    "marka kur"
    ],
    "plan": {
     "hazirlik": [
@@ -3410,7 +3417,7 @@
     "erasmus",
     "yurt disinda oku",
     "yurtdisinda oku",
-    "burs",
+    "yurt disi burs",
     "degisim program"
    ],
    "plan": {
@@ -7083,10 +7090,10 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "toprağın nemini kontrol et",
-      "yaprakları incele",
-      "yeni bir bakım bilgisi öğren",
-      "büyümeyi fotoğrafla"
+      "Toprağın nemini kontrol et",
+      "Yaprakları incele",
+      "Yeni bir bakım bilgisi öğren",
+      "Büyümeyi fotoğrafla"
      ]
     },
     "araHedefler": [
@@ -7268,9 +7275,9 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "bir deneyim videosu izle",
-      "güvenlik kurallarını oku",
-      "korkunu ve heyecanını yaz"
+      "Bir deneyim videosu izle",
+      "Güvenlik kurallarını oku",
+      "Korkunu ve heyecanını yaz"
      ]
     },
     "araHedefler": [
@@ -7452,9 +7459,9 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "bakım hakkında oku",
-      "barınak ilanlarına bak",
-      "evde güvenli köşe hazırla"
+      "Bakım hakkında oku",
+      "Barınak ilanlarına bak",
+      "Evde güvenli köşe hazırla"
      ]
     },
     "araHedefler": [
@@ -7596,10 +7603,10 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "yemekte telefonu başka odaya bırak",
-      "bildirimleri kapat",
-      "canın sıkılınca 5 dakika yürü",
-      "yatmadan önce telefonu uzağa koy"
+      "Yemekte telefonu başka odaya bırak",
+      "Bildirimleri kapat",
+      "Canın sıkılınca 5 dakika yürü",
+      "Yatmadan önce telefonu uzağa koy"
      ]
     },
     "araHedefler": [
@@ -7633,7 +7640,12 @@
     "babam",
     "arkadaslarim",
     "sevdiklerim",
-    "sevdiklerin"
+    "sevdiklerin",
+    "torunlarim",
+    "cocuklarim",
+    "esimle",
+    "kardesimle",
+    "vakit gecir"
    ],
    "plan": {
     "hazirlik": [
@@ -7643,10 +7655,10 @@
     "seans": {
      "sablon": "{konu}",
      "konular": [
-      "birini ara ve hâlini sor",
-      "birlikte yemek ye",
-      "ortak bir anıyı konuş",
-      "telefonsuz 30 dakika geçir"
+      "Birini ara ve hâlini sor",
+      "Birlikte yemek ye",
+      "Ortak bir anıyı konuş",
+      "Telefonsuz 30 dakika geçir"
      ]
     },
     "araHedefler": [

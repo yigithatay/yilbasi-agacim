@@ -1,0 +1,4262 @@
+{
+ "_not": "Listede olmayan hayaller için yollar. Sıra: meslek, konu, fiil, evrensel. {icin} yerine 'Astronot olmak için' gibi hayalin adı gelir. 'anahtarlar' küçük harf ve Türkçe karaktersizdir, fiiller mastar eki olmadan yazılır. 'id' alanlarını değiştirmeyin.",
+ "ulkeler": [
+  "ozel-japonya",
+  "ozel-kore",
+  "ozel-cin",
+  "ozel-tayland",
+  "ozel-bali",
+  "ozel-hindistan",
+  "ozel-italya",
+  "ozel-fransa",
+  "ozel-ispanya",
+  "ozel-portekiz",
+  "ozel-almanya",
+  "ozel-hollanda",
+  "ozel-ingiltere",
+  "ozel-yunanistan",
+  "ozel-balkanlar",
+  "ozel-prag",
+  "ozel-isvicre",
+  "ozel-norvec",
+  "ozel-izlanda",
+  "ozel-gurcistan",
+  "ozel-azerbaycan",
+  "ozel-ozbekistan",
+  "ozel-misir",
+  "ozel-fas",
+  "ozel-dubai",
+  "ozel-abd",
+  "ozel-kanada",
+  "ozel-brezilya",
+  "ozel-peru",
+  "ozel-avustralya"
+ ],
+ "sehirler": [
+  "ozel-kapadokya",
+  "ozel-karadeniz",
+  "ozel-gap",
+  "ozel-ege",
+  "ozel-akdeniz",
+  "ozel-istanbul",
+  "ozel-dogu-ekspresi"
+ ],
+ "turler": [
+  {
+   "id": "tur-saglik-meslek",
+   "grup": "meslek",
+   "baslik": "Sağlık alanında meslek",
+   "anahtarlar": [
+    "doktor",
+    "hekim",
+    "hemsire",
+    "eczaci",
+    "veteriner",
+    "fizyoterapist",
+    "psikolog",
+    "psikiyatrist",
+    "diyetisyen",
+    "ebe",
+    "cerrah",
+    "paramedik",
+    "saglikci",
+    "odyolog",
+    "optisyen",
+    "dis hekimi",
+    "kardiyolog",
+    "terapist"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Hangi bölümden mezun olman gerektiğini YÖK Atlas'tan öğren",
+     "Hedef üniversitelerini ve puanlarını yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "sınav konusu çalış",
+      "fen dersini tekrar et",
+      "mesleği anlatan bir yazı oku",
+      "soru çöz"
+     ],
+     "baslangic": 30,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu işi yapan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir deneme sınavı çözüp eksiklerini çıkar"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir sağlık kurumunda gözlem ya da gönüllülük dene"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Tercih ya da başvuru planını yaz"
+     }
+    ],
+    "final": "{icin} sınavına ya da başvurunu yap 🎉"
+   }
+  },
+  {
+   "id": "tur-hukuk-kamu",
+   "grup": "meslek",
+   "baslik": "Hukuk ve kamuda meslek",
+   "anahtarlar": [
+    "avukat",
+    "hakim",
+    "savci",
+    "noter",
+    "diplomat",
+    "kaymakam",
+    "vali",
+    "muhtar",
+    "milletvekili",
+    "belediye baskani",
+    "muftu",
+    "buyukelci",
+    "cumhurbaskani",
+    "bakan",
+    "siyasetci"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bu görevin şartlarını resmî kaynaktan oku",
+     "Gereken bölüm, sınav ya da adaylık yolunu yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "temel hukuk bilgisi",
+      "sınav konusu",
+      "güncel bir konuyu özetle",
+      "yazma ve konuşma çalış"
+     ],
+     "baslangic": 30,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu işi yapan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir duruşma, meclis ya da kurum ziyaretine katıl"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir deneme sınavı ya da münazara yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Başvuru takvimini çıkar"
+     }
+    ],
+    "final": "{icin} ilk resmî adımını at 🎉"
+   }
+  },
+  {
+   "id": "tur-guvenlik-meslek",
+   "grup": "meslek",
+   "baslik": "Güvenlik alanında meslek",
+   "anahtarlar": [
+    "polis",
+    "asker",
+    "subay",
+    "astsubay",
+    "jandarma",
+    "itfaiyeci",
+    "ozel guvenlik",
+    "bekci",
+    "komando",
+    "dedektif",
+    "sahil guvenlik"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Güncel başvuru şartlarını kurumun resmî sitesinden oku",
+     "Boy, yaş, sağlık ve eğitim şartlarını kendinle karşılaştır"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "koşu ve dayanıklılık",
+      "parkur hareketleri",
+      "genel kültür",
+      "mülakat sorusu"
+     ],
+     "baslangic": 30,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu işi yapan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Fiziki yeterlilik denemesi yap"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Belgelerini tamamla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Deneme mülakatı yap"
+     }
+    ],
+    "final": "{icin} başvurunu yap 🎉"
+   }
+  },
+  {
+   "id": "tur-egitim-meslek",
+   "grup": "meslek",
+   "baslik": "Eğitim ve bilim alanında meslek",
+   "anahtarlar": [
+    "ogretmen",
+    "hoca",
+    "akademisyen",
+    "profesor",
+    "docent",
+    "bilim insani",
+    "bilim adami",
+    "arastirmaci",
+    "egitmen",
+    "rehber ogretmen",
+    "tarihci",
+    "arkeolog",
+    "biyolog",
+    "fizikci",
+    "kimyager",
+    "matematikci",
+    "cografyaci",
+    "filozof",
+    "sosyolog"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Gereken bölümü ve atama ya da başvuru yolunu araştır",
+     "Alanında iyi bir kitap seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "alan bilgisi",
+      "bir makale ya da bölüm oku",
+      "birine konu anlat",
+      "sınav hazırlığı"
+     ],
+     "baslangic": 30,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu işi yapan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Birine düzenli ders ya da destek ver"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Kendi küçük araştırmanı yaz"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Başvuru takvimini çıkar"
+     }
+    ],
+    "final": "{icin} başvurunu yap 🎉"
+   }
+  },
+  {
+   "id": "tur-muhendis",
+   "grup": "meslek",
+   "baslik": "Mühendislik ve teknik meslek",
+   "anahtarlar": [
+    "muhendis",
+    "mimar",
+    "teknisyen",
+    "tekniker",
+    "yazilimci",
+    "programci",
+    "gelistirici",
+    "developer",
+    "hacker",
+    "veri bilimci",
+    "ic mimar",
+    "sehir planci",
+    "gemi kaptani",
+    "kaptan",
+    "makinist"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bu işin hangi dallarını sevdiğini araştır",
+     "Gereken eğitimi ve becerileri listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "matematik ve temel bilim",
+      "mesleğin programını öğren",
+      "küçük projene devam et",
+      "bir teknik yazı oku"
+     ],
+     "baslangic": 30,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu işi yapan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk küçük projeni bitir"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir staj ya da teknik gezi ayarla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Projelerini tek sayfada topla"
+     }
+    ],
+    "final": "{icin} okuluna ya da ilk işine başvur 🎉"
+   }
+  },
+  {
+   "id": "tur-havacilik",
+   "grup": "meslek",
+   "baslik": "Havacılık ve uzay",
+   "anahtarlar": [
+    "pilot",
+    "hostes",
+    "kabin memuru",
+    "astronot",
+    "ucak kullan",
+    "ucus",
+    "hava trafik",
+    "uzay muhendis",
+    "kozmonot"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Güncel şartları resmî kaynaktan oku: eğitim, sağlık, dil",
+     "Eksik şartlarını listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "İngilizce",
+      "fizik ve matematik",
+      "havacılık ya da uzay konusu oku",
+      "kondisyon"
+     ],
+     "baslangic": 30,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Havacılık müzesi, simülatör ya da gözlemevi ziyaret et"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bu alandan biriyle konuş"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "İngilizce seviyeni ölç"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Okul ve başvuru planını yaz"
+     }
+    ],
+    "final": "{icin} ilk başvurunu yap 🎉"
+   }
+  },
+  {
+   "id": "tur-sahne-medya",
+   "grup": "meslek",
+   "baslik": "Sanat ve medyada meslek",
+   "anahtarlar": [
+    "oyuncu",
+    "sarkici",
+    "muzisyen",
+    "ressam",
+    "yonetmen",
+    "senarist",
+    "gazeteci",
+    "spiker",
+    "sunucu",
+    "fotografci",
+    "modaci",
+    "manken",
+    "model",
+    "fotomodel",
+    "dj",
+    "youtuber",
+    "yayinci",
+    "streamer",
+    "seslendirme",
+    "dublaj",
+    "heykeltiras",
+    "karikaturist",
+    "dansci",
+    "besteci",
+    "yazar",
+    "sair",
+    "influencer",
+    "unlu",
+    "rapci",
+    "rapper",
+    "komedyen",
+    "illustrator",
+    "animator"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Örnek aldığın 3 kişinin yolunu araştır",
+     "Portfolyonda ne olması gerektiğini yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "tekniğini geliştir",
+      "yeni bir iş üret",
+      "ustaları incele",
+      "işini düzenleyip paylaş"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk işini birine göster ve yorum al"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir kurs ya da atölyeye katıl"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "5 iyi işini portfolyoda topla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "İlk seçme, yarışma ya da yayına başvur"
+     }
+    ],
+    "final": "{icin} ilk profesyonel işini yap 🎉"
+   }
+  },
+  {
+   "id": "tur-sporcu",
+   "grup": "meslek",
+   "baslik": "Sporcu olmak",
+   "anahtarlar": [
+    "sporcu",
+    "futbolcu",
+    "basketbolcu",
+    "voleybolcu",
+    "yuzucu",
+    "tenisci",
+    "guresci",
+    "boksor",
+    "milli takim",
+    "milli sporcu",
+    "olimpiyat",
+    "antrenor",
+    "hakem",
+    "atlet",
+    "kaleci",
+    "halterci",
+    "cimnastikci",
+    "jokey",
+    "yaris pilotu",
+    "profesyonel sporcu"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Branşının kulüplerini ve lisans şartlarını araştır",
+     "Spora uygunluk için sağlık kontrolü yaptır"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika antrenman: {konu}",
+     "konular": [
+      "teknik",
+      "dayanıklılık",
+      "kuvvet",
+      "maç ya da yarış izleyip not al"
+     ],
+     "baslangic": 40,
+     "bitis": 90,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir antrenörle seviyeni değerlendir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir ay antrenman kaçırma"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "İlk seçme ya da yarışına katıl"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Zayıf yönün için özel çalış"
+     }
+    ],
+    "final": "{icin} lisanslı ilk yarışına ya da seçmene çık 🎉"
+   }
+  },
+  {
+   "id": "tur-zanaat-meslek",
+   "grup": "meslek",
+   "baslik": "Ustalık isteyen meslek",
+   "anahtarlar": [
+    "kuafor",
+    "berber",
+    "barista",
+    "garson",
+    "marangoz",
+    "terzi",
+    "elektrikci",
+    "tesisatci",
+    "makyoz",
+    "makyaj",
+    "dovmeci",
+    "ciftci",
+    "emlakci",
+    "guzellik uzmani",
+    "kuyumcu",
+    "tamirci",
+    "oto tamir",
+    "firinci",
+    "pastaci",
+    "kasap",
+    "cicekci",
+    "kaynakci",
+    "boyaci",
+    "sofor",
+    "kamyoncu",
+    "taksi",
+    "turist rehberi",
+    "masor",
+    "tesisat",
+    "soforluk"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Halk eğitim, meslek kursu ve ustalık belgesi seçeneklerini araştır",
+     "Temel malzeme listesini çıkar"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "temel teknik",
+      "ustanın işini izle",
+      "aynı işi tekrar et",
+      "müşteri ve fiyat bilgisi"
+     ],
+     "baslangic": 30,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir ustanın yanında bir gün geçir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk işini baştan sona yap"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "5 kişiden geri bildirim al"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Belge ya da başvuru şartlarını tamamla"
+     }
+    ],
+    "final": "{icin} ilk ücretli işini al 🎉"
+   }
+  },
+  {
+   "id": "tur-is-meslek",
+   "grup": "meslek",
+   "baslik": "İş dünyasında meslek",
+   "anahtarlar": [
+    "girisimci",
+    "patron",
+    "ceo",
+    "mudur",
+    "muhasebeci",
+    "mali musavir",
+    "bankaci",
+    "ekonomist",
+    "pazarlamaci",
+    "reklamci",
+    "insan kaynaklari",
+    "danisman",
+    "esnaf",
+    "ithalat",
+    "ihracat",
+    "satisci",
+    "sigortaci",
+    "sekreter",
+    "asistan",
+    "tercuman",
+    "cevirmen",
+    "editor",
+    "kutuphaneci",
+    "borsaci",
+    "is insani",
+    "is kadini",
+    "is adami"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bu rolün günlük işini ve şartlarını araştır",
+     "Güçlü ve eksik yönlerini yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "eksik beceri",
+      "sektör haberi",
+      "örnek bir iş yap",
+      "bağlantı kur"
+     ],
+     "baslangic": 30,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu işi yapan 2 kişiyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir kurs ya da sertifika tamamla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "CV'ni ve profilini bu role göre yaz"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "İlk başvurularını gönder"
+     }
+    ],
+    "final": "{icin} ilk işini ya da müşterini al 🎉"
+   }
+  },
+  {
+   "id": "tur-bagimlilik",
+   "grup": "konu",
+   "baslik": "Bağımlılıktan kurtulmak",
+   "anahtarlar": [
+    "alkol",
+    "alkolu",
+    "icki",
+    "ickiyi",
+    "uyusturucu",
+    "kumar",
+    "bahis",
+    "iddaa",
+    "madde bagim",
+    "bagimlilik"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Tek başına ve aniden bırakmaya çalışmadan önce bir hekime danış",
+     "Yeşilay Danışmanlık Merkezi'nden (115) randevu al"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Zorlandığın bir anı ve nedenini yaz",
+      "Güvendiğin birini ara",
+      "Seni tetikleyen ortamdan uzak dur",
+      "Sana iyi gelen başka bir şey yap"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk uzman görüşmene git"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Zorlandığında arayacağın 2 kişiyi belirle"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Uzmanınla planını gözden geçir"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Geri adım olursa kendine kızmadan uzmanına haber ver"
+     }
+    ],
+    "final": "Uzmanınla uzun vadeli planını yaz 🎉"
+   }
+  },
+  {
+   "id": "tur-destekli-iyilik",
+   "grup": "konu",
+   "baslik": "Kendini daha iyi hissetmek",
+   "anahtarlar": [
+    "kaygi",
+    "anksiyete",
+    "panik atak",
+    "depresyon",
+    "terapi",
+    "psikoloji",
+    "travma",
+    "takinti",
+    "tukenmislik",
+    "yalnizlik",
+    "ruh sagligi",
+    "kendimi iyi hisset"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Güvendiğin birine nasıl hissettiğini anlat",
+     "Bir psikolog, psikiyatrist ya da okulundaki rehberlik biriminden randevu al"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "10 dakika temiz hava al",
+      "Bugün nasıl hissettiğini birkaç cümleyle yaz",
+      "Sevdiğin biriyle konuş",
+      "Sana iyi gelen küçük bir şey yap"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk uzman görüşmene git"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Zorlandığında arayacağın 2 kişiyi yaz"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Sana iyi gelenlerin listesini yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Uzmanınla nasıl gittiğini değerlendir"
+     }
+    ],
+    "final": "Sana iyi gelen düzeni ve destek alacağın kişileri yaz 🎉"
+   }
+  },
+  {
+   "id": "tur-tedavi",
+   "grup": "konu",
+   "baslik": "Sağlığına kavuşmak",
+   "anahtarlar": [
+    "iyiles",
+    "hastalik",
+    "ameliyat",
+    "tedavi",
+    "sagligima kavus",
+    "agri",
+    "bel fitigi",
+    "kanser",
+    "diyabet",
+    "tansiyon",
+    "alerji",
+    "rehabilitasyon",
+    "dis tel",
+    "dislerim",
+    "dis yaptir",
+    "implant",
+    "saglik kontrol",
+    "check up"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Doktorundan randevu al",
+     "Şikâyetlerini ve sorularını yaz"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Doktorunun önerdiği planı uygula",
+      "Nasıl hissettiğini not al",
+      "Kontrol tarihlerine bak",
+      "Bir yakınından destek iste"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk kontrolüne git"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Aklındaki soruları doktoruna sor"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Planını günlük düzenine yerleştir"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Kontrol sonucunu doktorunla değerlendir"
+     }
+    ],
+    "final": "Doktorunla yeni hedefini belirle 🎉"
+   }
+  },
+  {
+   "id": "tur-saglikli-beden",
+   "grup": "konu",
+   "baslik": "Bedenine iyi bakmak",
+   "anahtarlar": [
+    "zayifla",
+    "incel",
+    "kilo al",
+    "forma",
+    "fit",
+    "saglikli yasa",
+    "saglikli ol",
+    "gobek",
+    "karnimi",
+    "gobegim",
+    "boyum",
+    "boyumu uzat",
+    "vucudum",
+    "bedenim"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Neden istediğini birkaç cümleyle yaz",
+     "Sana uygun plan için hekim ya da diyetisyen randevusu al"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Sevdiğin bir hareketi yap",
+      "Evde bir öğün hazırla",
+      "Düzenli saatte uyu",
+      "Bugün bedenine iyi gelen bir şeyi yaz"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Uzman görüşmesine git"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Sevdiğin bir hareketi haftana yerleştir"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Kendini nasıl hissettiğini değerlendir"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Zorlayan bir alışkanlığı değiştir"
+     }
+    ],
+    "final": "Sürdürebildiğin düzeni yaz ve kutla 🎉"
+   }
+  },
+  {
+   "id": "tur-cocuk",
+   "grup": "konu",
+   "baslik": "Anne ya da baba olmak",
+   "anahtarlar": [
+    "anne ol",
+    "baba ol",
+    "cocuk sahibi",
+    "bebek",
+    "cocugum ol",
+    "hamile",
+    "evlat edin",
+    "koruyucu aile"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Eşinle ya da ailenle beklentilerinizi konuşun",
+     "Hekimden ya da evlat edinmede resmî kurumdan bilgi al"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Birlikte plan yapın",
+      "Güvenilir bir kaynaktan oku",
+      "Bütçeyi gözden geçir",
+      "Ebeveyn olan biriyle konuş"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk görüşmenize gidin"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bütçe ve iş planınızı yazın"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Destek alacağınız kişileri belirleyin"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Evdeki hazırlıkları listeleyin"
+     }
+    ],
+    "final": "Bir sonraki adımı uzmanınızla birlikte belirleyin 🎉"
+   }
+  },
+  {
+   "id": "tur-evlilik",
+   "grup": "konu",
+   "baslik": "Evlenmek ya da yuva kurmak",
+   "anahtarlar": [
+    "evlen",
+    "evlilik",
+    "yuva kur",
+    "aile kur",
+    "nikah",
+    "nisanlan",
+    "dugun yap",
+    "evlenme teklif"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Birlikte nasıl bir hayat istediğinizi konuşun",
+     "Tarih ve bütçe için kaba bir plan yapın"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Birlikte bir karar verin",
+      "Mekân ya da ev araştırın",
+      "Davetli listesine bakın",
+      "Baş başa vakit geçirin"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Ailelerle konuşun"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Resmî başvuru belgelerini öğrenin"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Büyük kararları yazıya dökün"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Rezervasyon ve hazırlıkları tamamlayın"
+     }
+    ],
+    "final": "Büyük gününüzü kutlayın 🎉"
+   }
+  },
+  {
+   "id": "tur-iliski",
+   "grup": "konu",
+   "baslik": "Güzel bir ilişki kurmak",
+   "anahtarlar": [
+    "sevgili",
+    "ask",
+    "asik ol",
+    "ruh esi",
+    "iliski",
+    "flort",
+    "partner"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bir ilişkide senin için önemli 5 şeyi yaz",
+     "Kendine ayırdığın zamanı gözden geçir"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Yeni bir ortama katıl",
+      "Birini gerçekten dinle",
+      "Kendin için bir şey yap",
+      "Duygunu açıkça söyle"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Yeni bir etkinlik ya da kursa katıl"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Yeni biriyle tanış"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Sınırlarını ve beklentilerini yaz"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Güvendiğin biriyle duygularını konuş"
+     }
+    ],
+    "final": "Sana iyi gelen bir bağ kurmak için ilk adımı at 🎉"
+   }
+  },
+  {
+   "id": "tur-arkadas",
+   "grup": "konu",
+   "baslik": "Yeni arkadaşlar edinmek",
+   "anahtarlar": [
+    "arkadas",
+    "dost",
+    "sosyalles",
+    "daha sosyal",
+    "cevre edin",
+    "insanlarla tanis",
+    "arkadas edin"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Sevdiğin 3 etkinliği yaz",
+     "Yakınındaki kulüp ya da topluluklara bak"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Birine mesaj at",
+      "Bir sohbeti sen başlat",
+      "Birini kahveye davet et",
+      "Bir etkinliğe göz at"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk buluşmana katıl"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Aynı topluluğa ikinci kez git"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birini bir plana davet et"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Tanıştıklarınla düzenli bir gün belirle"
+     }
+    ],
+    "final": "Küçük bir buluşma düzenle 🎉"
+   }
+  },
+  {
+   "id": "tur-barisma",
+   "grup": "konu",
+   "baslik": "Bir ilişkiyi onarmak",
+   "anahtarlar": [
+    "baris",
+    "affet",
+    "ozur dile",
+    "kusluk",
+    "aramizi duzelt",
+    "helalles"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne hissettiğini ve ne istediğini yaz",
+     "Uygun zamanı düşün"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Söylemek istediklerini yaz",
+      "Karşı tarafın gözünden bak",
+      "Güvendiğin birine danış"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Göndermeyeceğin bir mektup yaz"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Kısa ve nazik bir ilk mesaj hazırla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Karşı taraf istiyorsa konuşma ayarla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Konuşmadan ne öğrendiğini yaz"
+     }
+    ],
+    "final": "Sonuç ne olursa olsun kendine huzurlu bir kapanış yap 🎉"
+   }
+  },
+  {
+   "id": "tur-ozguven",
+   "grup": "konu",
+   "baslik": "Özgüven kazanmak",
+   "anahtarlar": [
+    "ozguven",
+    "ozguvenli",
+    "guvenli biri",
+    "kendine guven",
+    "kendime guven",
+    "utangac",
+    "cekingen",
+    "cesur",
+    "cesaret",
+    "kendimi sev",
+    "kendini sev",
+    "hayir de",
+    "girisken"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Zorlandığın 3 durumu yaz",
+     "Kolaydan zora sırala"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Kendin hakkında iyi bir şey yaz",
+      "Küçük bir cesaret adımı at",
+      "Fikrini bir kez açıkça söyle",
+      "Bugün başardığın bir şeyi not al"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "En kolay durumu dene"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Birine nazikçe \"hayır\" de"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Tanımadığın biriyle sohbet et"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Listendeki zor durumu dene"
+     }
+    ],
+    "final": "{icin} attığın bütün adımları okuyup kutla 🎉"
+   }
+  },
+  {
+   "id": "tur-korku",
+   "grup": "konu",
+   "baslik": "Bir korkuyu yenmek",
+   "anahtarlar": [
+    "korku",
+    "korkumu",
+    "korkusu",
+    "fobi",
+    "fobimi",
+    "cekindig"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Korkunu ve seni nasıl etkilediğini yaz",
+     "Günlük hayatını zorluyorsa bir uzmandan destek al"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Nefes egzersizi yap",
+      "Korkunla ilgili güvenilir bir bilgi oku",
+      "Küçük ve güvenli bir adım at",
+      "Nasıl geçtiğini yaz"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Kolaydan zora 5 basamak yaz"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk basamağı güvendiğin biriyle dene"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Aynı basamağı rahatlayana kadar tekrarla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Bir üst basamağa geç"
+     }
+    ],
+    "final": "Güvenli bir ortamda hedef basamağını dene 🎉"
+   }
+  },
+  {
+   "id": "tur-aliskanlik",
+   "grup": "konu",
+   "baslik": "Düzenli ve disiplinli olmak",
+   "anahtarlar": [
+    "disiplin",
+    "erteleme",
+    "ertelemeyi",
+    "zaman yonetimi",
+    "odaklan",
+    "odaklanma",
+    "uretken",
+    "verimli",
+    "planli",
+    "aliskanlik",
+    "duzenli bir hayat",
+    "motivasyon",
+    "tembellik",
+    "rutin",
+    "program yap"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bir haftada zamanının nereye gittiğini yaz",
+     "Tek bir alışkanlık seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika: {konu}",
+     "konular": [
+      "yarının 3 işini yaz",
+      "en zor işe başla",
+      "telefonsuz çalış",
+      "günü değerlendir"
+     ],
+     "baslangic": 10,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "3 gün üst üste planına uy"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Seni en çok oyalayan şeyi uzaklaştır"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Haftalık değerlendirme yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Planını sana uyacak şekilde sadeleştir"
+     }
+    ],
+    "final": "İki hafta boyunca düzenini sürdür 🎉"
+   }
+  },
+  {
+   "id": "tur-sabir",
+   "grup": "konu",
+   "baslik": "Daha sakin ve sabırlı olmak",
+   "anahtarlar": [
+    "sabir",
+    "sabirli",
+    "ofke",
+    "sinir",
+    "sakin",
+    "huzur",
+    "huzurlu",
+    "anlayisli",
+    "empati"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Seni en çok zorlayan anları yaz",
+     "Sakinleşmek için bir yöntem seç"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Cevap vermeden önce 3 nefes al",
+      "Birini bölmeden dinle",
+      "5 dakika sessiz otur",
+      "Günün iyi bir anını yaz"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir zor anda yöntemini kullan"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Tetikleyicilerini birine anlat"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir hafta notlarını oku"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Zor bir konuşmayı sakin yap"
+     }
+    ],
+    "final": "Sana en iyi gelen 3 yöntemi yaz ve sürdür 🎉"
+   }
+  },
+  {
+   "id": "tur-mutluluk",
+   "grup": "konu",
+   "baslik": "Daha mutlu bir hayat",
+   "anahtarlar": [
+    "mutlu",
+    "mutluluk",
+    "pozitif",
+    "keyif",
+    "hayattan zevk",
+    "gulmek",
+    "guzel bir yil",
+    "iyi bir insan",
+    "daha iyi biri",
+    "kendimi gelistir",
+    "kisisel gelisim",
+    "kendimi bul"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Senin için iyi bir günün nasıl olduğunu yaz",
+     "Hayatında çoğalmasını istediğin 3 şeyi seç"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Sevdiğin biriyle konuş",
+      "Sana iyi gelen bir şey yap",
+      "Bugün için teşekkür ettiğin 3 şeyi yaz",
+      "Yeni bir şey dene"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Haftana sevdiğin bir etkinlik ekle"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Seni yoran bir şeyi azalt"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birine iyilik yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "İyi gelenler listeni oluştur"
+     }
+    ],
+    "final": "Kendi \"iyi yaşam\" listeni yaz ve bir yere as 🎉"
+   }
+  },
+  {
+   "id": "tur-spor-genel",
+   "grup": "konu",
+   "baslik": "Yeni bir spora başlamak",
+   "anahtarlar": [
+    "spor",
+    "badminton",
+    "golf",
+    "hentbol",
+    "eskrim",
+    "masa tenis",
+    "pinpon",
+    "bowling",
+    "kurek",
+    "kano",
+    "rafting",
+    "triatlon",
+    "jimnastik",
+    "halter",
+    "crossfit",
+    "parkur",
+    "ip atla",
+    "zumba",
+    "dart",
+    "bilardo",
+    "motokros",
+    "oryantiring",
+    "atletizm",
+    "gures",
+    "rugby",
+    "buz hokey",
+    "aikido",
+    "capoeira",
+    "su topu",
+    "paintball",
+    "akrobasi",
+    "squash",
+    "kriket",
+    "curling",
+    "taekwon",
+    "kampus lig"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Yakındaki kulüp ya da tesisleri bul",
+     "Temel ekipmanı ve sağlık uygunluğunu kontrol et"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "ısınma ve teknik",
+      "temel hareketler",
+      "kondisyon",
+      "maç ya da örnek video izle"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk dersine ya da antrenmanına git"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Temel kuralları öğren"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir ay düzenli katıl"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "İlk maçını ya da denemeni yap"
+     }
+    ],
+    "final": "{icin} ilk etkinliğine ya da turnuvana katıl 🎉"
+   }
+  },
+  {
+   "id": "tur-enstruman",
+   "grup": "konu",
+   "baslik": "Bir enstrüman çalmak",
+   "anahtarlar": [
+    "flut",
+    "ney cal",
+    "ney uf",
+    "ney ogren",
+    "saksafon",
+    "trompet",
+    "ukulele",
+    "klarnet",
+    "kanun cal",
+    "akordeon",
+    "mizika",
+    "arp cal",
+    "arp ogren",
+    "kontrbas",
+    "bas gitar",
+    "melodika",
+    "kemence",
+    "zurna",
+    "tulum",
+    "kaval",
+    "enstruman",
+    "muzik aleti",
+    "marimba",
+    "blok flut",
+    "handpan",
+    "tef"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Enstrümanı edin, kirala ya da ödünç al",
+     "Bir öğretmen ya da başlangıç kaynağı seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çal: {konu}",
+     "konular": [
+      "duruş ve ses çıkarma",
+      "temel notalar",
+      "ritim",
+      "şarkı çalış"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Temiz bir ses çıkar"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk basit melodini çal"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "İlk parçanı baştan sona çal"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Kaydını ilk günle karşılaştır"
+     }
+    ],
+    "final": "Bir parçayı birinin önünde çal 🎉"
+   }
+  },
+  {
+   "id": "tur-muzik-uretim",
+   "grup": "konu",
+   "baslik": "Müzik üretmek",
+   "anahtarlar": [
+    "muzik yap",
+    "beat",
+    "album",
+    "sarki yap",
+    "sarki cikar",
+    "muzik uret",
+    "remix",
+    "muzik grubu",
+    "grup kur",
+    "rap yap",
+    "single"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bir müzik programı ya da grup arkadaşı bul",
+     "Sevdiğin 5 parçayı inceleyip not al"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika müzik: {konu}",
+     "konular": [
+      "melodi dene",
+      "söz yaz",
+      "programı öğren",
+      "kaydını düzenle"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "30 saniyelik bir taslak yap"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk şarkının taslağını bitir"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "3 kişiye dinlet"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Kaydı temizleyip son hâlini ver"
+     }
+    ],
+    "final": "İlk parçanı yayınla ya da canlı çal 🎉"
+   }
+  },
+  {
+   "id": "tur-el-sanati",
+   "grup": "konu",
+   "baslik": "El işi ve sanat",
+   "anahtarlar": [
+    "ahsap",
+    "oyma",
+    "taki",
+    "mum yap",
+    "sabun yap",
+    "maket",
+    "lego",
+    "origami",
+    "ebru",
+    "hat sanat",
+    "tezhip",
+    "minyatur",
+    "kaligrafi",
+    "nakis",
+    "kanavice",
+    "makrome",
+    "vitray",
+    "mozaik",
+    "deri",
+    "heykel",
+    "3d yazici",
+    "cini",
+    "cam sanat",
+    "kagit",
+    "scrapbook",
+    "oyuncak yap",
+    "el isi",
+    "puzzle",
+    "boyama",
+    "graffiti",
+    "duvar resmi",
+    "kece"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kolay bir başlangıç projesi seç",
+     "Temel malzemeleri tamamla"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "temel teknik",
+      "projene devam et",
+      "örnek bir işi incele",
+      "hatanı düzelt"
+     ],
+     "baslangic": 20,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk küçük parçanı bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Aynı işi daha düzgün tekrar et"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Zor bir tekniği dene"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Bir işini hediye et ya da göster"
+     }
+    ],
+    "final": "{icin} en sevdiğin işini tamamla ve sergile 🎉"
+   }
+  },
+  {
+   "id": "tur-mutfak",
+   "grup": "konu",
+   "baslik": "Mutfakta ustalaşmak",
+   "anahtarlar": [
+    "sushi",
+    "makarna yap",
+    "recel",
+    "tursu",
+    "barbeku",
+    "kahve yap",
+    "latte",
+    "cikolata yap",
+    "pizza",
+    "borek",
+    "baklava",
+    "dondurma",
+    "corba",
+    "vegan",
+    "vejetaryen",
+    "tarif",
+    "gurme",
+    "manti",
+    "sarma"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Denemek istediğin 5 tarifi listele",
+     "Malzeme ve araçları tamamla"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika mutfakta: {konu}",
+     "konular": [
+      "kolay bir tarif",
+      "temel teknik",
+      "bildiğini tekrar",
+      "tadım notu yaz"
+     ],
+     "baslangic": 25,
+     "bitis": 70,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk denemeni yap"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Aynı tarifi iyileştir"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Tarifi kendine göre yorumla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Birine tattırıp yorum al"
+     }
+    ],
+    "final": "Sevdiklerine kendi yaptığın bir sofra hazırla 🎉"
+   }
+  },
+  {
+   "id": "tur-doga-gozlem",
+   "grup": "konu",
+   "baslik": "Doğayı keşfetmek",
+   "anahtarlar": [
+    "yildiz gozlem",
+    "teleskop",
+    "kus gozlem",
+    "balik tut",
+    "balikcilik",
+    "mantar topla",
+    "gokyuzu",
+    "meteor",
+    "yildiz kay",
+    "tutulma",
+    "safari",
+    "doga",
+    "orman",
+    "selale",
+    "dalga izle",
+    "gun dogumu",
+    "gun batimi"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Uygun yer ve mevsimi araştır",
+     "Gereken izin, belge ve ekipmanı öğren"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "gözlem yap",
+      "konuyu oku",
+      "ekipmanını düzenle",
+      "hava durumuna bak"
+     ],
+     "baslangic": 15,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Yakında ilk gözlemini yap"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir uzman ya da grupla çık"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Gördüklerini kaydet"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Uzak bir nokta için plan yap"
+     }
+    ],
+    "final": "{icin} asıl gezini yap 🎉"
+   }
+  },
+  {
+   "id": "tur-ciftlik",
+   "grup": "konu",
+   "baslik": "Toprakla yaşamak",
+   "anahtarlar": [
+    "ciftlik",
+    "koyde",
+    "koye",
+    "koyde yasa",
+    "koye yerles",
+    "koye tasin",
+    "koyum",
+    "koy hayat",
+    "tarla",
+    "seraci",
+    "sera kur",
+    "aricilik",
+    "ari yetistir",
+    "tavuk",
+    "organik tarim",
+    "bag evi",
+    "bahceli ev",
+    "zeytinlik",
+    "hayvancilik",
+    "kirsal",
+    "tiny house"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Nasıl bir hayat istediğini ve yeri yaz",
+     "Bölgedeki kural ve destekleri resmî kaynaktan öğren"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "konu hakkında oku",
+      "bölgeyi araştır",
+      "maliyet çıkar",
+      "küçük bir ekim dene"
+     ],
+     "baslangic": 20,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu hayatı yaşayan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir hafta sonunu orada geçir"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Balkonda ya da küçük alanda dene"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Bütçe ve taşınma planını yaz"
+     }
+    ],
+    "final": "{icin} ilk küçük üretimini yap 🎉"
+   }
+  },
+  {
+   "id": "tur-koleksiyon",
+   "grup": "konu",
+   "baslik": "Koleksiyon yapmak",
+   "anahtarlar": [
+    "koleksiyon",
+    "pul birik",
+    "plak",
+    "antika",
+    "para koleksiyon",
+    "figur",
+    "cizgi roman topla",
+    "kartpostal"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Neyi, hangi sınırda toplayacağını yaz",
+     "Aylık harcama sınırı belirle"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "parçaları araştır",
+      "koleksiyonunu düzenle",
+      "bir toplulukla konuş",
+      "bakım öğren"
+     ],
+     "baslangic": 10,
+     "bitis": 30,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk 5 parçanı topla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Parçalarını kayıt altına al"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir koleksiyoncuyla tanış"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Nadir bir parça bul"
+     }
+    ],
+    "final": "Koleksiyonunu birine ya da bir sergide göster 🎉"
+   }
+  },
+  {
+   "id": "tur-espor",
+   "grup": "konu",
+   "baslik": "Oyunda ilerlemek",
+   "anahtarlar": [
+    "espor",
+    "e spor",
+    "valorant",
+    "league of legends",
+    "lol",
+    "counter strike",
+    "cs2",
+    "fifa",
+    "minecraft",
+    "rank",
+    "oyunda",
+    "oyun oyna",
+    "fortnite",
+    "pubg",
+    "speedrun"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Hedef seviyeni ve günlük süre sınırını yaz",
+     "Okul, iş ve uyku düzenini plana ekle"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "tek bir beceriyi çalış",
+      "maç kaydını incele",
+      "takımla oyna",
+      "iyi bir oyuncuyu izle"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Zayıf yönünü belirle"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Düzenli bir takım bul"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir seviye yüksel"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Küçük bir turnuvaya katıl"
+     }
+    ],
+    "final": "{icin} hedef seviyene ulaş 🎉"
+   }
+  },
+  {
+   "id": "tur-yarisma",
+   "grup": "konu",
+   "baslik": "Bir yarışmada başarılı olmak",
+   "anahtarlar": [
+    "yarisma",
+    "yarismayi",
+    "turnuva",
+    "sampiyon",
+    "birinci ol",
+    "odul",
+    "madalya",
+    "kupa",
+    "rekor",
+    "guinness",
+    "birincilik",
+    "hackathon",
+    "olimpiyat"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kuralları ve tarihleri oku",
+     "Geçmiş kazananları incele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "zayıf yönünü çalış",
+      "deneme yap",
+      "geri bildirimi uygula",
+      "süre tutarak tekrar et"
+     ],
+     "baslangic": 30,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Başvurunu ya da kaydını yap"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk denemeni ölç"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Gerçek koşullarda prova yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son eksikleri tamamla"
+     }
+    ],
+    "final": "{icin} yarış gününde elinden geleni yap 🎉"
+   }
+  },
+  {
+   "id": "tur-sinav",
+   "grup": "konu",
+   "baslik": "Bir sınavı kazanmak",
+   "anahtarlar": [
+    "sinav",
+    "sinavi",
+    "dgs",
+    "tus",
+    "dus",
+    "ales sinav",
+    "msu",
+    "pmyo",
+    "sinif gec",
+    "butunleme",
+    "baraj",
+    "mulakat",
+    "sertifika",
+    "sertifikasi",
+    "lisans al",
+    "ruhsat",
+    "yeterlilik"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Sınav ya da başvuru tarihini resmî siteden not al",
+     "Bir deneme çözüp eksiklerini çıkar"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "eksik konu",
+      "soru çöz",
+      "yanlış analizi",
+      "tekrar"
+     ],
+     "baslangic": 30,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk eksik konu grubunu bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Süre tutarak deneme çöz"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Sonucunu ilkiyle karşılaştır"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son tekrar planını yap"
+     }
+    ],
+    "final": "{icin} sınavına ya da mülakatına gir 🎉"
+   }
+  },
+  {
+   "id": "tur-okul",
+   "grup": "konu",
+   "baslik": "Okulda başarılı olmak",
+   "anahtarlar": [
+    "mezun",
+    "mezuniyet",
+    "diploma",
+    "okul bitir",
+    "lise",
+    "universite",
+    "universiteli",
+    "bolum",
+    "takdir",
+    "tesekkur belgesi",
+    "ders",
+    "derslerim",
+    "okul birinci",
+    "cap yap",
+    "yatay gecis",
+    "tubitak",
+    "proje odevi",
+    "odev",
+    "sinif birinci",
+    "bolum birinci",
+    "dekan"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Hedefini ve tarihini yaz",
+     "Eksik ders ya da belgelerini listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "günün tekrarı",
+      "zor konu",
+      "ödev ya da proje",
+      "soru çöz"
+     ],
+     "baslangic": 30,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İki hafta planına uy"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Zorlandığın konuda yardım al"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir deneme ya da ara değerlendirme yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Eksik kalanları kapat"
+     }
+    ],
+    "final": "{icin} dönemi hedefinle bitir 🎉"
+   }
+  },
+  {
+   "id": "tur-burs-kabul",
+   "grup": "konu",
+   "baslik": "Kabul ya da burs almak",
+   "anahtarlar": [
+    "burs",
+    "kabul al",
+    "vize al",
+    "oturum izni",
+    "vatandaslik",
+    "yesil kart",
+    "green card",
+    "pasaport al",
+    "hibe",
+    "tesvik",
+    "fon al",
+    "yatirim al"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Güncel şartları yalnızca resmî kaynaktan oku",
+     "Belge ve tarih listeni çıkar"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "belge topla",
+      "başvuru metni yaz",
+      "dil ya da mülakat çalış",
+      "şartları kontrol et"
+     ],
+     "baslangic": 20,
+     "bitis": 50,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Eksik belgelerini tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Metnini birine okut"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Deneme mülakatı yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Başvurunu gönder"
+     }
+    ],
+    "final": "Sonucunu takip et ve sonraki adımı planla 🎉"
+   }
+  },
+  {
+   "id": "tur-dijital-uretim",
+   "grup": "konu",
+   "baslik": "Dijital içerik ve tasarım",
+   "anahtarlar": [
+    "3d model",
+    "blender",
+    "animasyon",
+    "cizgi film",
+    "cizgi roman",
+    "manga ciz",
+    "webtoon",
+    "logo",
+    "twitch",
+    "canli yayin",
+    "instagram",
+    "takipci",
+    "sosyal medya uzman",
+    "sosyal medya yonet",
+    "newsletter",
+    "bulten",
+    "no code",
+    "otomasyon",
+    "discord",
+    "bot yap",
+    "ui tasarim",
+    "font"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne üreteceğini bir cümleyle yaz",
+     "Kullanacağın programı ya da platformu seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "programı öğren",
+      "üretimine devam et",
+      "iyi bir örneği incele",
+      "geri bildirimi uygula"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk küçük işini bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk işini yayınla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "5 kişiden yorum al"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Düzenli bir üretim günü belirle"
+     }
+    ],
+    "final": "{icin} 10 işlik bir seri tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-sinema-kitap",
+   "grup": "konu",
+   "baslik": "Film, dizi ve kültür listesi",
+   "anahtarlar": [
+    "film izle",
+    "dizi izle",
+    "dizi bitir",
+    "belgesel",
+    "sinema",
+    "anime",
+    "muze",
+    "muzeleri",
+    "sergi gez",
+    "opera",
+    "tiyatro izle",
+    "klasikleri"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Listeni çıkar",
+     "İzleme ya da ziyaret günlerini seç"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Listenden birini tamamla",
+      "Aklında kalanı 2 cümleyle yaz",
+      "Birine öner",
+      "Listeni güncelle"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk 3'ünü tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Farklı bir tür dene"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Listenin yarısına gel"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Bir arkadaşınla birlikte izle ya da gez"
+     }
+    ],
+    "final": "Listeni bitir ve en iyi 5'ini paylaş 🎉"
+   }
+  },
+  {
+   "id": "tur-inanc",
+   "grup": "konu",
+   "baslik": "Manevi hedefler",
+   "anahtarlar": [
+    "kuran",
+    "hafiz",
+    "namaz",
+    "umre",
+    "hac",
+    "ibadet",
+    "dua",
+    "oruc",
+    "kudus",
+    "incil",
+    "maneviyat",
+    "tasavvuf",
+    "hatim",
+    "kabe",
+    "ilahi"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Hedefini ve sana uygun zamanı yaz",
+     "Güvendiğin bir hoca, din görevlisi ya da resmî kurumdan bilgi al"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "oku",
+      "anlamı üzerine düşün",
+      "tekrar et",
+      "bugün hissettiğini yaz"
+     ],
+     "baslangic": 10,
+     "bitis": 30,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk haftanı tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Takıldığın yeri bilen birine sor"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Düzenini günlük hayatına yerleştir"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Yolun yarısını değerlendir"
+     }
+    ],
+    "final": "{icin} belirlediğin hedefi tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-iyilik",
+   "grup": "konu",
+   "baslik": "İyilik ve yardım",
+   "anahtarlar": [
+    "bagis",
+    "yardim et",
+    "yardimsever",
+    "okul yaptir",
+    "kutuphane kur",
+    "kan bagis",
+    "ihtiyac sahib",
+    "yetim",
+    "barinak",
+    "hayvanlara",
+    "sokak hayvan",
+    "engelli",
+    "yaslilara",
+    "dernek",
+    "vakif",
+    "fidan",
+    "agac dik",
+    "sifir atik",
+    "cevreci",
+    "geri donusum",
+    "plastik",
+    "dunyayi kurtar",
+    "cevre"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kime ya da neye destek olacağını seç",
+     "Güvenilir bir kurum bul"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "konuyu öğren",
+      "küçük bir destek ver",
+      "birini davet et",
+      "ihtiyaç listesi çıkar"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk desteğini ver"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir kurumla görüş"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir arkadaşını dahil et"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Küçük bir kampanya planla"
+     }
+    ],
+    "final": "{icin} kendi küçük projeni gerçekleştir 🎉"
+   }
+  },
+  {
+   "id": "tur-uzay-hayal",
+   "grup": "konu",
+   "baslik": "Gerçeğe en yakın hâlini yaşamak",
+   "anahtarlar": [
+    "uzaya",
+    "uzay",
+    "mars",
+    "aya git",
+    "ay a git",
+    "zaman yolculug",
+    "zamanda yolculuk",
+    "super kahraman",
+    "superguc",
+    "isinlan",
+    "gorunmez",
+    "uc mak",
+    "ucabil",
+    "ejderha",
+    "buyucu",
+    "olumsuz ol",
+    "hogwarts",
+    "zaman makine"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Bu hayalin seni en çok çeken yanını yaz",
+     "Bugün yapılabilen en yakın 3 deneyimi bul"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "konuyla ilgili bir belgesel izle",
+      "bir bölüm oku",
+      "kendi hikâyeni yaz ya da çiz",
+      "benzer bir deneyim araştır"
+     ],
+     "baslangic": 15,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir müze, gözlemevi ya da simülatör ziyaret et"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bu konuyla uğraşan biriyle tanış"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Kendi küçük projeni yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Deneyim için tarih belirle"
+     }
+    ],
+    "final": "Bu hayalin gerçeğe en yakın hâlini yaşa 🎉"
+   }
+  },
+  {
+   "id": "tur-macera",
+   "grup": "konu",
+   "baslik": "Unutulmaz bir deneyim",
+   "anahtarlar": [
+    "balona bin",
+    "sicak hava balon",
+    "helikopter",
+    "yunus",
+    "teleferik",
+    "zipline",
+    "yunuslarla yuz",
+    "konser",
+    "festival",
+    "maca git",
+    "derbi",
+    "stadyum",
+    "lunapark",
+    "disneyland",
+    "tekne tur",
+    "gemi tur",
+    "cruise",
+    "mavi tur",
+    "kuzey isik",
+    "ada tur",
+    "karnaval",
+    "noel pazar",
+    "yat tur",
+    "yat kirala",
+    "ucak bin",
+    "ucaga bin",
+    "tren yolculug",
+    "roller coaster",
+    "yaris araba",
+    "gokdelen",
+    "wing walk",
+    "planor"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Nerede ve hangi mevsimde yapıldığını araştır",
+     "Güvenlik şartlarını ve kaba bütçeyi yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika planla: {konu}",
+     "konular": [
+      "seçenekleri karşılaştır",
+      "yorum oku",
+      "bütçeni güncelle",
+      "birlikte gideceğin kişiyle konuş"
+     ],
+     "baslangic": 15,
+     "bitis": 35,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Lisanslı ve güvenilir bir yer seç"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Tarihini belirle"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Yerini ayırt"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Hazırlıklarını tamamla"
+     }
+    ],
+    "final": "{icin} o günü yaşa ve fotoğrafla 🎉"
+   }
+  },
+  {
+   "id": "tur-finans-bilgi",
+   "grup": "konu",
+   "baslik": "Finans bilgini geliştirmek",
+   "anahtarlar": [
+    "yatirim yap",
+    "borsa",
+    "kripto",
+    "bitcoin",
+    "altin al",
+    "altin birik",
+    "hisse",
+    "finans",
+    "finansal ozgur",
+    "pasif gelir",
+    "emekli ol",
+    "zengin",
+    "milyoner",
+    "para kazan",
+    "butce yap",
+    "fon",
+    "ekonomik ozgur",
+    "cok para"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Aylık gelir, gider ve borçlarını yaz",
+     "Acil durum birikimin olup olmadığına bak"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "bütçeni güncelle",
+      "temel bir finans terimi öğren",
+      "riskler hakkında oku",
+      "gelirini artıracak bir beceri çalış"
+     ],
+     "baslangic": 15,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir aylık bütçeni tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Kaybetmeyi göze alamayacağın parayı ayır"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Karar vermeden önce lisanslı bir uzmana danış"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Birikim ve gelir hedefini gözden geçir"
+     }
+    ],
+    "final": "Kendi finans planını yaz 🎉"
+   }
+  },
+  {
+   "id": "tur-mahkeme-resmi",
+   "grup": "konu",
+   "baslik": "Resmî bir işi tamamlamak",
+   "anahtarlar": [
+    "dava",
+    "isim degistir",
+    "tapu",
+    "miras",
+    "patent",
+    "marka tescil",
+    "nufus",
+    "askerlik",
+    "askerligimi",
+    "ismimi degistir",
+    "adimi degistir",
+    "emeklilik"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Güncel şartları resmî kurumdan öğren",
+     "Belge ve tarih listesi çıkar"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Eksik bir belgeyi tamamla",
+      "Kurumu ara ya da siteyi kontrol et",
+      "Evraklarını düzenle"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir uzmana danış"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Belgelerini tamamla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Başvurunu yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Başvurunun durumunu takip et"
+     }
+    ],
+    "final": "İşlemini sonuçlandır 🎉"
+   }
+  },
+  {
+   "id": "tur-yasam-alani",
+   "grup": "konu",
+   "baslik": "Yeni bir yaşam alanı",
+   "anahtarlar": [
+    "tasin",
+    "yerles",
+    "yasamak",
+    "sehir degis",
+    "baska sehir",
+    "yazlik",
+    "ayri eve",
+    "yurttan cik",
+    "ev arkadas",
+    "oda kirala",
+    "studyo daire"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Nerede ve nasıl yaşamak istediğini yaz",
+     "Aylık gider tablonu çıkar"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika planla: {konu}",
+     "konular": [
+      "bölge ve kira araştır",
+      "iş ya da okul durumuna bak",
+      "eşya listesi yap",
+      "bütçeyi güncelle"
+     ],
+     "baslangic": 20,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Orada yaşayan biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Birkaç gün orada kal"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Taşınma bütçeni ayır"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Evini ya da odanı bul"
+     }
+    ],
+    "final": "Yeni yaşam alanına taşın 🎉"
+   }
+  },
+  {
+   "id": "tur-etkinlik-duzenle",
+   "grup": "konu",
+   "baslik": "Bir etkinlik düzenlemek",
+   "anahtarlar": [
+    "parti",
+    "dogum gunu",
+    "etkinlik duzenle",
+    "organizasyon",
+    "bulusma",
+    "mezunlar",
+    "kermes",
+    "sergi ac",
+    "konferans",
+    "turnuva duzenle",
+    "festival duzenle",
+    "surpriz parti"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Amacı, tarihi ve kişi sayısını yaz",
+     "Bütçe ve görev listesi çıkar"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "mekân ara",
+      "davet hazırla",
+      "görevleri takip et",
+      "eksikleri tamamla"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Mekân ve tarihi kesinleştir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Davetleri gönder"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Program akışını yaz"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Bir gün önce son kontrolü yap"
+     }
+    ],
+    "final": "Etkinliğini gerçekleştir ve kutla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-birak",
+   "grup": "fiil",
+   "baslik": "Bir alışkanlığı bırakmak",
+   "anahtarlar": [
+    "birak",
+    "azalt",
+    "kurtul",
+    "vazgec",
+    "kes",
+    "son ver",
+    "vaz gec"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne zaman ve neden yaptığını 3 gün not al",
+     "Yerine koyacağın şeyi seç, bağımlılık söz konusuysa uzman desteği al"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Tetikleyen bir anı fark et ve yaz",
+      "Yerine seçtiğin şeyi yap",
+      "Ortamından bir hatırlatıcıyı kaldır",
+      "Bir yakınına nasıl gittiğini anlat"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk gününü tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk 3 gününü tamamla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "İlk haftanı tamamla ve kutla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Zorlandığın an için planını güncelle"
+     }
+    ],
+    "final": "{icin} bir aylık hedefini tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-yen",
+   "grup": "fiil",
+   "baslik": "Bir zorluğu aşmak",
+   "anahtarlar": [
+    "yen",
+    "ustesinden gel",
+    "asmak",
+    "bas et",
+    "atlat",
+    "coz"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Zorluğu tek cümleyle yaz",
+     "Elinde olan ve olmayan yanları ayır"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Küçük bir adım at",
+      "İşe yarayan bir şeyi not al",
+      "Birinden destek iste",
+      "Bir çözüm fikrini dene"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "En kolay parçayı çöz"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bilen birine danış"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "İşe yarayan yöntemi tekrarla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Kalan en zor parçaya geç"
+     }
+    ],
+    "final": "{icin} son adımı at ve öğrendiklerini yaz 🎉"
+   }
+  },
+  {
+   "id": "tur-f-ogren",
+   "grup": "fiil",
+   "baslik": "Yeni bir şey öğrenmek",
+   "anahtarlar": [
+    "ogren",
+    "ogrenebil",
+    "anla",
+    "kavra",
+    "uzmanlas",
+    "ustalas"
+   ],
+   "plan": {
+    "hazirlik": [
+     "{icin} iyi bir kaynak, kurs ya da öğretmen bul",
+     "Şu an ne bildiğini ve hedefini yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "yeni bir konu",
+      "alıştırma",
+      "tekrar",
+      "öğrendiğini kendi cümlenle yaz"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Temel kavramları bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk küçük denemeni yap"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birine öğrendiğini anlat"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Zorlandığın kısmı yeniden çalış"
+     }
+    ],
+    "final": "{icin} öğrendiklerini gösteren bir iş tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-ogret",
+   "grup": "fiil",
+   "baslik": "Bir şey öğretmek",
+   "anahtarlar": [
+    "ogret",
+    "ders ver",
+    "egitim ver",
+    "anlat"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kime ne öğreteceğini yaz",
+     "Konuyu küçük parçalara böl"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "bir bölümü anlat",
+      "örnek hazırla",
+      "geri bildirimi uygula",
+      "konunu tazele"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk kısa dersini ver"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Yorumlara göre düzelt"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Dersin tamamını hazırla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "İkinci bir kişi ya da grupla dene"
+     }
+    ],
+    "final": "{icin} eğitimini baştan sona tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-git",
+   "grup": "fiil",
+   "baslik": "Bir yere gitmek",
+   "anahtarlar": [
+    "git",
+    "gid",
+    "gez",
+    "tur yap",
+    "tur at",
+    "tura cik",
+    "gezi yap",
+    "ziyaret et",
+    "ziyaret ed",
+    "seyahat et",
+    "seyahat ed",
+    "gor",
+    "tatil yap",
+    "kal",
+    "dolas"
+   ],
+   "plan": {
+    "hazirlik": [
+     "{icin} uygun mevsimi ve süreyi araştır",
+     "Gereken belgeleri resmî kaynaktan kontrol et, kaba bütçeni yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika planla: {konu}",
+     "konular": [
+      "ulaşıma bak",
+      "konaklama seçeneklerini karşılaştır",
+      "görülecek 3 yer ekle",
+      "bütçeni güncelle"
+     ],
+     "baslangic": 15,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Rotanı ve tarihini belirle"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bütçenin yarısına ulaş"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Ulaşımını ayarla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Konaklamanı ayarla ve çantanı planla"
+     }
+    ],
+    "final": "Yola çık ve ilk fotoğrafını çek 🎉"
+   }
+  },
+  {
+   "id": "tur-f-tanis",
+   "grup": "fiil",
+   "baslik": "Biriyle tanışmak",
+   "anahtarlar": [
+    "tanis",
+    "bulus",
+    "imza al",
+    "fotograf cektir",
+    "kavus"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kiminle ve neden tanışmak istediğini yaz",
+     "Ulaşabileceğin açık etkinlik ya da kanalları araştır"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Bir etkinlik takvimine bak",
+      "Söylemek istediklerini yaz",
+      "Ortak bir toplulukla iletişim kur"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Uygun bir etkinlik seç"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Nazik ve kısa bir mesaj hazırla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Yerini ayırt ya da mesajını gönder"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "O güne hazırlan"
+     }
+    ],
+    "final": "{icin} fırsatı değerlendir, olmadıysa yeni bir tarih seç 🎉"
+   }
+  },
+  {
+   "id": "tur-f-katil",
+   "grup": "fiil",
+   "baslik": "Bir etkinliğe katılmak",
+   "anahtarlar": [
+    "katil",
+    "basvur",
+    "kaydol",
+    "gir",
+    "uye ol"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Şartları ve tarihleri öğren",
+     "{icin} eksiklerini listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika hazırlan: {konu}",
+     "konular": [
+      "eksik bir beceriyi çalış",
+      "başvuru metnini yaz",
+      "önceki katılımcıları incele",
+      "prova yap"
+     ],
+     "baslangic": 20,
+     "bitis": 50,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Belgelerini ya da hazırlığını tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Başvurunu gönder"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir deneme yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son hazırlıklarını bitir"
+     }
+    ],
+    "final": "{icin} o gün orada ol 🎉"
+   }
+  },
+  {
+   "id": "tur-f-kazan",
+   "grup": "fiil",
+   "baslik": "Bir şey kazanmak ya da başarmak",
+   "anahtarlar": [
+    "kazan",
+    "basar",
+    "gec",
+    "ulas",
+    "elde et",
+    "yuksel",
+    "kir",
+    "cik"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Başarının neye benzeyeceğini ölçülebilir yaz",
+     "Şu anki seviyeni ölç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "en zayıf yönün",
+      "deneme",
+      "geri bildirimi uygula",
+      "tekrar"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk ölçümünü geliştir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bu yoldan geçmiş biriyle konuş"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Gerçek koşullarda deneme yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son eksiklerini kapat"
+     }
+    ],
+    "final": "{icin} büyük denemeni yap 🎉"
+   }
+  },
+  {
+   "id": "tur-f-al",
+   "grup": "fiil",
+   "baslik": "Bir şeye sahip olmak",
+   "anahtarlar": [
+    "al",
+    "sahip ol",
+    "satin al",
+    "edin",
+    "alabil"
+   ],
+   "plan": {
+    "hazirlik": [
+     "İhtiyacını ve gerçek fiyat aralığını yaz",
+     "3 seçeneği karşılaştır"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Küçük bir tutarı kenara koy",
+      "Fiyatları kontrol et",
+      "Bir harcamandan vazgeç",
+      "Kullanıcı yorumlarını oku"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bütçenin dörtte birine ulaş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bütçenin yarısına ulaş"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Almadan önce yerinde gör ya da dene"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Garanti ve iade şartlarını oku"
+     }
+    ],
+    "final": "{icin} son kararını ver ve al 🎉"
+   }
+  },
+  {
+   "id": "tur-f-yaz",
+   "grup": "fiil",
+   "baslik": "Bir şey yazmak",
+   "anahtarlar": [
+    "yaz",
+    "kaleme al"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne anlatacağını 3 cümleyle yaz",
+     "Ana başlıklarını çıkar"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika yaz: {konu}",
+     "konular": [
+      "yeni bölüm",
+      "eski metni düzelt",
+      "araştırma notu",
+      "sesli oku"
+     ],
+     "baslangic": 15,
+     "bitis": 50,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk sayfanı bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Taslağın yarısına gel"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Taslağı tamamla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Birine okutup yorum al"
+     }
+    ],
+    "final": "{icin} son hâlini ver ve paylaş 🎉"
+   }
+  },
+  {
+   "id": "tur-f-oku",
+   "grup": "fiil",
+   "baslik": "Okumak ve incelemek",
+   "anahtarlar": [
+    "oku",
+    "arastir",
+    "incele"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Okuyacaklarını listele",
+     "Her gün için sabit bir saat seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika oku: {konu}",
+     "konular": [
+      "yeni bölüm",
+      "altını çizdiklerini not al",
+      "öğrendiğini özetle"
+     ],
+     "baslangic": 15,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk metni bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Listenin yarısına gel"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birine anlat"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Farklı bir kaynakla karşılaştır"
+     }
+    ],
+    "final": "{icin} listeni tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-kur",
+   "grup": "fiil",
+   "baslik": "Bir şey kurmak ya da açmak",
+   "anahtarlar": [
+    "kur",
+    "ac",
+    "baslat",
+    "isletme ac",
+    "olustur"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kime, ne sunacağını bir cümleyle yaz",
+     "Benzer 3 örneği incele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "planını geliştir",
+      "olası kullanıcıyla konuş",
+      "maliyet ve izinleri araştır",
+      "küçük bir parça hazırla"
+     ],
+     "baslangic": 25,
+     "bitis": 75,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Küçük bir deneme sürümü yap"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk 5 kişiden yorum al"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Gelir, gider ve izin listeni tamamla"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Açılış tarihini belirle"
+     }
+    ],
+    "final": "{icin} kapıları aç 🎉"
+   }
+  },
+  {
+   "id": "tur-f-yap",
+   "grup": "fiil",
+   "baslik": "Bir şey üretmek",
+   "anahtarlar": [
+    "yap",
+    "uret",
+    "tasarla",
+    "gelistir",
+    "ciz",
+    "insa et",
+    "dik",
+    "or",
+    "hazirla",
+    "cek",
+    "yarat"
+   ],
+   "plan": {
+    "hazirlik": [
+     "{icin} basit bir taslak çiz ya da yaz",
+     "Gereken malzeme ve becerileri listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "projene devam et",
+      "eksik beceriyi çalış",
+      "hatanı düzelt",
+      "örnek bir işi incele"
+     ],
+     "baslangic": 20,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk küçük parçayı bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Yarısına gel"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birine gösterip yorum al"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son düzeltmeleri yap"
+     }
+    ],
+    "final": "{icin} projeni tamamla ve paylaş 🎉"
+   }
+  },
+  {
+   "id": "tur-f-bitir",
+   "grup": "fiil",
+   "baslik": "Yarım kalanı bitirmek",
+   "anahtarlar": [
+    "bitir",
+    "tamamla",
+    "sonuclandir",
+    "devam et",
+    "yetistir"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kalan işi parçalarına ayır",
+     "Bitiş tarihini yaz"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "en küçük parçayı bitir",
+      "en zor parçaya devam et",
+      "yaptığını kontrol et"
+     ],
+     "baslangic": 20,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Dörtte birini bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Yarısını bitir"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Dörtte üçünü bitir"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son kontrolünü yap"
+     }
+    ],
+    "final": "{icin} son parçayı tamamla ve kutla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-duzenle",
+   "grup": "fiil",
+   "baslik": "Düzenlemek ve yenilemek",
+   "anahtarlar": [
+    "duzenle",
+    "temizle",
+    "yenile",
+    "tamir et",
+    "onar",
+    "degistir",
+    "topla",
+    "sadelestir"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Şu anki durumun fotoğrafını çek",
+     "Önce hangi parçadan başlayacağını seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "küçük bir alan",
+      "gereksizleri ayır",
+      "yeni düzeni dene",
+      "eksik malzemeyi tamamla"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk bölümü bitir"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Yarısını tamamla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Yeni düzeni bir hafta dene"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Eksiklerini düzelt"
+     }
+    ],
+    "final": "Öncesi ve sonrası fotoğrafını karşılaştır 🎉"
+   }
+  },
+  {
+   "id": "tur-f-yetistir",
+   "grup": "fiil",
+   "baslik": "Bir şey büyütmek",
+   "anahtarlar": [
+    "buyut",
+    "bak",
+    "besle",
+    "sahiplen",
+    "yasat"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Neye ihtiyaç duyduğunu güvenilir kaynaktan öğren",
+     "Haftalık bakım düzenini yaz"
+    ],
+    "seans": {
+     "sablon": "{konu}",
+     "konular": [
+      "Günlük bakımını yap",
+      "Gelişimini fotoğrafla",
+      "Bakım hakkında bir şey öğren"
+     ]
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk haftanı tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bilen birine danış"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Bir ay düzenli sürdür"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "İhtiyaçlarını gözden geçir"
+     }
+    ],
+    "final": "{icin} büyüme günlüğünü tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-sat",
+   "grup": "fiil",
+   "baslik": "Bir şey satmak",
+   "anahtarlar": [
+    "sat",
+    "satabil",
+    "pazarla"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne satacağını ve fiyatını yaz",
+     "Benzer 5 ilanı incele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "fotoğraf çek",
+      "açıklama yaz",
+      "ilgilenenlere dön",
+      "fiyatı gözden geçir"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk ilanını yayınla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk satışını yap"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Alıcıdan yorum al"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Kuralları ve vergiyi bir uzmana danış"
+     }
+    ],
+    "final": "{icin} satış hedefini tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-f-bul",
+   "grup": "fiil",
+   "baslik": "Aradığını bulmak",
+   "anahtarlar": [
+    "bul",
+    "kesfet",
+    "ara",
+    "sec",
+    "karar ver",
+    "belirle"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne aradığını 5 maddeyle yaz",
+     "Nerelere bakacağını listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "yeni bir seçenek araştır",
+      "bir seçeneği dene",
+      "notlarını karşılaştır",
+      "bilen birine sor"
+     ],
+     "baslangic": 15,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk 5 seçeneği çıkar"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "En iyi 3'ünü dene"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birinin fikrini al"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Seçenekleri ikiye indir"
+     }
+    ],
+    "final": "Kararını ver ve ilk adımını at 🎉"
+   }
+  },
+  {
+   "id": "tur-f-calis",
+   "grup": "fiil",
+   "baslik": "Bir yerde çalışmak",
+   "anahtarlar": [
+    "calis",
+    "is yap",
+    "gorev al"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Orada hangi işlerin olduğunu ve şartlarını araştır",
+     "CV'ni buna göre güncelle"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "başvuru hazırla",
+      "eksik beceriyi çalış",
+      "orada çalışan birine ulaş",
+      "mülakat çalış"
+     ],
+     "baslangic": 25,
+     "bitis": 60,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İçeriden biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk başvurunu gönder"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Deneme mülakatı yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Başvurularını takip et"
+     }
+    ],
+    "final": "{icin} iş görüşmeni yap 🎉"
+   }
+  },
+  {
+   "id": "tur-f-soyle",
+   "grup": "fiil",
+   "baslik": "Konuşmak ve paylaşmak",
+   "anahtarlar": [
+    "konus",
+    "soyle",
+    "paylas",
+    "itiraf et",
+    "sor"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Ne söylemek istediğini yaz",
+     "Uygun kişi ve zamanı seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "yüksek sesle prova yap",
+      "metnini sadeleştir",
+      "gelebilecek soruları düşün"
+     ],
+     "baslangic": 10,
+     "bitis": 25,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Kendi kendine baştan sona söyle"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Güvendiğin birine prova yap"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Aldığın yoruma göre düzelt"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Tarihi belirle"
+     }
+    ],
+    "final": "{icin} konuşmanı yap 🎉"
+   }
+  },
+  {
+   "id": "tur-f-oyna",
+   "grup": "fiil",
+   "baslik": "Oynamak ve çalmak",
+   "anahtarlar": [
+    "oyna",
+    "cal"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Gerekli malzemeyi ya da grubu bul",
+     "Temel kuralları öğren"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "temel teknik",
+      "kolay bir parça ya da oyun",
+      "iyi bir örneği izle",
+      "tekrar"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk denemeni yap"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bir hafta düzenli çalış"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Birlikte oynayacağın ya da çalacağın birini bul"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Zorluk seviyesini artır"
+     }
+    ],
+    "final": "{icin} birilerinin önünde kendini dene 🎉"
+   }
+  },
+  {
+   "id": "tur-f-dene",
+   "grup": "fiil",
+   "baslik": "Yeni bir şeyi denemek",
+   "anahtarlar": [
+    "dene",
+    "bin",
+    "atla",
+    "tat",
+    "yasa",
+    "deneyimle",
+    "yuru",
+    "uc",
+    "izle",
+    "dinle",
+    "hisset",
+    "sur",
+    "kullan"
+   ],
+   "plan": {
+    "hazirlik": [
+     "{icin} nerede ve nasıl yapılacağını araştır",
+     "Güvenlik ve bütçe bilgisini not al"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "deneyim yazısı oku",
+      "seçenekleri karşılaştır",
+      "hazırlığını yap",
+      "birini davet et"
+     ],
+     "baslangic": 10,
+     "bitis": 30,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Yerini ve tarihini seç"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Birlikte yapacağın kişiyi ayarla"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Rezervasyonunu ya da hazırlığını yap"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Son kontrolünü yap"
+     }
+    ],
+    "final": "{icin} o günü yaşa ve anını yaz 🎉"
+   }
+  },
+  {
+   "id": "tur-f-artir",
+   "grup": "fiil",
+   "baslik": "Bir şeyi geliştirmek",
+   "anahtarlar": [
+    "artir",
+    "iyilestir",
+    "guclendir",
+    "hizlan",
+    "uza",
+    "uzat",
+    "koru",
+    "surdur",
+    "basla",
+    "alis"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Şu anki durumunu ölç ya da yaz",
+     "Küçük ve net bir hedef seç"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika çalış: {konu}",
+     "konular": [
+      "temel alıştırma",
+      "zayıf yönün",
+      "kısa tekrar",
+      "gelişimini not al"
+     ],
+     "baslangic": 10,
+     "bitis": 40,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "İlk haftanı tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk ölçümünle karşılaştır"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Zorluğu bir kademe artır"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Seni yavaşlatan şeyi değiştir"
+     }
+    ],
+    "final": "{icin} hedef ölçümünü yap 🎉"
+   }
+  },
+  {
+   "id": "tur-f-ol",
+   "grup": "fiil",
+   "baslik": "Olmak istediğin kişi",
+   "anahtarlar": [
+    "ol",
+    "olabil",
+    "donus"
+   ],
+   "plan": {
+    "hazirlik": [
+     "{icin} bunun senin için ne demek olduğunu yaz",
+     "Örnek aldığın 2 kişiyi belirle"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "gereken bir beceriyi çalış",
+      "örnek aldığın birini incele",
+      "küçük bir deneme yap",
+      "gelişimini yaz"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bu yoldan geçmiş biriyle konuş"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "İlk küçük deneyimini yaşa"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Geri bildirim alıp düzelt"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "Daha büyük bir sorumluluk al"
+     }
+    ],
+    "final": "{icin} attığın en büyük adımı tamamla 🎉"
+   }
+  },
+  {
+   "id": "tur-evrensel",
+   "grup": "evrensel",
+   "baslik": "Adım adım hayaline",
+   "anahtarlar": [],
+   "plan": {
+    "hazirlik": [
+     "{icin} başarının neye benzeyeceğini bir cümleyle yaz",
+     "Bugün elinde olanları ve eksiklerini listele"
+    ],
+    "seans": {
+     "sablon": "{deger} dakika ayır: {konu}",
+     "konular": [
+      "küçük bir adım at",
+      "eksik bir bilgiyi öğren",
+      "bu yoldan geçmiş birini araştır",
+      "ilerlemeni yaz"
+     ],
+     "baslangic": 15,
+     "bitis": 45,
+     "yuvarla": 5
+    },
+    "araHedefler": [
+     {
+      "oran": 0.2,
+      "baslik": "Bir haftada bitecek ilk parçayı tamamla"
+     },
+     {
+      "oran": 0.4,
+      "baslik": "Bilen biriyle konuş"
+     },
+     {
+      "oran": 0.6,
+      "baslik": "Yarı yolda planını gözden geçir"
+     },
+     {
+      "oran": 0.8,
+      "baslik": "En zor kalan parçayı bitir"
+     }
+    ],
+    "final": "{icin} son adımını at ve kutla 🎉"
+   }
+  },
+  {
+   "id": "tur-para-kazan",
+   "grup": "para",
+   "baslik": "Gelirini artırmak",
+   "anahtarlar": [
+    "kazan",
+    "gelir",
+    "ek is",
+    "maas",
+    "zam",
+    "zengin",
+    "milyoner",
+    "is bul",
+    "sat"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Gelirini artıracak 3 fikir yaz",
+     "Birini seç, ilk müşteriyi ya da işi nerede bulacağını yaz"
+    ],
+    "seans": {
+     "sablon": "Birikimine ₺{deger} ekle",
+     "toplam": "hedef_tutar",
+     "dagit": "esit",
+     "haftalik": true,
+     "varsayilanToplam": 10000
+    },
+    "araHedefler": [
+     {
+      "oran": 0.25,
+      "baslik": "İlk ek gelirini kenara koy"
+     },
+     {
+      "oran": 0.5,
+      "baslik": "Hedefinin yarısını kontrol et"
+     },
+     {
+      "oran": 0.75,
+      "baslik": "İşe yarayan yöntemi büyüt"
+     }
+    ],
+    "final": "Hedef tutarına ulaş 🎉"
+   }
+  },
+  {
+   "id": "tur-para-yatirim",
+   "grup": "para",
+   "baslik": "Birikim ve finans bilgisi",
+   "anahtarlar": [
+    "yatirim",
+    "borsa",
+    "kripto",
+    "bitcoin",
+    "altin",
+    "hisse",
+    "fon",
+    "emekli",
+    "finansal ozgur",
+    "pasif gelir"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Gelir, gider ve borçlarını yaz",
+     "Önce acil durum birikimini ayır"
+    ],
+    "seans": {
+     "sablon": "Birikimine ₺{deger} ekle",
+     "toplam": "hedef_tutar",
+     "dagit": "esit",
+     "haftalik": true,
+     "varsayilanToplam": 10000
+    },
+    "araHedefler": [
+     {
+      "oran": 0.25,
+      "baslik": "Temel riskleri öğren, kaybetmeyi göze alamayacağın parayı ayır"
+     },
+     {
+      "oran": 0.5,
+      "baslik": "Karar vermeden önce lisanslı bir uzmana danış"
+     },
+     {
+      "oran": 0.75,
+      "baslik": "Planını gözden geçir"
+     }
+    ],
+    "final": "Hedef birikimine ulaş 🎉"
+   }
+  },
+  {
+   "id": "tur-para-bagis",
+   "grup": "para",
+   "baslik": "Destek için birikim yapmak",
+   "anahtarlar": [
+    "bagis",
+    "yardim",
+    "okul yaptir",
+    "ihtiyac",
+    "dernek"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Kime destek olacağını seç",
+     "Güvenilir bir kurum bul"
+    ],
+    "seans": {
+     "sablon": "Birikimine ₺{deger} ekle",
+     "toplam": "hedef_tutar",
+     "dagit": "esit",
+     "haftalik": true,
+     "varsayilanToplam": 10000
+    },
+    "araHedefler": [
+     {
+      "oran": 0.25,
+      "baslik": "İlk küçük desteğini ver"
+     },
+     {
+      "oran": 0.5,
+      "baslik": "Bir arkadaşını dahil et"
+     },
+     {
+      "oran": 0.75,
+      "baslik": "Kurumla teslim şeklini konuş"
+     }
+    ],
+    "final": "Desteğini ulaştır 🎉"
+   }
+  },
+  {
+   "id": "tur-para-is",
+   "grup": "para",
+   "baslik": "İş kurmak için birikim yapmak",
+   "anahtarlar": [
+    "is kur",
+    "dukkan",
+    "kafe",
+    "isletme",
+    "girisim",
+    "sirket",
+    "magaza",
+    "restoran"
+   ],
+   "plan": {
+    "hazirlik": [
+     "Başlangıç masraflarını kalem kalem yaz",
+     "Benzer 3 işletmenin sahibiyle konuş"
+    ],
+    "seans": {
+     "sablon": "Birikimine ₺{deger} ekle",
+     "toplam": "hedef_tutar",
+     "dagit": "esit",
+     "haftalik": true,
+     "varsayilanToplam": 10000
+    },
+    "araHedefler": [
+     {
+      "oran": 0.25,
+      "baslik": "Küçük bir deneme yap"
+     },
+     {
+      "oran": 0.5,
+      "baslik": "İzin ve vergi için mali müşavire danış"
+     },
+     {
+      "oran": 0.75,
+      "baslik": "Mekân ya da satış kanalını seç"
+     }
+    ],
+    "final": "İşini aç 🎉"
+   }
+  },
+  {
+   "id": "tur-para-genel",
+   "grup": "para",
+   "baslik": "Hayalin için birikim yapmak",
+   "anahtarlar": [],
+   "plan": {
+    "hazirlik": [
+     "{icin} gereken toplam tutarı kalem kalem yaz",
+     "Ayrı bir birikim hesabı ya da kumbara belirle"
+    ],
+    "seans": {
+     "sablon": "Birikimine ₺{deger} ekle",
+     "toplam": "hedef_tutar",
+     "dagit": "esit",
+     "haftalik": true,
+     "varsayilanToplam": 10000
+    },
+    "araHedefler": [
+     {
+      "oran": 0.25,
+      "baslik": "Bir gereksiz harcamayı birikime çevir"
+     },
+     {
+      "oran": 0.5,
+      "baslik": "Birikimini hedefle karşılaştır, fiyatları yeniden kontrol et"
+     },
+     {
+      "oran": 0.75,
+      "baslik": "Son masrafları ve tarihi kesinleştir"
+     }
+    ],
+    "final": "{icin} biriktirdiğini kullan 🎉"
+   }
+  }
+ ]
+}

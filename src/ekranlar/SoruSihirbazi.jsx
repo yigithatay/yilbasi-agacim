@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import SORULAR from '../data/sorular.json'
 import { hayalGetir, yolSec } from '../lib/hayaller'
 import { adimlariUret } from '../lib/adimUretici'
-import { ozelYol } from '../lib/hayalBul'
+import { hassasMi, ozelYol } from '../lib/hayalBul'
 import { gunEkle, guzelTarih, isoGun } from '../lib/tarih'
 import { GeriButonu, Hata, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
@@ -26,9 +26,12 @@ export default function SoruSihirbazi({ goalId, git }) {
   if (hata) return <div className="pt-8"><Hata mesaj={hata} /></div>
   if (!goal) return <Yukleniyor />
 
+  const hassas = hassasMi(goal.title)
+  if (hassas) return <HassasKart tur={hassas} git={git} />
+
   const kategori = SORULAR.kategoriler[goal.category]
-  // Hayal listede varsa ona özel yol en başa eklenir, yoksa yalnız hazır 3 yol kalır.
-  const yollar = [ozelYol(goal.title, goal.category), ...kategori.yollar].filter(Boolean)
+  // Hayalin adına, türüne ya da fiiline uyan yol en başta, kategorinin hazır 3 yolu altında.
+  const yollar = [ozelYol(goal.title, goal.category), ...kategori.yollar]
   const sorular = [...SORULAR.ortak, ...kategori.sorular]
   const yolSecimi = sira >= sorular.length
 
@@ -64,6 +67,35 @@ export default function SoruSihirbazi({ goalId, git }) {
         />
       )}
 
+      <GeriButonu onClick={() => git('board')} />
+    </section>
+  )
+}
+
+// Adımlara bölünmemesi gereken başlıklarda soru sormak yerine bunu gösteririz.
+function HassasKart({ tur, git }) {
+  return (
+    <section className="mx-auto max-w-2xl pt-8">
+      <div className="rounded-2xl bg-white p-6 text-slate-900 shadow-xl">
+        {tur === 'destek' ? (
+          <>
+            <h1 className="text-xl font-bold">Bunu tek başına taşımak zorunda değilsin</h1>
+            <p className="mt-3">
+              Yazdığın şey bizim için bir hedeften çok daha önemli. Zor bir dönemden geçiyorsan lütfen şimdi güvendiğin
+              birine haber ver ve yanında kalmasını iste.
+            </p>
+            <p className="mt-3">
+              Kendine zarar verebileceğini düşünüyorsan hemen <a href="tel:112" className="font-bold text-red-700 underline">112</a>’yi
+              ara ya da en yakın acil servise git.
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="text-xl font-bold">Bu başlık için yol hazırlayamıyoruz</h1>
+            <p className="mt-3">Sana ve başkalarına iyi gelecek başka bir hayalle devam edelim.</p>
+          </>
+        )}
+      </div>
       <GeriButonu onClick={() => git('board')} />
     </section>
   )
@@ -277,9 +309,9 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
                     <h3 className="text-lg font-bold">{yol.baslik}</h3>
                     <p className="text-slate-600">{yol.aciklama}</p>
                   </div>
-                  {(yol.ozel || uygunMu(yol, cevaplar)) && (
+                  {(yol.etiket || uygunMu(yol, cevaplar)) && (
                     <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">
-                      {yol.ozel ? 'Hayaline özel' : 'Sana uygun'}
+                      {yol.etiket ?? 'Sana uygun'}
                     </span>
                   )}
                 </div>
