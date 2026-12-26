@@ -32,7 +32,7 @@ export default function VisionBoard({ git }) {
           <p className="mt-1 text-emerald-100">
             {hayaller.length === 0
               ? 'Bu yıl gerçekleştirmek istediğin ilk hayali ekle.'
-              : 'Adımların bittikçe ağacın süslenir.'}
+              : 'Tamamladığın her hayal ağacına bir süs takar.'}
           </p>
         </div>
         <button

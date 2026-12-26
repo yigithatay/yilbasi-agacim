@@ -256,16 +256,12 @@ export function durum(goal) {
 // ---- Yılbaşı ağacı ----------------------------------------------------------
 export const SUS_SAYISI = 12 // ağaçtaki süs yeri
 
-// Bütün hayallerin adımları birlikte sayılır (sürpriz görevler hariç).
-// { biten, toplam, sus: takılı süs sayısı, yildiz: en az bir hayalin bütün adımları bitti mi }
+// Tamamlanan her hayal ağaca bir süs takar. Hayal, bütün adımları bitince ya da
+// gerçek fotoğrafı eklenince tamamlanmış sayılır (panodaki ⭐ etiketiyle aynı kural).
+// { tamamlanan: [hayaller], sus: takılı süs sayısı, yildiz: en az bir hayal tamamlandı mı }
 export function agacDurumu(hayaller) {
-  const hepsi = hayaller.map(ilerleme)
-  const toplam = hepsi.reduce((t, i) => t + i.toplam, 0)
-  const biten = hepsi.reduce((t, i) => t + i.biten, 0)
-  // Aşağı yuvarlanır ki 12. süs ancak bütün adımlar bitince takılsın; ilk adım her zaman bir süs takar
-  const sus = biten === 0 ? 0 : Math.max(1, Math.floor((biten * SUS_SAYISI) / toplam))
-  const yildiz = hepsi.some((i) => i.toplam > 0 && i.biten === i.toplam)
-  return { biten, toplam, sus, yildiz }
+  const tamamlanan = hayaller.filter((g) => ['bitti', 'gerceklesti'].includes(durum(g)))
+  return { tamamlanan, sus: Math.min(tamamlanan.length, SUS_SAYISI), yildiz: tamamlanan.length > 0 }
 }
 
 // ---- Sürpriz kutusu ---------------------------------------------------------
