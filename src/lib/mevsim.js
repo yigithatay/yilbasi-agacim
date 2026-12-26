@@ -14,7 +14,7 @@ export const TEMALAR = {
     manzara: 'karliCam',
     sozler: [
       'Yeni yıl, yeni bir sayfa: ilk cümleyi bugün yaz.',
-      'Her biten adım, ağacına takılan bir süs.',
+      'Tamamlanan her hayal, ağacına takılan bir süs.',
       'Büyük hayaller küçük adımları sever.',
       'Bu yıl kendine verdiğin sözü tut.',
       'Yıldızı yakmak için tek bir hayal yeter.',

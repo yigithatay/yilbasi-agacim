@@ -139,3 +139,12 @@ body {
   .kizak { display: none; }
   .kivilcim, .rozet-parilti { animation: none; }
 }
+
+/* Yılbaşı ağacı: süsler sırayla takılır */
+@keyframes sus-tak {
+  from { transform: translateY(-14px) scale(0); opacity: 0; }
+  65% { transform: translateY(0) scale(1.25); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+.sus-tak { animation: sus-tak 0.5s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .sus-tak { animation: none; } }
