@@ -30,7 +30,8 @@ export default function App() {
       <UstMenu anaSayfa={() => git('board')} profilAc={() => git('profil')} profilde={ekran.ad === 'profil'} />
       {tema === 'yilbasi' && <YeniYilSayaci bugun={bugun} />}
       <MotivasyonSozu tema={tema} />
-      <main className="mx-auto max-w-5xl px-4 pb-48">
+      {/* Kenar boşlukları tıklamayı geçirir ki arkadaki süslere basılabilsin; ekranların kendisi normal tıklanır */}
+      <main className="pointer-events-none mx-auto max-w-5xl px-4 pb-48 *:pointer-events-auto">
         {ekran.ad === 'board' && <VisionBoard git={git} mektupAtildi={ekran.goalId === 'mektup-atildi'} />}
         {ekran.ad === 'sorular' && <SoruSihirbazi goalId={ekran.goalId} git={git} />}
         {ekran.ad === 'yol' && <YolHaritasi goalId={ekran.goalId} git={git} />}

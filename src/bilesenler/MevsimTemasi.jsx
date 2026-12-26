@@ -1,8 +1,10 @@
 // Mevsim teması: arka plan, uçuşan parçacıklar, alttaki manzara,
 // yılbaşında ışık zinciri ve dönen motivasyon sözleri.
-// Hepsi süs: tıklanmaz (pointer-events-none), ekran okuyucu okumaz (aria-hidden).
+// Hepsi süs: ekran okuyucu okumaz (aria-hidden), tıklanmaz (pointer-events-none).
+// Tıklanınca oynayan üç süs (ay, kardan adam, hediyeler) SahneSurprizleri.jsx içinde.
 import { useEffect, useMemo, useState } from 'react'
 import { TEMALAR } from '../lib/mevsim'
+import { Ay, Hediyeler, KardanAdam } from './SahneSurprizleri'
 
 // Her açılışta aynı dağılım olsun diye basit, tohumlu rastgele sayı
 function rastgele(tohum) {
@@ -126,54 +128,6 @@ function Manzara({ tur }) {
 
 // ---- Kenar süsleri ----
 
-function KardanAdam() {
-  return (
-    <svg viewBox="0 0 120 170" className="h-full w-full">
-      <ellipse cx="60" cy="162" rx="46" ry="7" fill="#000" opacity="0.15" />
-      <circle cx="60" cy="125" r="38" fill="#f8fbff" />
-      <circle cx="60" cy="72" r="28" fill="#f8fbff" />
-      <circle cx="60" cy="32" r="20" fill="#f8fbff" />
-      {/* atkı */}
-      <path d="M36 52 Q60 62 84 52 L84 60 Q60 70 36 60 Z" fill="#dc2626" />
-      <path d="M74 58 L82 84 L72 86 L68 60 Z" fill="#b91c1c" />
-      {/* şapka */}
-      <rect x="40" y="12" width="40" height="5" rx="2" fill="#1f2937" />
-      <rect x="47" y="-6" width="26" height="20" rx="2" fill="#1f2937" />
-      <rect x="47" y="8" width="26" height="4" fill="#dc2626" />
-      {/* yüz */}
-      <circle cx="53" cy="28" r="2.2" fill="#1f2937" />
-      <circle cx="67" cy="28" r="2.2" fill="#1f2937" />
-      <path d="M60 33 L76 36 L60 38 Z" fill="#f97316" />
-      <path d="M52 42 Q60 46 68 42" stroke="#1f2937" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      {/* düğmeler ve kollar */}
-      {[80, 96, 116, 134].map((y) => <circle key={y} cx="60" cy={y} r="3" fill="#1f2937" />)}
-      <path d="M34 74 L8 58 M14 62 L6 52 M88 74 L112 56 M106 60 L114 50" stroke="#6b4423" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function Hediyeler() {
-  const kutu = (x, w, h, renk, kurdele) => (
-    <g key={x}>
-      <rect x={x} y={150 - h} width={w} height={h} rx="3" fill={renk} />
-      <rect x={x + w / 2 - 4} y={150 - h} width="8" height={h} fill={kurdele} />
-      <rect x={x} y={150 - h + h * 0.35} width={w} height="7" fill={kurdele} />
-      <path d={`M${x + w / 2} ${150 - h} q-14 -14 -16 -2 q4 6 16 2 q12 -14 16 -2 q-4 6 -16 2`} fill={kurdele} />
-    </g>
-  )
-  return (
-    <svg viewBox="0 0 170 160" className="h-full w-full">
-      <ellipse cx="85" cy="152" rx="80" ry="6" fill="#000" opacity="0.15" />
-      {/* baston şeker */}
-      <path d="M150 150 V70 a12 12 0 0 0 -24 0" stroke="#fff" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M150 150 V70 a12 12 0 0 0 -24 0" stroke="#dc2626" strokeWidth="9" fill="none" strokeLinecap="round" strokeDasharray="7 7" />
-      {kutu(8, 58, 52, '#dc2626', '#f2c14e')}
-      {kutu(70, 46, 70, '#16a34a', '#fde68a')}
-      {kutu(40, 36, 30, '#2563eb', '#f8fafc')}
-    </svg>
-  )
-}
-
 // Üst köşelerden sarkan yılbaşı topları
 function AsiliToplar({ sag }) {
   const toplar = [
@@ -203,14 +157,14 @@ const KOSE_SUSLERI = {
   sonbahar: { sol: ['🎃', '🍄', '🦔'], sag: ['🌰', '🍎', '🧣'] },
 }
 
-function KenarSusleri({ tema }) {
+function KenarSusleri({ tema, bugun }) {
   if (tema === 'yilbasi' || tema === 'kis') {
     return (
       <>
         <div className="absolute bottom-2 left-4 h-48 w-36 max-sm:hidden"><KardanAdam /></div>
         {tema === 'yilbasi' && (
           <>
-            <div className="absolute bottom-1 right-4 h-36 w-40 max-sm:hidden"><Hediyeler /></div>
+            <div className="absolute bottom-1 right-4 h-36 w-40 max-sm:hidden"><Hediyeler bugun={bugun} /></div>
             <div className="absolute left-0 top-14 hidden h-24 w-28 lg:block xl:h-32 xl:w-40"><AsiliToplar /></div>
             <div className="absolute right-0 top-14 hidden h-24 w-28 lg:block xl:h-32 xl:w-40"><AsiliToplar sag /></div>
           </>
@@ -272,10 +226,7 @@ export function IsikCercevesi() {
 function Gokyuzu({ tema }) {
   return (
     <>
-      <div className="absolute right-[18%] top-24 h-16 w-16 max-sm:hidden rounded-full bg-amber-50 shadow-[0_0_60px_18px_rgba(255,244,214,0.25)] sm:h-20 sm:w-20">
-        <span className="absolute left-3 top-4 h-3 w-3 rounded-full bg-amber-100" />
-        <span className="absolute bottom-4 right-4 h-4 w-4 rounded-full bg-amber-100" />
-      </div>
+      <Ay />
       {tema === 'yilbasi' && (
         <svg viewBox="0 0 260 70" className="kizak absolute top-32 h-10 w-40 sm:h-14 sm:w-56">
           {/* geyikler */}
@@ -336,7 +287,7 @@ export function YeniYilSayaci({ bugun }) {
     metin = `🎉 Mutlu yıllar! ${yil} senin yılın olsun`
   } else return null
   return (
-    <div className="mt-4 flex justify-center">
+    <div className="pointer-events-none mt-4 flex justify-center">
       <span className="rozet-parilti rounded-full border border-altin/50 bg-black/30 px-4 py-1.5 text-sm font-bold text-altin backdrop-blur">
         {metin}
       </span>
@@ -370,7 +321,7 @@ export default function MevsimTemasi({ tema, bugun }) {
       <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-40 w-full sm:h-56">
         <Manzara tur={t.manzara} />
       </svg>
-      <KenarSusleri tema={tema} />
+      <KenarSusleri tema={tema} bugun={bugun} />
     </div>
   )
 }
@@ -406,7 +357,7 @@ export function MotivasyonSozu({ tema }) {
     return () => clearInterval(zaman)
   }, [sozler.length])
   return (
-    <p key={`${tema}-${sira}`} className="soz-belir mx-auto mt-5 max-w-xl px-4 text-center text-sm italic text-white/75">
+    <p key={`${tema}-${sira}`} className="soz-belir pointer-events-none mx-auto mt-5 max-w-xl px-4 text-center text-sm italic text-white/75">
       “{sozler[sira % sozler.length]}”
     </p>
   )
