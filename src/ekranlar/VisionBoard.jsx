@@ -1,14 +1,17 @@
 // Ana ekran: vision board kolajı, ağaç, hayal kartları ve yeni hayal ekleme.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { KATEGORILER } from '../data/ornekVeri'
 import { durum, fotografKontrol, hayalEkle, hayalleriGetir, hayalSil, ilerleme } from '../lib/hayaller'
 import { Fotograf, Hata, IlerlemeCubugu, KATEGORI_SIMGE, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 import { ozetVar, ozetYili, ozetZamani } from '../lib/ozet'
-import { useBugun } from '../lib/tarih'
+import { acilabilir, mektupAcilisi, mektuplariGetir } from '../lib/mektup'
+import { guzelTarih, useBugun } from '../lib/tarih'
+import AhsapKutu, { KalemKagit } from '../bilesenler/AhsapKutu'
 import HayalKolaji from '../bilesenler/HayalKolaji'
 import YilbasiAgaci from '../bilesenler/YilbasiAgaci'
+import { Zarf } from '../bilesenler/Zarf'
 
-export default function VisionBoard({ git }) {
+export default function VisionBoard({ git, mektupAtildi }) {
   const bugun = useBugun()
   const [hayaller, setHayaller] = useState(null)
   const [hata, setHata] = useState(null)
@@ -101,7 +104,65 @@ export default function VisionBoard({ git }) {
           </button>
         )}
       </div>
+
+      <MektupKutusu bugun={bugun} atildi={mektupAtildi} ac={() => git('mektuplar')} yaz={() => git('mektupyaz')} />
     </section>
+  )
+}
+
+// Sayfanın en altındaki mühürlü ahşap kutu ve yanındaki kalem kâğıt. Kutu, açılacak mektup olana kadar
+// (yıl sonu) açılmaz; yeni mektup kalemden yazılır.
+// Mektuplar okunamazsa ana ekran bozulmasın: kutu sayısız ve mühürlü görünür.
+function MektupKutusu({ bugun, atildi, ac, yaz }) {
+  const yer = useRef(null)
+  const [liste, setListe] = useState([])
+  const [aciliyor, setAciliyor] = useState(false)
+  const [deneme, setDeneme] = useState(0) // mühürlüyken kaç kez dokunuldu
+
+  useEffect(() => {
+    mektuplariGetir().then(setListe).catch(() => {})
+    if (atildi) yer.current.scrollIntoView({ block: 'center' }) // yeni mektubun kutuya düştüğü görülsün
+  }, [atildi])
+
+  // Kapak kalkarken kısa bir an bekle, sonra mektuplara geç
+  useEffect(() => {
+    if (!aciliyor) return
+    const azalt = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const sayac = setTimeout(ac, azalt ? 0 : 850)
+    return () => clearTimeout(sayac)
+  }, [aciliyor]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const hazir = liste.filter((m) => acilabilir(m, bugun)).length
+  const acilis = guzelTarih(liste.map((m) => m.opens_on).sort()[0] ?? mektupAcilisi(bugun))
+  const yazi = hazir
+    ? `${hazir} mektubun açılmayı bekliyor`
+    : deneme
+      ? `🔒 Kutu mühürlü. ${acilis} günü açılacak.`
+      : liste.length
+        ? `${liste.length} mektup yıl sonunu bekliyor`
+        : 'Yıl sonundaki kendine mektup yaz'
+
+  return (
+    <div ref={yer} className="mx-auto mt-16 w-full max-w-sm">
+      <div className="flex items-end justify-center gap-3">
+        <button
+          type="button"
+          onClick={() => (hazir ? setAciliyor(true) : setDeneme(deneme + 1))}
+          aria-label={hazir ? 'Mektup kutusunu aç' : 'Mektup kutusu, mühürlü'}
+          className="ahsap-kutu relative w-52 shrink"
+        >
+          {atildi && <Zarf className="kutuya-dus absolute left-1/2 top-0 w-20" />}
+          <div key={deneme} className={deneme ? 'kutu-kilitli' : atildi ? 'kutu-yerlesti' : ''}>
+            <AhsapKutu sayi={liste.length} hazir={hazir > 0} aciliyor={aciliyor} className="w-full" />
+          </div>
+        </button>
+        <button type="button" onClick={yaz} className="kalem-kagit w-24 shrink-0 text-center text-sm font-semibold">
+          <KalemKagit className="w-full" />
+          <span className="mt-1 block">Mektup yaz</span>
+        </button>
+      </div>
+      <p role="status" className={`mt-3 text-center text-sm font-semibold ${hazir ? 'text-altin' : 'text-emerald-100'}`}>{yazi}</p>
+    </div>
   )
 }
 
