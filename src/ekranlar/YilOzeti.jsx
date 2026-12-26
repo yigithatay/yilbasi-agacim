@@ -1,6 +1,6 @@
 // Yılın Özeti: tam ekran, dokundukça ya da kaydırdıkça ilerleyen kartlar. Her kartın kendi küçük sahnesi var.
 // Animasyonların hepsi index.css'te ("Yılın Özeti"); hareketi azaltan cihazlarda durur.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { KATEGORILER } from '../data/ornekVeri'
 import { hayalleriGetir } from '../lib/hayaller'
 import { ozetHesapla, ozetResmi, ozetYili, sureYaz } from '../lib/ozet'
@@ -9,13 +9,14 @@ import { acilabilir, mektuplariGetir } from '../lib/mektup'
 import { bugunuIsaretle } from '../lib/seri'
 import { guzelTarih, useBugun } from '../lib/tarih'
 import { Fotograf, Hata, KATEGORI_SIMGE } from '../bilesenler/ortak'
+import AhsapKutu from '../bilesenler/AhsapKutu'
 import YilbasiAgaci from '../bilesenler/YilbasiAgaci'
-import { MektupAc } from '../bilesenler/Zarf'
+import { MektupAc, Zarf } from '../bilesenler/Zarf'
 
 export default function YilOzeti({ git }) {
   const bugun = useBugun()
   const { profil } = useProfil()
-  const [veri, setVeri] = useState(null) // { hayaller, ozet, mektuplar }
+  const [veri, setVeri] = useState(null) // { hayaller, ozet, mektupSayisi, mektuplar }
   const [hata, setHata] = useState(null)
   const [sira, setSira] = useState(0)
   const kapat = () => git('board')
@@ -27,6 +28,7 @@ export default function YilOzeti({ git }) {
         gecerli && setVeri({
           hayaller,
           ozet: ozetHesapla(hayaller, gunler),
+          mektupSayisi: mektuplar.length,
           mektuplar: mektuplar.filter((m) => acilabilir(m, bugun) && m.opens_on.startsWith(String(ozetYili(bugun)))),
         }),
       )
@@ -119,7 +121,7 @@ export default function YilOzeti({ git }) {
   )
 }
 
-function kartlariKur({ hayaller, ozet, mektuplar, isim, yil }) {
+function kartlariKur({ hayaller, ozet, mektupSayisi, mektuplar, isim, yil }) {
   const enCok = ozet.kategoriler[0]
   return [
     {
@@ -179,6 +181,7 @@ function kartlariKur({ hayaller, ozet, mektuplar, isim, yil }) {
           <p className="text-2xl font-bold">gün üst üste</p>
           <SeriNoktalari gun={ozet.enUzunSeri} />
           <p className="mt-6 text-white/85">Toplam {ozet.toplamGun} gün buraya uğradın.</p>
+          {mektupSayisi > 0 && mektuplar.length === 0 && <p className="mt-2 text-white/85">💌 Kendine <b className="text-altin">{mektupSayisi} mektup</b> yazdın.</p>}
         </>
       ),
     },
@@ -196,15 +199,15 @@ function kartlariKur({ hayaller, ozet, mektuplar, isim, yil }) {
         </>
       ),
     },
+    mektuplar.length > 0 && {
+      zemin: 'linear-gradient(160deg, #3b0764, #9f1239 55%, #0f2a44)',
+      isik: ['#fda4af55', '#fde68a44'],
+      icerik: <MektupSayfasi mektuplar={mektuplar} />,
+    },
     ozet.gerceklesen.length > 0 && {
       zemin: 'linear-gradient(160deg, #78350f, #b45309 50%, #14532d)',
       isik: ['#fde04766', '#86efac44'],
       icerik: <HayalGercek hayaller={ozet.gerceklesen} />,
-    },
-    mektuplar.length > 0 && {
-      zemin: 'linear-gradient(160deg, #3b0764, #9f1239 55%, #0f2a44)',
-      isik: ['#fda4af55', '#fde68a44'],
-      icerik: <MektupKarti mektuplar={mektuplar} />,
     },
     {
       zemin: 'linear-gradient(180deg, #06231a, #0b3d2e 45%, #0f2a44)',
@@ -238,47 +241,174 @@ function Sayi({ deger }) {
   )
 }
 
+// Önce "şu kadar hayalin gerçek oldu" ve dağıtılan kartlar, sonra kartlar tek tek.
 function HayalGercek({ hayaller }) {
-  const [i, setI] = useState(0)
+  const [i, setI] = useState(null) // null: bütün kartlar
+  const baslik = useRef(null)
+  const adet = hayaller.length
+
+  // Kart değişince küçük ekranda da başlıktan başlasın
+  useEffect(() => {
+    baslik.current?.scrollIntoView({ block: 'nearest' })
+  }, [i])
+
+  if (i === null) {
+    return (
+      <>
+        <Sayi deger={adet} />
+        <h2 className="text-3xl font-extrabold">hayalin gerçek oldu!</h2>
+        <button type="button" onClick={() => setI(0)} className="mt-5 rounded-xl bg-altin px-6 py-3 font-bold text-slate-900 shadow-lg hover:brightness-95">
+          {adet === 1 ? 'Kartı aç' : 'Tek tek bak'}
+        </button>
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-2 gap-y-4">
+          {hayaller.map((h, sira) => (
+            <li key={h.id} className="hayal-dagit w-24" style={{ '--aci': `${((sira * 5) % 11) - 5}deg`, animationDelay: `${0.9 + Math.min(sira * 0.18, 2)}s` }}>
+              <button type="button" onClick={() => setI(sira)} className="block w-full rounded-sm bg-white p-1.5 pb-2 text-slate-900 shadow-2xl transition hover:scale-105">
+                <Fotograf url={h.real_photo_url ?? h.dream_photo_url} alt="" className="aspect-square w-full" />
+                <span className="mt-1.5 line-clamp-2 block break-words text-xs font-bold leading-tight">{h.title}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
   const h = hayaller[i]
+  const ok = 'flex h-11 w-11 items-center justify-center rounded-full bg-black/25 text-xl font-bold hover:bg-black/40 disabled:opacity-30'
+  const damga = <span aria-hidden className="ozet-damga absolute -left-8 top-5 rounded-lg border-4 border-red-600 bg-white/90 px-3 py-1 text-lg font-black uppercase text-red-600">Oldu!</span>
   return (
     <>
-      <h2 className="text-3xl font-extrabold">{hayaller.length === 1 ? 'Bir hayalin gerçek oldu' : `${hayaller.length} hayalin gerçek oldu`}</h2>
-      <p className="mt-2 break-words text-lg text-white/85">{h.title}</p>
-      <div key={h.id} className="relative mx-auto mt-6 w-full max-w-xs pb-6">
-        <figure className="ozet-foto-sol w-3/4 rotate-[-5deg] rounded-sm bg-white p-2 pb-3 text-slate-900 shadow-2xl">
-          <Fotograf url={h.dream_photo_url} alt="Hayal" className="aspect-square w-full" />
-          <figcaption className="mt-2 text-sm font-semibold">Hayal</figcaption>
-        </figure>
-        <figure className="ozet-foto-sag relative -mt-28 ml-auto w-3/4 rotate-[4deg] rounded-sm bg-white p-2 pb-3 text-slate-900 shadow-2xl">
-          <Fotograf url={h.real_photo_url} alt="Gerçek" className="aspect-square w-full" />
-          <figcaption className="mt-2 text-sm font-semibold">Gerçek ⭐</figcaption>
-          <span aria-hidden className="ozet-flas absolute inset-0 bg-white" />
-          <span aria-hidden className="ozet-damga absolute -left-8 top-5 rounded-lg border-4 border-red-600 bg-white/90 px-3 py-1 text-lg font-black uppercase text-red-600">Oldu!</span>
-        </figure>
-      </div>
-      {hayaller.length > 1 && (
-        <button type="button" onClick={() => setI((i + 1) % hayaller.length)} className="rounded-full bg-black/25 px-4 py-2 text-sm font-semibold hover:bg-black/40">
-          Sıradaki hayal ({i + 1}/{hayaller.length})
-        </button>
+      <h2 key={h.id} ref={baslik} className="scroll-mt-4 break-words text-3xl font-extrabold">{h.title}</h2>
+      {h.real_photo_url ? (
+        <div key={`${h.id}f`} className="relative mx-auto mt-6 w-full max-w-xs pb-6">
+          <figure className="ozet-foto-sol w-3/4 rotate-[-5deg] rounded-sm bg-white p-2 pb-3 text-slate-900 shadow-2xl">
+            <Fotograf url={h.dream_photo_url} alt="Hayal" className="aspect-square w-full" />
+            <figcaption className="mt-2 text-sm font-semibold">Hayal</figcaption>
+          </figure>
+          <figure className="ozet-foto-sag relative -mt-28 ml-auto w-3/4 rotate-[4deg] rounded-sm bg-white p-2 pb-3 text-slate-900 shadow-2xl">
+            <Fotograf url={h.real_photo_url} alt="Gerçek" className="aspect-square w-full" />
+            <figcaption className="mt-2 text-sm font-semibold">Gerçek ⭐</figcaption>
+            <span aria-hidden className="ozet-flas absolute inset-0 bg-white" />
+            {damga}
+          </figure>
+        </div>
+      ) : (
+        <div key={`${h.id}f`} className="mx-auto mt-8 w-3/4 max-w-64 pb-6">
+          <figure className="ozet-foto-sag relative rotate-[3deg] rounded-sm bg-white p-2 pb-3 text-slate-900 shadow-2xl">
+            <Fotograf url={h.dream_photo_url} alt="Hayal" className="aspect-square w-full" />
+            <figcaption className="mt-2 text-sm font-semibold">Bütün adımlar tamam ⭐</figcaption>
+            <span aria-hidden className="ozet-flas absolute inset-0 bg-white" />
+            {damga}
+          </figure>
+        </div>
       )}
+      <div className="flex items-center justify-center gap-4">
+        <button type="button" onClick={() => setI(i - 1)} disabled={i === 0} aria-label="Önceki hayal" className={ok}>‹</button>
+        <button type="button" onClick={() => setI(null)} className="rounded-full bg-black/25 px-4 py-2 text-sm font-semibold hover:bg-black/40">
+          {i + 1} / {adet} · Bütün kartlar
+        </button>
+        <button type="button" onClick={() => setI(i + 1)} disabled={i === adet - 1} aria-label="Sonraki hayal" className={ok}>›</button>
+      </div>
     </>
   )
 }
 
-function MektupKarti({ mektuplar }) {
-  const [i, setI] = useState(0)
-  const m = mektuplar[i]
+// Mektupların kendi sayfası: mühür kırılır, kutu açılır, zarflar uçuşarak dışarı çıkar. Zarfa dokununca o mektup açılır.
+function MektupSayfasi({ mektuplar }) {
+  const [asama, setAsama] = useState('muhurlu') // muhurlu → titriyor → aciliyor → acik
+  const [okunan, setOkunan] = useState(null)
+  const [okunmus, setOkunmus] = useState(() => new Set())
+  const kutu = useRef(null)
+  const zarflar = useRef(null)
+
+  useEffect(() => {
+    const sonraki = { titriyor: ['aciliyor', 550], aciliyor: ['acik', 450] }[asama]
+    if (!sonraki) return
+    const sayac = setTimeout(() => setAsama(sonraki[0]), sonraki[1])
+    return () => clearTimeout(sayac)
+  }, [asama])
+
+  // Zarflar kutunun ağzından fırlar, havada döner ve yerine süzülür
+  useLayoutEffect(() => {
+    if (asama !== 'acik' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const k = kutu.current.getBoundingClientRect()
+    const ucuslar = [...zarflar.current.children].map((z, i) => {
+      const r = z.getBoundingClientRect()
+      const x = k.left + k.width / 2 - (r.left + r.width / 2)
+      const y = k.top + k.height * 0.45 - (r.top + r.height / 2)
+      const yon = i % 2 ? 1 : -1
+      return z.animate(
+        [
+          { transform: `translate(${x}px, ${y}px) scale(0.3)`, opacity: 0 },
+          { transform: `translate(${x + yon * 25}px, ${y - 70}px) scale(0.6) rotate(${yon * 25}deg)`, opacity: 1, offset: 0.2 },
+          { transform: `translate(${x * 0.4 + yon * 70}px, ${y - 130}px) scale(1.15) rotate(${yon * -40}deg)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${yon * -18}px, -30px) rotate(${yon * 14}deg)`, offset: 0.8 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 1900, delay: Math.min(i * 170, 1500), easing: 'ease-in-out', fill: 'backwards' },
+      )
+    })
+    return () => ucuslar.forEach((u) => u.cancel())
+  }, [asama])
+
+  if (okunan) {
+    return (
+      <>
+        <h2 className="break-words text-3xl font-extrabold">{okunan.title ?? 'Sana bir mektup var'}</h2>
+        <p className="mt-2 text-white/85">{guzelTarih(okunan.written_on)} günü kendine yazmıştın.</p>
+        <div className="mt-6">
+          <MektupAc
+            mektup={okunan}
+            acikBasla={okunmus.has(okunan.id)}
+            acildi={() => setOkunmus((o) => new Set(o).add(okunan.id))}
+          />
+        </div>
+        {mektuplar.length > 1 && (
+          <button type="button" onClick={() => setOkunan(null)} className="mt-5 rounded-full bg-black/25 px-4 py-2 text-sm font-semibold hover:bg-black/40">
+            ← Diğer mektuplar
+          </button>
+        )}
+      </>
+    )
+  }
+
+  const acik = asama === 'acik'
   return (
     <>
-      <h2 className="break-words text-3xl font-extrabold">{m.title ?? 'Sana bir mektup var'}</h2>
-      <p className="mt-2 text-white/85">{guzelTarih(m.written_on)} günü kendine yazmıştın.</p>
-      <div className="mt-6"><MektupAc key={m.id} mektup={m} /></div>
-      {mektuplar.length > 1 && (
-        <button type="button" onClick={() => setI((i + 1) % mektuplar.length)} className="mt-5 rounded-full bg-black/25 px-4 py-2 text-sm font-semibold hover:bg-black/40">
-          Sıradaki mektup ({i + 1}/{mektuplar.length})
-        </button>
-      )}
+      <h2 className="text-3xl font-extrabold">{acik ? 'Mektupların geldi!' : 'Mektup kutunun zamanı geldi'}</h2>
+      <p className="mt-2 text-white/85">
+        {acik ? 'Okumak istediğine dokun.' : `Kendine yazdığın ${mektuplar.length} mektup bugünü bekledi.`}
+      </p>
+      <div ref={kutu} className="mx-auto mt-16 w-52">
+        {/* Titreme iç kutuda: dıştakinin sahneye giriş animasyonu yeniden başlamasın */}
+        <div className={asama === 'titriyor' ? 'kutu-kilitli' : ''}>
+          <AhsapKutu sayi={acik ? 0 : mektuplar.length} aciliyor={asama === 'aciliyor' || acik} className="w-full" />
+        </div>
+      </div>
+      <div className="relative mt-6 min-h-24">
+        {!acik && (
+          <button
+            type="button"
+            onClick={() => setAsama('titriyor')}
+            disabled={asama !== 'muhurlu'}
+            className="absolute left-1/2 top-2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl bg-altin px-6 py-3 font-bold text-slate-900 shadow-lg transition hover:brightness-95 disabled:opacity-0"
+          >
+            🔓 Kutunun mührünü kır
+          </button>
+        )}
+        {/* Yer baştan ayrılır ki kutu açılınca sayfa zıplamasın */}
+        <ul ref={zarflar} className={`flex flex-wrap justify-center gap-3 ${acik ? '' : 'invisible'}`}>
+          {mektuplar.map((m, i) => (
+            <li key={m.id} className="w-24">
+              <button type="button" onClick={() => setOkunan(m)} className="mektup-suzul block w-full" style={{ animationDelay: `${-i * 0.7}s` }}>
+                <Zarf className={`w-full drop-shadow-lg ${okunmus.has(m.id) ? 'opacity-60' : ''}`} />
+                <span className="mt-1 line-clamp-2 block break-words text-xs font-semibold">{m.title ?? guzelTarih(m.written_on)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
     </>
   )
 }

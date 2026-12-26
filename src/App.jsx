@@ -8,6 +8,7 @@ import YilOzeti from './ekranlar/YilOzeti'
 import Mektuplar, { MektupYaz } from './ekranlar/Mektuplar'
 import Profil from './ekranlar/Profil'
 import UstMenu from './bilesenler/UstMenu'
+import SusKutlama from './bilesenler/SusKutlama'
 import DemoModu from './bilesenler/DemoModu'
 import { useBugun } from './lib/tarih'
 import { temaAdi } from './lib/mevsim'
@@ -40,6 +41,7 @@ export default function App() {
         {ekran.ad === 'yilsonu' && <YilSonu goalId={ekran.goalId} git={git} />}
       </main>
       <DemoModu />
+      <SusKutlama git={git} />
       {tema === 'yilbasi' && <IsikCercevesi />}
     </div>
   )

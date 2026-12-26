@@ -1,13 +1,17 @@
 // Üst menüdeki 🔥 sayacı, tıklanınca açılan takvim ve "serin koptu" uyarısı.
 import { useEffect, useState } from 'react'
+import { durum as hayalDurumu, hayalleriGetir } from '../lib/hayaller'
 import { bugunuIsaretle } from '../lib/seri'
 import { isoGun, useBugun } from '../lib/tarih'
 import Pencere from './Pencere'
+import SonenAtes from './SonenAtes'
 
 export default function StreakSayaci() {
   const bugun = useBugun()
   const [durum, setDurum] = useState(null) // { gunler, seri }
   const [kopus, setKopus] = useState(null) // { eskiSeri, kacanGun }
+  const [neden, setNeden] = useState(null) // { title, metin }: seri kopunca hatırlatılan cevap
+  const [yandi, setYandi] = useState(false) // "Yeniden başla"ya basıldı, ateş tutuşuyor
   const [takvimAcik, setTakvimAcik] = useState(false)
 
   // Uygulama açılınca ve gün değişince bugünü işaretle.
@@ -28,6 +32,31 @@ export default function StreakSayaci() {
     }
   }, [bugun])
 
+  // Seri koptuysa kullanıcının kendi "Neden önemli?" cevabını göster. Bulunamazsa pencere onsuz da açılır.
+  useEffect(() => {
+    if (!kopus) return
+    let gecerli = true
+    hayalleriGetir()
+      .then((hayaller) => {
+        const g = hayaller.find((h) => hayalDurumu(h) === 'yolda' && h.answers?.neden?.trim())
+        if (gecerli) setNeden(g ? { title: g.title, metin: g.answers.neden } : null)
+      })
+      .catch(() => {})
+    return () => {
+      gecerli = false
+    }
+  }, [kopus])
+
+  // Ateşin yeniden yandığı görülsün, sonra pencere kapansın
+  useEffect(() => {
+    if (!yandi) return
+    const sayac = setTimeout(() => {
+      setKopus(null)
+      setYandi(false)
+    }, 1300)
+    return () => clearTimeout(sayac)
+  }, [yandi])
+
   if (!durum) return null // yüklenmediyse yanlış sayı göstermektense hiç gösterme
 
   return (
@@ -44,18 +73,25 @@ export default function StreakSayaci() {
       {kopus && (
         <Pencere baslikId="kopus-baslik" kapat={() => setKopus(null)}>
           <div className="text-center">
-            <p className="text-5xl" aria-hidden>💔</p>
-            <h2 id="kopus-baslik" className="mt-3 text-xl font-bold">Serin koptu</h2>
+            <SonenAtes yaniyor={yandi} className="mx-auto h-32" />
+            <h2 id="kopus-baslik" className="mt-3 text-xl font-bold">{yandi ? 'Ateşin yeniden yandı!' : 'Serinin ateşi söndü'}</h2>
             <p className="mt-2">
               {kopus.kacanGun} gün uğramadın, {kopus.eskiSeri} günlük serin sona erdi.
             </p>
-            <p className="mt-1">Hayallerin yerinde duruyor. Bugün yeni serinin ilk günü.</p>
+            {neden && (
+              <figure className="mt-4 rounded-xl bg-[#f6f0e4] px-4 py-3 text-[#3d3128]">
+                <figcaption className="break-words text-sm">“{neden.title}” için demiştin ki:</figcaption>
+                <blockquote className="mt-1 break-words font-serif text-lg italic">{neden.metin}</blockquote>
+              </figure>
+            )}
+            <p className="mt-4">Hayallerin yerinde duruyor. Bugün yeni serinin ilk günü.</p>
             <button
               type="button"
-              onClick={() => setKopus(null)}
+              onClick={() => setYandi(true)}
+              disabled={yandi}
               className="mt-5 w-full rounded-xl bg-red-600 px-5 py-3 font-semibold text-white hover:bg-red-700"
             >
-              Yeniden başla
+              🔥 Yeniden yak
             </button>
           </div>
         </Pencere>

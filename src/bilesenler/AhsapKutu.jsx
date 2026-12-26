@@ -72,13 +72,19 @@ export default function AhsapKutu({ sayi = 0, hazir = false, aciliyor = false, c
         <path d="M20 66Q18 40 48 38H272Q302 40 300 66Q292 74 284 63Q274 54 264 62Q250 74 238 60Q222 50 206 59Q190 70 176 57Q158 48 142 58Q126 70 112 58Q96 50 82 60Q66 73 54 61Q42 53 34 65Q26 74 20 66Z" fill="#fff" />
       </g>
 
-      {/* Kapağı gövdeye bağlayan mum mühür */}
-      <g className="kutu-muhru">
-        <path d="M150 86H170V150L160 142L150 150Z" fill="#991b1b" />
-        <path d="M160 88C171 82 181 90 187 96C196 101 193 111 195 119C196 129 187 134 182 141C175 149 167 145 158 149C148 151 141 144 134 139C125 133 128 124 124 115C123 105 132 100 138 93C145 86 152 90 160 88Z" fill="#b91c1c" />
-        <circle cx="160" cy="118" r="23" fill="#c62828" stroke="#7f1d1d" strokeWidth="2.5" />
-        <path d="M160 101L174 118H167L178 132H142L153 118H146Z" fill="#fecaca" />
-      </g>
+      {/* Kapağı gövdeye bağlayan mum mühür: açılırken ortadan ikiye kırılır */}
+      <clipPath id={`${id}sol`}><path d="M100 70H164L153 98L167 112L154 126L164 140L158 165H100Z" /></clipPath>
+      <clipPath id={`${id}sag`}><path d="M220 70H164L153 98L167 112L154 126L164 140L158 165H220Z" /></clipPath>
+      {['sol', 'sag'].map((yan) => (
+        <g key={yan} className={`kutu-muhru kutu-muhru-${yan}`}>
+          <g clipPath={`url(#${id}${yan})`}>
+            <path d="M150 86H170V150L160 142L150 150Z" fill="#991b1b" />
+            <path d="M160 88C171 82 181 90 187 96C196 101 193 111 195 119C196 129 187 134 182 141C175 149 167 145 158 149C148 151 141 144 134 139C125 133 128 124 124 115C123 105 132 100 138 93C145 86 152 90 160 88Z" fill="#b91c1c" />
+            <circle cx="160" cy="118" r="23" fill="#c62828" stroke="#7f1d1d" strokeWidth="2.5" />
+            <path d="M160 101L174 118H167L178 132H142L153 118H146Z" fill="#fecaca" />
+          </g>
+        </g>
+      ))}
     </svg>
   )
 }

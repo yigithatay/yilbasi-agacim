@@ -202,6 +202,18 @@ export async function adimIsaretle(adim, bitti) {
   return data
 }
 
+// Adımın yazısını ve/veya tarihini değiştirir: { title, due_date }. Güncellenen adımı döndürür.
+export async function adimGuncelle(adim, degisen) {
+  if (ORNEK_MOD) {
+    const s = bellek.steps.find((x) => x.id === adim.id)
+    Object.assign(s, degisen)
+    return { ...s }
+  }
+  const { data, error } = await (await sb()).from('steps').update(degisen).eq('id', adim.id).select().single()
+  hataVer(error)
+  return data
+}
+
 // Yıl sonu: gerçekleşmiş hâlin fotoğrafını yükler.
 export async function gercekFotografYukle(goal, dosya) {
   const foto = await fotografYukle(dosya)

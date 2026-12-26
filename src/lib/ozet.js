@@ -48,7 +48,8 @@ export function ozetHesapla(hayaller, gunler) {
     kategoriler,
     enUzunSeri: enUzunSeri(gunler),
     toplamGun: gunler.size,
-    gerceklesen: hayaller.filter((g) => g.real_photo_url),
+    // Tamamlanan bütün hayaller; gerçek fotoğrafı olmayanlar da sayılır
+    gerceklesen: hayaller.filter((g) => ['bitti', 'gerceklesti'].includes(durum(g))),
     neden: [...hayaller].sort((a, b) => bitenAdimlar([b]).length - bitenAdimlar([a]).length).find((g) => g.answers?.neden?.trim()) ?? null,
   }
 }
