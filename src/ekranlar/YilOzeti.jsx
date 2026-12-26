@@ -5,23 +5,31 @@ import { KATEGORILER } from '../data/ornekVeri'
 import { hayalleriGetir } from '../lib/hayaller'
 import { ozetHesapla, ozetResmi, ozetYili, sureYaz } from '../lib/ozet'
 import { useProfil } from '../lib/profil'
+import { acilabilir, mektuplariGetir } from '../lib/mektup'
 import { bugunuIsaretle } from '../lib/seri'
 import { guzelTarih, useBugun } from '../lib/tarih'
 import { Fotograf, Hata, KATEGORI_SIMGE } from '../bilesenler/ortak'
 import YilbasiAgaci from '../bilesenler/YilbasiAgaci'
+import { MektupAc } from '../bilesenler/Zarf'
 
 export default function YilOzeti({ git }) {
   const bugun = useBugun()
   const { profil } = useProfil()
-  const [veri, setVeri] = useState(null) // { hayaller, ozet }
+  const [veri, setVeri] = useState(null) // { hayaller, ozet, mektuplar }
   const [hata, setHata] = useState(null)
   const [sira, setSira] = useState(0)
   const kapat = () => git('board')
 
   useEffect(() => {
     let gecerli = true
-    Promise.all([hayalleriGetir(), bugunuIsaretle(bugun)])
-      .then(([hayaller, { gunler }]) => gecerli && setVeri({ hayaller, ozet: ozetHesapla(hayaller, gunler) }))
+    Promise.all([hayalleriGetir(), bugunuIsaretle(bugun), mektuplariGetir().catch(() => [])]) // mektupsuz da özet açılır
+      .then(([hayaller, { gunler }, mektuplar]) =>
+        gecerli && setVeri({
+          hayaller,
+          ozet: ozetHesapla(hayaller, gunler),
+          mektuplar: mektuplar.filter((m) => acilabilir(m, bugun) && m.opens_on.startsWith(String(ozetYili(bugun)))),
+        }),
+      )
       .catch((e) => {
         console.error(e)
         if (gecerli) setHata('Özetin hazırlanamadı. Tekrar dene.')
@@ -111,7 +119,7 @@ export default function YilOzeti({ git }) {
   )
 }
 
-function kartlariKur({ hayaller, ozet, isim, yil }) {
+function kartlariKur({ hayaller, ozet, mektuplar, isim, yil }) {
   const enCok = ozet.kategoriler[0]
   return [
     {
@@ -193,6 +201,11 @@ function kartlariKur({ hayaller, ozet, isim, yil }) {
       isik: ['#fde04766', '#86efac44'],
       icerik: <HayalGercek hayaller={ozet.gerceklesen} />,
     },
+    mektuplar.length > 0 && {
+      zemin: 'linear-gradient(160deg, #3b0764, #9f1239 55%, #0f2a44)',
+      isik: ['#fda4af55', '#fde68a44'],
+      icerik: <MektupKarti mektuplar={mektuplar} />,
+    },
     {
       zemin: 'linear-gradient(180deg, #06231a, #0b3d2e 45%, #0f2a44)',
       isik: ['#fde04733', '#34d39944'],
@@ -247,6 +260,23 @@ function HayalGercek({ hayaller }) {
       {hayaller.length > 1 && (
         <button type="button" onClick={() => setI((i + 1) % hayaller.length)} className="rounded-full bg-black/25 px-4 py-2 text-sm font-semibold hover:bg-black/40">
           Sıradaki hayal ({i + 1}/{hayaller.length})
+        </button>
+      )}
+    </>
+  )
+}
+
+function MektupKarti({ mektuplar }) {
+  const [i, setI] = useState(0)
+  const m = mektuplar[i]
+  return (
+    <>
+      <h2 className="break-words text-3xl font-extrabold">{m.title ?? 'Sana bir mektup var'}</h2>
+      <p className="mt-2 text-white/85">{guzelTarih(m.written_on)} günü kendine yazmıştın.</p>
+      <div className="mt-6"><MektupAc key={m.id} mektup={m} /></div>
+      {mektuplar.length > 1 && (
+        <button type="button" onClick={() => setI((i + 1) % mektuplar.length)} className="mt-5 rounded-full bg-black/25 px-4 py-2 text-sm font-semibold hover:bg-black/40">
+          Sıradaki mektup ({i + 1}/{mektuplar.length})
         </button>
       )}
     </>

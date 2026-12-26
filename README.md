@@ -56,7 +56,7 @@ npm run build    # canlı sürüm (dist/)
 
 ### Supabase kurulumu
 
-1. SQL Editor'de sırayla `supabase/01-kurulum.sql` ve `supabase/03-profil.sql` dosyalarını çalıştır.
+1. SQL Editor'de sırayla `supabase/01-kurulum.sql`, `03-profil.sql`, `04-iki-faktor.sql` ve `05-mektup.sql` dosyalarını çalıştır.
    `02-ornek-veri.sql` isteğe bağlıdır: seçilen hesaba örnek veri ekler ama **o hesabın mevcut verisini siler**.
 2. E-postayla giriş ayarlarında *Confirm email* kapalı olsun. Şifre kuralını en az 8 karakter; küçük harf, büyük harf, rakam ve işaret olarak seç.
 3. Proje adresini ve *publishable* anahtarı `.env.local` dosyasına yaz. `service_role` anahtarı bu projede hiç kullanılmaz.

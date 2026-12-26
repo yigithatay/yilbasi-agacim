@@ -228,3 +228,71 @@ body {
   .ozet-kapak { transform: translate(30px, -50px) rotate(20deg); }
   .ozet-damga { transform: rotate(-14deg); }
 }
+
+/* Mektup: mühür önce çatlar (0.7s), kırılır (1s), kapak kalkar (1.4s), kâğıt çıkar (1.9s) */
+@keyframes zarf-titre { 0%, 100% { transform: none; } 20% { transform: translateX(-4px) rotate(-1.5deg); } 40% { transform: translateX(4px) rotate(1.5deg); } 60% { transform: translateX(-3px) rotate(-1deg); } 80% { transform: translateX(3px) rotate(1deg); } }
+@keyframes zarf-catlak { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes zarf-sol { 0% { transform: none; opacity: 1; } 25% { transform: translate(-16px, -12px) rotate(-14deg); opacity: 1; } 100% { transform: translate(-70px, 130px) rotate(-110deg); opacity: 0; } }
+@keyframes zarf-sag { 0% { transform: none; opacity: 1; } 25% { transform: translate(16px, -12px) rotate(14deg); opacity: 1; } 100% { transform: translate(74px, 130px) rotate(120deg); opacity: 0; } }
+@keyframes zarf-parca { 0% { transform: none; opacity: 1; } 100% { transform: translate(var(--x), var(--y)) rotate(var(--d)); opacity: 0; } }
+@keyframes zarf-halka { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes zarf-kapan { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes zarf-acil { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes zarf-cik { 0% { transform: none; } 100% { transform: translateY(-120px); } }
+@keyframes zarf-gizle { to { opacity: 0; } }
+@keyframes muhur-bas { 0% { transform: scale(3.5) rotate(-25deg); opacity: 0; } 60% { transform: scale(0.88); opacity: 1; } 80% { transform: scale(1.06); } 100% { transform: none; opacity: 1; } }
+@keyframes mektup-kagit { from { transform: translateY(60px) scale(0.75); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.zarf-kapak { transform-box: fill-box; transform-origin: top; }
+.zarf-ust-kapak { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); }
+.zarf-sol, .zarf-sag, .zarf-muhur { transform-box: fill-box; transform-origin: center; }
+.zarf-catlak { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+
+.zarf-aciliyor { animation: zarf-titre 0.35s ease-in-out 2; }
+.zarf-aciliyor .zarf-catlak { opacity: 1; animation: zarf-catlak 0.6s 0.15s ease-in both, zarf-gizle 0.01s 0.95s forwards; }
+.zarf-aciliyor .zarf-sol { animation: zarf-sol 0.9s 0.95s ease-in both; }
+.zarf-aciliyor .zarf-sag { animation: zarf-sag 0.9s 0.95s ease-in both; }
+.zarf-parca { animation: zarf-parca 0.8s 0.95s ease-out both; }
+.zarf-halka { animation: zarf-halka 0.6s 0.95s ease-out both; }
+.zarf-aciliyor .zarf-kapak { animation: zarf-kapan 0.25s 1.45s ease-in both; }
+.zarf-aciliyor .zarf-ust-kapak { animation: zarf-acil 0.3s 1.7s ease-out both; }
+.zarf-aciliyor .zarf-kagit { animation: zarf-cik 0.9s 2s ease-out both; }
+
+.zarf-muhurleniyor .zarf-kagit { animation: zarf-cik 0.7s 0.2s ease-in reverse both; }
+.zarf-muhurleniyor .zarf-ust-kapak { animation: zarf-acil 0.25s 0.95s ease-in reverse both; }
+.zarf-muhurleniyor .zarf-kapak { animation: zarf-kapan 0.25s 1.2s ease-out reverse both; }
+.zarf-muhurleniyor .zarf-muhur { animation: muhur-bas 0.45s 1.55s ease-out both; }
+.muhur-yazi { animation: ozet-belir 0.4s 1.9s ease-out both; }
+
+.mektup-kagit { animation: mektup-kagit 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+.mektup-satir { animation: ozet-kelime 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .zarf-muhurleniyor *, .zarf-aciliyor, .zarf-aciliyor *, .muhur-yazi, .mektup-kagit, .mektup-satir { animation: none !important; }
+  .zarf-parca, .zarf-halka { display: none; }
+}
+
+/* Ahşap kutu: üstüne gelince kapak kıpırdar, dokununca mühür düşer ve kapak kalkar */
+.kutu-kapagi { transform-box: fill-box; transform-origin: 4% 100%; transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.4, 1.2); }
+.kutu-zarf { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.kutu-muhru { transform-box: fill-box; transform-origin: center; transition: transform 0.45s ease-in, opacity 0.45s ease-in; }
+.kutu-isik { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity 0.4s; }
+.kutu-hazir .kutu-kapagi { transform: translateY(-16px) rotate(-7deg); }
+.kutu-hazir .kutu-zarf { transform: translateY(-20px); }
+.kutu-hazir .kutu-muhru { display: none; }
+.kutu-hazir .kutu-isik { opacity: 1; animation: ozet-nabiz 2.4s ease-in-out infinite; }
+.kutu-aciliyor .kutu-kapagi { transform: translateY(-34px) rotate(-24deg); }
+.kutu-aciliyor .kutu-zarf { transform: translateY(-48px); }
+.kutu-aciliyor .kutu-muhru { transform: translateY(90px) rotate(50deg); opacity: 0; }
+.kutu-aciliyor .kutu-isik { opacity: 1; }
+@keyframes kutu-kilitli { 0%, 100% { transform: none; } 20% { transform: translateX(-6px) rotate(-1.5deg); } 40% { transform: translateX(6px) rotate(1.5deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes kutuya-dus { 0% { transform: translate(-50%, -190px) rotate(-14deg); opacity: 0; } 25% { opacity: 1; } 85% { transform: translate(-50%, 0) rotate(3deg) scale(0.8); opacity: 1; } 100% { transform: translate(-50%, 14px) scale(0.6); opacity: 0; } }
+@keyframes kutu-yerlesti { 0%, 100% { transform: none; } 35% { transform: scale(1.05, 0.93); } 70% { transform: scale(0.98, 1.03); } }
+@keyframes tuy-yaz { 0%, 100% { transform: none; } 25% { transform: translate(7px, -2px) rotate(3deg); } 50% { transform: translate(13px, 1px); } 75% { transform: translate(5px, 3px) rotate(-3deg); } }
+.kutu-kilitli { animation: kutu-kilitli 0.45s ease-in-out; }
+.kutuya-dus { pointer-events: none; z-index: 1; animation: kutuya-dus 1.1s 0.5s ease-in both; }
+.kutu-yerlesti { transform-origin: bottom; animation: kutu-yerlesti 0.45s 1.5s ease-out; }
+.tuy-kalem { animation: tuy-yaz 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kutu-kapagi, .kutu-zarf, .kutu-muhru, .kutu-isik, .kutu-kilitli, .kutu-yerlesti, .tuy-kalem { transition: none; animation: none !important; }
+  .kutuya-dus { display: none; }
+}
