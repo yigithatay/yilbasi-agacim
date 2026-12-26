@@ -1,8 +1,9 @@
-// Vision board: hayal kartları ve yeni hayal ekleme.
+// Ana ekran: vision board kolajı, ağaç, hayal kartları ve yeni hayal ekleme.
 import { useEffect, useState } from 'react'
 import { KATEGORILER } from '../data/ornekVeri'
 import { durum, fotografKontrol, hayalEkle, hayalleriGetir, hayalSil, ilerleme } from '../lib/hayaller'
 import { Fotograf, Hata, IlerlemeCubugu, KATEGORI_SIMGE, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
+import HayalKolaji from '../bilesenler/HayalKolaji'
 import YilbasiAgaci from '../bilesenler/YilbasiAgaci'
 
 export default function VisionBoard({ git }) {
@@ -20,6 +21,15 @@ export default function VisionBoard({ git }) {
   useEffect(() => {
     yukle()
   }, [])
+
+  // Kolajdan bir adım işaretlenince kartlar ve ağaç da güncellensin
+  function adimDegisti(goalId, adim) {
+    setHayaller((h) =>
+      h.map((g) =>
+        g.id === goalId ? { ...g, steps: g.steps.map((s) => (s.id === adim.id ? { ...s, ...adim } : s)) } : g,
+      ),
+    )
+  }
 
   if (hata) return <div className="pt-8"><Hata mesaj={hata} /></div>
   if (!hayaller) return <Yukleniyor />
@@ -53,6 +63,8 @@ export default function VisionBoard({ git }) {
           }}
         />
       )}
+
+      {hayaller.length > 0 && <HayalKolaji hayaller={hayaller} git={git} adimDegisti={adimDegisti} />}
 
       <YilbasiAgaci hayaller={hayaller} />
 

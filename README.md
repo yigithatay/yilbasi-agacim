@@ -14,6 +14,7 @@ Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.
 ## Neler yapıyor?
 
 - **Hayal panosu:** Hayaller fotoğraf ve kategoriyle eklenir (spor, eğitim, para, seyahat).
+- **Vision board:** Hayallerin fotoğrafları tek kolajda toplanır. Bir resme dokununca o hayalin ilerlemesi ve bugünün görevleri açılır, görev oradan da işaretlenir. Kolaj telefona duvar kâğıdı ya da Instagram story boyutunda indirilir.
 - **Sana özel yol:** 6 soruya verilen cevaplara göre 3 yol hazırlanır. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Yapay zekâ kullanılmaz, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
 - **Yılbaşı ağacı:** Tamamlanan her hayal ağaca bir süs takar (12 yer var), ilkinde tepedeki yıldız da yanar. Gerçek fotoğrafı eklenen hayalin süsü o fotoğrafa dönüşür; dokununca hayal ve gerçek yan yana açılır.
 - **Seri:** Her gün uğradıkça seri uzar. Ara verilirse uygulama bunu söyler.
@@ -70,7 +71,7 @@ Sonrasında `main`'e giden her değişiklik kendiliğinden yayınlanır.
 | Yol | İçerik |
 | --- | --- |
 | `src/ekranlar/` | Hayal panosu, sorular, yol haritası, yıl sonu, profil |
-| `src/bilesenler/` | Üst menü, yılbaşı ağacı, seri sayacı, demo modu ve ortak parçalar |
+| `src/bilesenler/` | Üst menü, vision board kolajı, yılbaşı ağacı, seri sayacı, demo modu ve ortak parçalar |
 | `src/giris/` | Kayıt, giriş, çıkış |
 | `src/lib/` | Veri işlemleri, adım üretici, seri hesabı, tarih, fotoğraf hazırlama |
 | `src/data/` | Sorular, yollar ve örnek veri |
