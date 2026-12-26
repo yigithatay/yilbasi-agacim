@@ -6,10 +6,11 @@
 // e.detail = { adim, goal, bitenSayisi, hedefBitti }
 import { useEffect, useState } from 'react'
 import SORULAR from '../data/sorular.json'
-import { adimIsaretle, asilAdimlar, gecikti, hayalGetir, ilerleme, kutuDurumu } from '../lib/hayaller'
+import { adimGuncelle, adimIsaretle, asilAdimlar, gecikti, hayalGetir, ilerleme, kutuDurumu } from '../lib/hayaller'
+import AdimDuzenle from '../bilesenler/AdimDuzenle'
 import SurprizKutusu from '../bilesenler/SurprizKutusu'
 import { ozelYolBaslik } from '../lib/hayalBul'
-import { guzelTarih } from '../lib/tarih'
+import { gunEkle, guzelTarih, isoGun } from '../lib/tarih'
 import { Fotograf, GeriButonu, Hata, IlerlemeCubugu, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
 export default function YolHaritasi({ goalId, git }) {
@@ -17,6 +18,7 @@ export default function YolHaritasi({ goalId, git }) {
   const [hata, setHata] = useState(null)
   const [isleniyor, setIsleniyor] = useState(null) // id'si işlenen adım
   const [kutlama, setKutlama] = useState(null)
+  const [duzenlenen, setDuzenlenen] = useState(null) // düzenleme formu açık adımın id'si
 
   useEffect(() => {
     hayalGetir(goalId).then(setGoal).catch((e) => setHata(e.message))
@@ -34,6 +36,21 @@ export default function YolHaritasi({ goalId, git }) {
   const siradaki = asil.find((s) => !s.done_at)
   const hepsiBitti = toplam > 0 && biten === toplam
 
+  const adimYerine = (yeni) => setGoal((g) => ({ ...g, steps: g.steps.map((s) => (s.id === yeni.id ? { ...s, ...yeni } : s)) }))
+
+  // Geciken adımı bugünden bir hafta sonraya alır
+  async function ertele(adim) {
+    setIsleniyor(adim.id)
+    setHata(null)
+    try {
+      adimYerine(await adimGuncelle(adim, { due_date: gunEkle(isoGun(), 7) }))
+    } catch (e) {
+      setHata(e.message)
+    } finally {
+      setIsleniyor(null)
+    }
+  }
+
   async function isaretle(adim, bitti) {
     setIsleniyor(adim.id)
     setHata(null)
@@ -46,14 +63,13 @@ export default function YolHaritasi({ goalId, git }) {
         const asilYeni = asilAdimlar(g)
         const bitenSayisi = asilYeni.filter((s) => s.done_at).length
         const hedefBitti = !adim.is_surprise && bitenSayisi === asilYeni.length
-        setKutlama(
+        // Hayal tamamlanınca bu yazının yerine ağaçlı kutlama açılır (SusKutlama)
+        if (!hedefBitti) setKutlama(
           adim.is_surprise
             ? 'Sürpriz görev tamam! 🎁'
-            : hedefBitti
-              ? 'Hayalin tamamlandı! Ağacına bir süs takıldı ⭐'
-              : kutuDurumu(g).hazir
-                ? 'Hediye kutun açılmaya hazır! 🎁'
-                : 'Adım tamam! Yeni süsüne bir adım daha yaklaştın 🎄',
+            : kutuDurumu(g).hazir
+              ? 'Hediye kutun açılmaya hazır! 🎁'
+              : 'Adım tamam! Yeni süsüne bir adım daha yaklaştın 🎄',
         )
         setTimeout(() => setKutlama(null), 2500)
         window.dispatchEvent(new CustomEvent('adim-tamamlandi', { detail: { adim: yeni, goal: g, bitenSayisi, hedefBitti } }))
@@ -139,6 +155,16 @@ export default function YolHaritasi({ goalId, git }) {
                 }`}
                 aria-hidden
               />
+              {duzenlenen === adim.id ? (
+                <AdimDuzenle
+                  adim={adim}
+                  kapat={() => setDuzenlenen(null)}
+                  kaydedildi={(yeni) => {
+                    adimYerine(yeni)
+                    setDuzenlenen(null)
+                  }}
+                />
+              ) : (
               <div
                 className={`flex items-center gap-3 rounded-xl p-4 ${
                   bitti ? 'bg-white/10 text-emerald-100' : 'bg-white text-slate-900 shadow-lg'
@@ -153,6 +179,14 @@ export default function YolHaritasi({ goalId, git }) {
                     {adim.is_surprise && <span aria-label="Sürpriz görev">🎁 </span>}
                     {adim.title}
                   </p>
+                  {!bitti && (
+                    <p className="-mb-1 -ml-2 mt-1 text-xs font-semibold text-emerald-900">
+                      <button type="button" onClick={() => setDuzenlenen(adim.id)} aria-label={`${adim.step_order}. adımı düzenle`} className="rounded-lg px-2 py-1.5 hover:bg-slate-100">✏️ Düzenle</button>
+                      {gec && (
+                        <button type="button" disabled={isleniyor === adim.id} onClick={() => ertele(adim)} className="rounded-lg px-2 py-1.5 hover:bg-slate-100 disabled:opacity-60">📅 Haftaya ertele</button>
+                      )}
+                    </p>
+                  )}
                 </div>
                 {bitti ? (
                   <button
@@ -177,6 +211,7 @@ export default function YolHaritasi({ goalId, git }) {
                   </button>
                 )}
               </div>
+              )}
             </li>
           )
         })}

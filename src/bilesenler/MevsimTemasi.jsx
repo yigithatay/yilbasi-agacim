@@ -37,7 +37,7 @@ function Parcaciklar({ tur }) {
   return liste.map((p, i) => (
     <span
       key={i}
-      className={`absolute ${ayar.sinif} ${ayar.renk}`}
+      className={`absolute ${ayar.sinif} ${ayar.renk} ${i % 3 ? 'max-sm:hidden' : ''}`} // telefonda üçte biri: yazılar okunsun
       style={{
         left: `${p.sol}%`,
         fontSize: `${p.boy}rem`,
@@ -207,10 +207,10 @@ function KenarSusleri({ tema }) {
   if (tema === 'yilbasi' || tema === 'kis') {
     return (
       <>
-        <div className="absolute bottom-2 left-1 h-32 w-24 sm:left-4 sm:h-48 sm:w-36"><KardanAdam /></div>
+        <div className="absolute bottom-2 left-4 h-48 w-36 max-sm:hidden"><KardanAdam /></div>
         {tema === 'yilbasi' && (
           <>
-            <div className="absolute bottom-1 right-1 h-24 w-28 sm:right-4 sm:h-36 sm:w-40"><Hediyeler /></div>
+            <div className="absolute bottom-1 right-4 h-36 w-40 max-sm:hidden"><Hediyeler /></div>
             <div className="absolute left-0 top-14 hidden h-24 w-28 lg:block xl:h-32 xl:w-40"><AsiliToplar /></div>
             <div className="absolute right-0 top-14 hidden h-24 w-28 lg:block xl:h-32 xl:w-40"><AsiliToplar sag /></div>
           </>
@@ -235,7 +235,7 @@ function AmpulSirasi({ adet, yon }) {
   const dikey = yon === 'sol' || yon === 'sag'
   const don = { ust: 0, sag: 90, alt: 180, sol: 270 }[yon]
   return (
-    <div className={`absolute flex ${dikey ? 'inset-y-6 flex-col' : 'inset-x-6'} justify-around ${
+    <div className={`absolute flex ${dikey ? 'inset-y-6 flex-col max-sm:hidden' : 'inset-x-6'} justify-around ${
       { ust: 'top-0', alt: 'bottom-0', sol: 'left-0', sag: 'right-0' }[yon]
     }`}>
       {Array.from({ length: adet }, (_, i) => (

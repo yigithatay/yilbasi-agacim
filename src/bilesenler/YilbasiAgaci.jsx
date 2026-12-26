@@ -96,20 +96,43 @@ const Kalp = () => (
   </>
 )
 
-// Süs yerleri, dolma sırasıyla. Sıra karışık ki yarım dolu ağaç da dengeli dursun.
+const Eldiven = () => (
+  <>
+    <path d="M-8 -5H6C8 0 9 5 8 9C7 15 -7 15 -9 9C-10 5 -9 0 -8 -5Z" fill="#2563eb" />
+    <path d="M6 1C10 -4 15 -2 13 3C12 6 10 8 7 9Z" fill="#2563eb" />
+    <rect x="-10.5" y="-12" width="18.5" height="8" rx="3.5" fill="#fff" />
+    <path d="M-1 0V9M-5 4.5H3M-4 1.5L2 7.5M2 1.5L-4 7.5" stroke="#dbeafe" strokeWidth="1.4" strokeLinecap="round" />
+  </>
+)
+const KardanAdam = () => (
+  <>
+    <circle cy="6" r="9" fill="#f8fbff" />
+    <circle cy="-6" r="6.5" fill="#f8fbff" />
+    <path d="M-6.5 -11H6.5M-4 -11V-17H4V-11Z" fill="#1f2937" stroke="#1f2937" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M-6 -1.5Q0 2 6 -1.5V1Q0 4.5 -6 1Z" fill="#e5383b" />
+    <circle cx="-2.3" cy="-7" r="1" fill="#1f2937" />
+    <circle cx="2.3" cy="-7" r="1" fill="#1f2937" />
+    <path d="M0 -5.5L5 -4.3L0 -3.5Z" fill="#f97316" />
+    <circle cy="7" r="1.1" fill="#1f2937" />
+    <circle cy="11" r="1.1" fill="#1f2937" />
+  </>
+)
+
+// Süs yerleri, dolma sırasıyla. Yerler karışık ki yarım dolu ağaç da dengeli dursun;
+// süsler de her yeni hayalde farklı bir şey takılsın diye çeşitli.
 const SUSLER = [
-  { x: 118, y: 240, sus: <Top renk="#e5383b" golge="#8d0f1c" /> },
+  { x: 118, y: 240, sus: <Corap /> },
   { x: 214, y: 236, sus: <Baston /> },
-  { x: 160, y: 138, sus: <Yildiz /> },
+  { x: 160, y: 138, sus: <Hediye /> },
   { x: 84, y: 292, sus: <Kurabiye /> },
-  { x: 186, y: 184, sus: <Top renk="#4cc3f0" golge="#0f6a9c" /> },
-  { x: 140, y: 290, sus: <Can /> },
-  { x: 136, y: 196, sus: <CizgiliTop /> },
-  { x: 238, y: 300, sus: <Hediye /> },
-  { x: 170, y: 244, sus: <Top renk="#f6b93b" golge="#b26a00" /> },
+  { x: 186, y: 184, sus: <Can /> },
+  { x: 140, y: 290, sus: <Eldiven /> },
+  { x: 136, y: 196, sus: <Yildiz /> },
+  { x: 238, y: 300, sus: <KardanAdam /> },
+  { x: 170, y: 244, sus: <Kalp /> },
   { x: 190, y: 298, sus: <KarTanesi /> },
-  { x: 112, y: 338, sus: <Corap /> },
-  { x: 208, y: 340, sus: <Kalp /> },
+  { x: 112, y: 338, sus: <CizgiliTop /> },
+  { x: 208, y: 340, sus: <Top renk="#4cc3f0" golge="#0f6a9c" /> },
 ]
 
 // ---- Ağacın gövdesi ----

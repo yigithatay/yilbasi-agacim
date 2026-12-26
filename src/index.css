@@ -282,7 +282,8 @@ body {
 .kutu-hazir .kutu-isik { opacity: 1; animation: ozet-nabiz 2.4s ease-in-out infinite; }
 .kutu-aciliyor .kutu-kapagi { transform: translateY(-34px) rotate(-24deg); }
 .kutu-aciliyor .kutu-zarf { transform: translateY(-48px); }
-.kutu-aciliyor .kutu-muhru { transform: translateY(90px) rotate(50deg); opacity: 0; }
+.kutu-aciliyor .kutu-muhru-sol { transform: translate(-60px, 90px) rotate(-80deg); opacity: 0; }
+.kutu-aciliyor .kutu-muhru-sag { transform: translate(60px, 90px) rotate(80deg); opacity: 0; }
 .kutu-aciliyor .kutu-isik { opacity: 1; }
 @keyframes kutu-kilitli { 0%, 100% { transform: none; } 20% { transform: translateX(-6px) rotate(-1.5deg); } 40% { transform: translateX(6px) rotate(1.5deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @keyframes kutuya-dus { 0% { transform: translate(-50%, -190px) rotate(-14deg); opacity: 0; } 25% { opacity: 1; } 85% { transform: translate(-50%, 0) rotate(3deg) scale(0.8); opacity: 1; } 100% { transform: translate(-50%, 14px) scale(0.6); opacity: 0; } }
@@ -296,3 +297,31 @@ body {
   .kutu-kapagi, .kutu-zarf, .kutu-muhru, .kutu-isik, .kutu-kilitli, .kutu-yerlesti, .tuy-kalem { transition: none; animation: none !important; }
   .kutuya-dus { display: none; }
 }
+
+/* Yılın Özeti'nde kutudan çıkan mektuplar havada hafifçe süzülür */
+@keyframes mektup-suzul { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
+.mektup-suzul { animation: mektup-suzul 3.4s ease-in-out infinite; }
+
+/* Sönen ateş: 0.6 sn yanar, titreyip küçülür, duman çıkar, korlar kalır */
+@keyframes ates-son { 0%, 25% { transform: scale(1); opacity: 1; } 45% { transform: scale(0.75, 0.6); } 58% { transform: scale(0.9, 0.85); } 78% { transform: scale(0.5, 0.35); opacity: 1; } 100% { transform: scale(0.2, 0); opacity: 0; } }
+@keyframes ates-karart { 0%, 25% { opacity: 0.45; } 100% { opacity: 0; } }
+@keyframes ates-duman { 0% { opacity: 0; transform: translateY(24px) scaleY(0.6); } 35% { opacity: 0.65; } 100% { opacity: 0; transform: translateY(-22px) scaleY(1.15); } }
+@keyframes ates-kor { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
+@keyframes ates-tutus { 0% { transform: scale(0.1, 0); opacity: 0; } 55% { transform: scale(1.2, 1.3); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+.ates-alev { transform-box: fill-box; transform-origin: bottom; }
+.ates-duman { opacity: 0; transform-box: fill-box; transform-origin: bottom; }
+.ates-sonuyor .ates-alev { animation: ates-son 2.3s ease-in both; }
+.ates-sonuyor .ates-isik { animation: ates-karart 2.3s ease-in both; }
+.ates-sonuyor .ates-duman { animation: ates-duman 2.8s ease-out infinite backwards; }
+.ates-yandi .ates-alev { animation: ates-tutus 0.6s ease-out both; }
+.ates-kor { animation: ates-kor 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .mektup-suzul, .ates-alev, .ates-isik, .ates-duman, .ates-kor, .ates-alev .ozet-alev { animation: none !important; }
+  .ates-sonuyor .ates-alev, .ates-sonuyor .ates-isik { display: none; }
+  .ates-sonuyor .ates-duman { opacity: 0.4; }
+}
+
+/* Yılın Özeti: gerçekleşen hayaller kart destesinden dağıtılır */
+@keyframes hayal-dagit { 0% { transform: translateY(-260px) rotate(-60deg) scale(0.4); opacity: 0; } 70% { transform: translateY(8px) rotate(calc(var(--aci) * 2)) scale(1.06); opacity: 1; } 100% { transform: rotate(var(--aci)); opacity: 1; } }
+.hayal-dagit { transform: rotate(var(--aci)); animation: hayal-dagit 0.7s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .hayal-dagit { animation: none; } }
