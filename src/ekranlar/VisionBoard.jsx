@@ -70,6 +70,8 @@ export default function VisionBoard({ git, mektupAtildi }) {
         />
       )}
 
+      <YilbasiAgaci hayaller={hayaller} />
+
       {ozetZamani(bugun) && ozetVar(hayaller) && (
         <button
           type="button"
@@ -86,8 +88,6 @@ export default function VisionBoard({ git, mektupAtildi }) {
       )}
 
       {hayaller.length > 0 && <HayalKolaji hayaller={hayaller} git={git} adimDegisti={adimDegisti} />}
-
-      <YilbasiAgaci hayaller={hayaller} />
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {hayaller.map((g) => (

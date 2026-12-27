@@ -3,6 +3,7 @@ import { Suspense, lazy, useState } from 'react'
 import ProfilAlanlari from '../bilesenler/ProfilAlanlari'
 import { GeriButonu, Hata, Yukleniyor } from '../bilesenler/ortak'
 import { ORNEK_MOD } from '../lib/hayaller'
+import AydinlatmaDugmesi from '../giris/Aydinlatma'
 import { BOS_PROFIL, profilKaydet, useProfil } from '../lib/profil'
 
 // lazy: örnek modda supabase.js yüklenmesin diye (bkz. main.jsx)
@@ -45,6 +46,9 @@ export default function Profil({ git }) {
           <IkiFaktorAyari />
         </Suspense>
       )}
+      <p className="mt-6 text-center">
+        <AydinlatmaDugmesi className="rounded-lg bg-emerald-950/80 px-4 py-2 text-sm font-medium text-white underline" />
+      </p>
     </section>
   )
 }

@@ -408,3 +408,22 @@ body {
   .balon-belir, .geyik-goz, .geyik-kulak, .burun-oyunu *, .hediye-oyunu * { animation: none !important; }
   .geyik-bak { animation: none; transform: translate(-62px, 6px) rotate(-10deg); }
 }
+
+/* Advent takvimi: bugünün kapağı parlar, dokununca büyüyüp öne gelir ve menteşesinden açılır */
+@keyframes advent-parla { 0%, 100% { transform: none; box-shadow: 0 0 0 3px #ffe08a, 0 0 10px 3px #ffe08a88; } 50% { transform: scale(1.12); box-shadow: 0 0 0 3px #ffe08a, 0 0 26px 10px #ffe08acc; } }
+@keyframes advent-titre { 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); } }
+@keyframes advent-cik { from { transform: scale(0.15) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.advent-duvar { background: #6b1a1d; border: 8px solid #8a2327; border-top: 0; outline: 2px solid #f2c14e; outline-offset: -6px; }
+.advent-govde { grid-auto-flow: dense; }
+.advent-bugun { animation: advent-parla 1.5s ease-in-out infinite; }
+.advent-titre { animation: advent-titre 0.35s; }
+.advent-kutu { perspective: 1000px; animation: advent-cik 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.advent-kapak { transform-origin: left; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+.advent-acik .advent-kapak { transform: rotateY(-128deg); }
+.advent-on, .advent-arka { backface-visibility: hidden; }
+.advent-arka { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .advent-bugun, .advent-titre, .advent-kutu { animation: none; }
+  .advent-bugun { box-shadow: 0 0 0 4px #ffe08a; }
+  .advent-kapak { transition: none; }
+}

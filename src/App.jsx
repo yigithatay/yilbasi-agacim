@@ -8,9 +8,11 @@ import YilOzeti from './ekranlar/YilOzeti'
 import Mektuplar, { MektupYaz } from './ekranlar/Mektuplar'
 import Profil from './ekranlar/Profil'
 import UstMenu from './bilesenler/UstMenu'
+import AdventTakvimi from './bilesenler/AdventTakvimi'
 import SusKutlama from './bilesenler/SusKutlama'
 import DemoModu from './bilesenler/DemoModu'
 import { useBugun } from './lib/tarih'
+import { useTakvim } from './lib/takvim'
 import { temaAdi } from './lib/mevsim'
 import MevsimTemasi, { IsikCercevesi, MotivasyonSozu, YeniYilSayaci } from './bilesenler/MevsimTemasi'
 
@@ -19,6 +21,7 @@ export default function App() {
   const tema = temaAdi(bugun) // tarihe göre mevsim teması (demo modunda da değişir)
   // { ad: 'board' } | { ad: 'sorular', goalId } | { ad: 'yol', goalId } | { ad: 'yilsonu', goalId } | { ad: 'profil' } | { ad: 'ozet' } | { ad: 'mektuplar' } | { ad: 'mektupyaz' }
   const [ekran, setEkran] = useState({ ad: 'board' })
+  const takvim = useTakvim(bugun)
   const git = (ad, goalId) => {
     setEkran({ ad, goalId })
     window.scrollTo(0, 0)
@@ -27,7 +30,7 @@ export default function App() {
   return (
     <div data-tema={tema} className="relative isolate min-h-dvh text-white">
       <MevsimTemasi tema={tema} bugun={bugun} />
-      <UstMenu anaSayfa={() => git('board')} profilAc={() => git('profil')} profilde={ekran.ad === 'profil'} />
+      <UstMenu anaSayfa={() => git('board')} profilAc={() => git('profil')} profilde={ekran.ad === 'profil'} takvimAc={takvim.goster} yeniKapak={takvim.yeniKapak} />
       {tema === 'yilbasi' && <YeniYilSayaci bugun={bugun} />}
       <MotivasyonSozu tema={tema} />
       {/* Kenar boşlukları tıklamayı geçirir ki arkadaki süslere basılabilsin; ekranların kendisi normal tıklanır */}
@@ -43,6 +46,9 @@ export default function App() {
       </main>
       <DemoModu />
       <SusKutlama git={git} />
+      {takvim.acik && (
+        <AdventTakvimi bugun={bugun} hayal={takvim.hayal} acilan={takvim.acilan} kapakAc={takvim.kapakAc} kapat={takvim.kapat} />
+      )}
       {tema === 'yilbasi' && <IsikCercevesi />}
     </div>
   )

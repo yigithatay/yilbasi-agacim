@@ -3,6 +3,11 @@ import { useEffect, useState } from 'react'
 import ProfilAlanlari from '../bilesenler/ProfilAlanlari'
 import { BOS_PROFIL } from '../lib/profil'
 import { baglantiHatasi, girisYap, kayitOl, sifirlamaIste } from './oturum'
+import MevsimTemasi from '../bilesenler/MevsimTemasi'
+import { temaAdi } from '../lib/mevsim'
+import { useBugun } from '../lib/tarih'
+import AydinlatmaDugmesi from './Aydinlatma'
+import Tanitim from './Tanitim'
 import { Kart, Mesaj, SifreKurallari } from './ortak'
 import { sifreUygun } from './sifre'
 import { ANA_DUGME, GIRDI, LINK_DUGME } from './stil'
@@ -13,8 +18,20 @@ const METIN = {
   unuttum: { aciklama: 'E-postanı yaz, sana şifreni yenileyeceğin bir bağlantı gönderelim.', dugme: 'Bağlantı gönder' },
 }
 
+// Mevsim manzarası giriş ekranlarının da arkasında dursun
 export default function GirisEkrani() {
-  const [mod, setMod] = useState('giris') // 'giris' | 'kayit' | 'unuttum'
+  const bugun = useBugun()
+  return (
+    <div className="relative isolate min-h-dvh">
+      <MevsimTemasi tema={temaAdi(bugun)} bugun={bugun} />
+      <GirisAkisi />
+    </div>
+  )
+}
+
+function GirisAkisi() {
+  // Bozuk bir e-posta bağlantısıyla gelen, hatayı görsün diye doğrudan girişe düşer
+  const [mod, setMod] = useState(baglantiHatasi ? 'giris' : 'tanitim') // 'tanitim' | 'giris' | 'kayit' | 'unuttum'
   const [email, setEmail] = useState('')
   const [sifre, setSifre] = useState('')
   const [profil, setProfil] = useState(BOS_PROFIL)
@@ -32,6 +49,7 @@ export default function GirisEkrani() {
     setMod(yeniMod)
     setMesaj(null)
     setGonderildi(false)
+    window.scrollTo(0, 0)
   }
 
   async function gonder(e) {
@@ -50,6 +68,8 @@ export default function GirisEkrani() {
     setMesaj(hata)
     setBekliyor(false)
   }
+
+  if (mod === 'tanitim') return <Tanitim gec={gec} />
 
   if (gonderildi) {
     return (
@@ -98,6 +118,7 @@ export default function GirisEkrani() {
           </label>
         )}
         {yeniHesap && <SifreKurallari sifre={sifre} />}
+        {yeniHesap && <AydinlatmaDugmesi className="text-sm font-medium text-emerald-800 underline" />}
 
         <Mesaj>{mesaj}</Mesaj>
 
@@ -114,6 +135,9 @@ export default function GirisEkrani() {
         )}
         <button type="button" onClick={() => gec(mod === 'giris' ? 'kayit' : 'giris')} className={LINK_DUGME}>
           {{ giris: 'Hesabın yok mu? Hesap aç', kayit: 'Hesabın var mı? Giriş yap', unuttum: 'Giriş ekranına dön' }[mod]}
+        </button>
+        <button type="button" onClick={() => gec('tanitim')} className={LINK_DUGME}>
+          ← Tanıtım sayfasına dön
         </button>
       </div>
     </Kart>
