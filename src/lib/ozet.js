@@ -121,7 +121,7 @@ export async function ozetResmi({ svg, yil, isim, ozet }) {
   })
   k.fillStyle = '#ffffff'
   k.font = `700 46px ${YAZI}`
-  k.fillText('🎄 Yılbaşı Ağacım', 540, 1780)
+  k.fillText('🎄 Wishmas', 540, 1780)
 
   const dosya = await new Promise((bitti) => tuval.toBlob(bitti, 'image/png'))
   if (!dosya) throw new Error('Resim hazırlanamadı. Tekrar dene.')

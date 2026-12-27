@@ -1,4 +1,4 @@
-# 🎄 Yılbaşı Ağacım
+# 🎄 Wishmas
 
 Yeni yıl hayalini ekle, birkaç soruyu cevapla, sana uygun yolu seç ve hayalini küçük adımlarla gerçekleştir.
 Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.

@@ -21,7 +21,7 @@ export default function KodEkrani() {
   }
 
   return (
-    <Kart baslik="Doğrulama kodu" aciklama="Telefonundaki doğrulama uygulamasında Yılbaşı Ağacım için görünen kodu yaz.">
+    <Kart baslik="Doğrulama kodu" aciklama="Telefonundaki doğrulama uygulamasında bu hesap için görünen kodu yaz.">
       <form onSubmit={gonder} className="mt-6 space-y-4">
         <KodAlani kod={kod} setKod={setKod} />
         <Mesaj>{mesaj}</Mesaj>

@@ -1,4 +1,4 @@
--- Yılbaşı Ağacım: gelecekteki kendine mektuplar.
+-- Wishmas: gelecekteki kendine mektuplar.
 -- 01, 03 ve 04'ten sonra, SQL Editor'e yapıştırıp Run'a bas. Tekrar çalıştırmak veri silmez.
 
 create table if not exists public.letters (

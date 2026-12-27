@@ -24,7 +24,7 @@ export default function AydinlatmaDugmesi({ className }) {
             {/* İlk odak buraya gelir, yoksa pencere en alttaki düğmeye kaymış açılır */}
             <button type="button" onClick={() => setAcik(false)} aria-label="Kapat" className="float-right -mr-2 -mt-2 rounded-lg px-3 py-1.5 text-lg hover:bg-slate-100">✕</button>
             <h2 id="aydinlatma-baslik" className="text-xl font-bold">Aydınlatma metni</h2>
-            <p className="mt-2 text-sm">Yılbaşı Ağacım, bir yarışma için hazırlanmış öğrenci projesidir.</p>
+            <p className="mt-2 text-sm">Wishmas, bir yarışma için hazırlanmış öğrenci projesidir.</p>
             {BOLUMLER.map(([baslik, metin]) => (
               <section key={baslik} className="mt-4 text-sm">
                 <h3 className="font-bold">{baslik}</h3>
