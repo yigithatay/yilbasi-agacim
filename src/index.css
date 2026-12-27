@@ -427,3 +427,21 @@ body {
   .advent-bugun { box-shadow: 0 0 0 4px #ffe08a; }
   .advent-kapak { transition: none; }
 }
+
+/* Minik Noel Babalar: nefes alır, başını sallar, göz kırpar, el sallar; üstüne gelince yaylanıp zıplar */
+@keyframes noel-nefes { 50% { transform: scale(1.025, 0.98); } }
+@keyframes noel-bas { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes noel-goz { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(0.08); } }
+@keyframes noel-el { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(18deg); } }
+@keyframes noel-zipla { 20% { transform: translateY(4px) scale(1.06, 0.92); } 50% { transform: translateY(-20px) scale(0.96, 1.05); } 80% { transform: scale(1.04, 0.95); } }
+.noel-govde, .noel-bas, .noel-goz, .noel-el, .noel-zipla { transform-box: fill-box; }
+.noel-govde { transform-origin: 50% 100%; animation: noel-nefes 2.6s ease-in-out infinite; }
+.noel-bas { transform-origin: 50% 90%; animation: noel-bas 3.2s ease-in-out infinite; }
+.noel-goz { transform-origin: center; animation: noel-goz 4.2s linear infinite; }
+.noel-el { transform-origin: 10% 100%; animation: noel-el 0.9s ease-in-out infinite; }
+.noel-zipla { transform-origin: 50% 100%; }
+.noel-link:focus-visible .noel-zipla { animation: noel-zipla 0.7s ease-out; }
+@media (hover: hover) { .noel-link:hover .noel-zipla { animation: noel-zipla 0.7s ease-out; } }
+@media (prefers-reduced-motion: reduce) {
+  .noel-govde, .noel-bas, .noel-goz, .noel-el, .noel-link .noel-zipla { animation: none !important; }
+}

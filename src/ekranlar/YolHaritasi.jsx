@@ -10,6 +10,7 @@ import { adimGuncelle, adimIsaretle, asilAdimlar, gecikti, hayalGetir, ilerleme,
 import AdimDuzenle from '../bilesenler/AdimDuzenle'
 import SurprizKutusu from '../bilesenler/SurprizKutusu'
 import { ozelYolBaslik } from '../lib/hayalBul'
+import { YAPAY_ZEKA_BASLIK, YAPAY_ZEKA_YOLU } from '../lib/yapayZekaYolu'
 import { gunEkle, guzelTarih, isoGun } from '../lib/tarih'
 import { Fotograf, GeriButonu, Hata, IlerlemeCubugu, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
@@ -29,6 +30,7 @@ export default function YolHaritasi({ goalId, git }) {
 
   const yolAdi =
     SORULAR.kategoriler[goal.category]?.yollar.find((y) => y.id === goal.chosen_option)?.baslik ??
+    (goal.chosen_option === YAPAY_ZEKA_YOLU ? YAPAY_ZEKA_BASLIK : null) ??
     ozelYolBaslik(goal.chosen_option)
   const { biten, toplam, yuzde } = ilerleme(goal)
   const asil = asilAdimlar(goal)

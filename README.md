@@ -19,7 +19,8 @@ Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.
 
 - **Hayal panosu:** Hayaller fotoğraf ve kategoriyle eklenir (spor, eğitim, para, seyahat).
 - **Vision board:** Hayallerin fotoğrafları tek kolajda toplanır. Bir resme dokununca o hayalin ilerlemesi ve bugünün görevleri açılır, görev oradan da işaretlenir. Kolaj telefona duvar kâğıdı ya da Instagram story boyutunda indirilir.
-- **Sana özel yol:** 6 soruya verilen cevaplara göre 3-4 yol hazırlanır, tanınan hayallere özel bir yol da eklenir. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Adımların yazısı ve tarihi değiştirilebilir, geciken adım bir hafta ertelenebilir. Yapay zekâ kullanılmaz, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
+- **Sana özel yol:** 6 soruya verilen cevaplara göre 3-4 yol hazırlanır, tanınan hayallere özel bir yol da eklenir. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Adımların yazısı ve tarihi değiştirilebilir, geciken adım bir hafta ertelenebilir. Bu yollar yapay zekâsız hazırlanır, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
+- **Kendi yapay zekânla hazırla (isteğe bağlı):** Uygulama hayalden ve cevaplardan hazır bir metin oluşturur. Kullanıcı bunu kendi kullandığı yapay zekâya sorar, cevabı geri yapıştırır, uygulama onu tarihli adımlara çevirir. Uygulama hiçbir yapay zekâ servisine bağlanmaz, API anahtarı yoktur.
 - **Yılbaşı ağacı:** Tamamlanan her hayal ağaca bir süs takar (12 yer var), ilkinde tepedeki yıldız da yanar. Gerçek fotoğrafı eklenen hayalin süsü o fotoğrafa dönüşür; dokununca hayal ve gerçek yan yana açılır.
 - **Süs kutlaması:** Hayalin son adımı bitince ağaç tam ekran gelir, yeni süs uçup yerine takılır.
 - **Seri:** Her gün uğradıkça seri uzar. Ara verilirse serinin ateşi söner, uygulama kullanıcının kendi “Neden önemli?” cevabını hatırlatır.

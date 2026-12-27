@@ -5,7 +5,9 @@ import SORULAR from '../data/sorular.json'
 import { hayalGetir, yolSec } from '../lib/hayaller'
 import { adimlariUret } from '../lib/adimUretici'
 import { hassasMi, ozelYol } from '../lib/hayalBul'
+import { YAPAY_ZEKA_YOLU } from '../lib/yapayZekaYolu'
 import { gunEkle, guzelTarih, isoGun } from '../lib/tarih'
+import YapayZekaKarti from '../bilesenler/YapayZekaKarti'
 import { GeriButonu, Hata, KategoriEtiketi, Yukleniyor } from '../bilesenler/ortak'
 
 export default function SoruSihirbazi({ goalId, git }) {
@@ -51,7 +53,7 @@ export default function SoruSihirbazi({ goalId, git }) {
       </ol>
 
       {yolSecimi ? (
-        <YolSecimi goal={goal} cevaplar={cevaplar} yollar={yollar} geri={() => setSira(sira - 1)} git={git} />
+        <YolSecimi goal={goal} cevaplar={cevaplar} sorular={sorular} yollar={yollar} geri={() => setSira(sira - 1)} git={git} />
       ) : (
         <SoruKarti
           key={sorular[sira].anahtar}
@@ -259,14 +261,16 @@ function uygunMu(yol, cevaplar) {
   return Object.entries(yol.uygunsa).every(([k, d]) => cevaplar[k] === d)
 }
 
-function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
+function YolSecimi({ goal, cevaplar, sorular, yollar, geri, git }) {
   const [secilen, setSecilen] = useState(goal.chosen_option)
+  const [yzAdimlar, setYzAdimlar] = useState(null) // kullanıcının kendi yapay zekâsından gelen adımlar
   const [acik, setAcik] = useState(null) // adımları görünen kart
   const [bekliyor, setBekliyor] = useState(false)
   const [hata, setHata] = useState(null)
 
   // Her yolun adımları cevaplara göre üretilir (süre × haftada kaç gün)
   const uretilen = Object.fromEntries(yollar.map((y) => [y.id, adimlariUret(y.plan, cevaplar)]))
+  if (yzAdimlar) uretilen[YAPAY_ZEKA_YOLU] = yzAdimlar
 
   async function onayla() {
     setBekliyor(true)
@@ -336,6 +340,15 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
             </div>
           )
         })}
+        <YapayZekaKarti
+          goal={goal}
+          sorular={sorular}
+          cevaplar={cevaplar}
+          adimlar={yzAdimlar}
+          setAdimlar={setYzAdimlar}
+          secili={secilen === YAPAY_ZEKA_YOLU}
+          sec={() => setSecilen(YAPAY_ZEKA_YOLU)}
+        />
       </div>
 
       <div className="mt-4"><Hata mesaj={hata} /></div>
@@ -346,7 +359,7 @@ function YolSecimi({ goal, cevaplar, yollar, geri, git }) {
         </button>
         <button
           type="button"
-          disabled={!secilen || bekliyor}
+          disabled={!uretilen[secilen] || bekliyor}
           onClick={onayla}
           className="rounded-xl bg-red-600 px-6 py-3 font-semibold shadow-lg hover:bg-red-700 disabled:opacity-50"
         >
