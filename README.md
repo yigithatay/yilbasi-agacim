@@ -5,20 +5,27 @@ Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.
 
 **Canlı site: https://t-tan-eta.vercel.app**
 
-| Hayallerim | Üç yoldan birini seç |
+| Tanıtım | Hayallerim ve yılbaşı ağacı |
 | --- | --- |
-| ![Hayal kartları](docs/pano.png) | ![Cevaplara göre hazırlanan üç yol](docs/uc-yol.png) |
-| **Yol haritası** | **Hayal ve gerçek** |
-| ![Tarihli küçük adımlar](docs/yol-haritasi.png) | ![Hayal ve gerçek fotoğrafı yan yana](docs/hayal-ve-gercek.png) |
+| ![Tanıtım ekranı](docs/tanitim.png) | ![Süslerle dolan yılbaşı ağacı](docs/pano.png) |
+| **Yolunu seç** | **Yol haritası** |
+| ![Cevaplara göre hazırlanan yollar](docs/uc-yol.png) | ![Tarihli küçük adımlar](docs/yol-haritasi.png) |
+| **Advent takvimi** | **Süs takılıyor** |
+| ![Kapakları hayalin resminden oluşan takvim](docs/advent-takvimi.png) | ![Biten hayalin süsü ağaca takılıyor](docs/sus-kutlama.png) |
+| **Yıl sonunda açılan mektuplar** | **Hayal ve gerçek** |
+| ![Mührü kırılan kutudan çıkan mektuplar](docs/mektuplar.png) | ![Hayal ve gerçek fotoğrafı yan yana](docs/hayal-ve-gercek.png) |
 
 ## Neler yapıyor?
 
 - **Hayal panosu:** Hayaller fotoğraf ve kategoriyle eklenir (spor, eğitim, para, seyahat).
 - **Vision board:** Hayallerin fotoğrafları tek kolajda toplanır. Bir resme dokununca o hayalin ilerlemesi ve bugünün görevleri açılır, görev oradan da işaretlenir. Kolaj telefona duvar kâğıdı ya da Instagram story boyutunda indirilir.
-- **Sana özel yol:** 6 soruya verilen cevaplara göre 3 yol hazırlanır. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Yapay zekâ kullanılmaz, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
+- **Sana özel yol:** 6 soruya verilen cevaplara göre 3-4 yol hazırlanır, tanınan hayallere özel bir yol da eklenir. Hedef tarihe ve haftada ayrılan güne göre tarihli, küçük adımlara bölünür. Adımların yazısı ve tarihi değiştirilebilir, geciken adım bir hafta ertelenebilir. Yapay zekâ kullanılmaz, kurallar `src/data/sorular.json` ve `src/lib/adimUretici.js` içindedir.
 - **Yılbaşı ağacı:** Tamamlanan her hayal ağaca bir süs takar (12 yer var), ilkinde tepedeki yıldız da yanar. Gerçek fotoğrafı eklenen hayalin süsü o fotoğrafa dönüşür; dokununca hayal ve gerçek yan yana açılır.
-- **Seri:** Her gün uğradıkça seri uzar. Ara verilirse uygulama bunu söyler.
+- **Süs kutlaması:** Hayalin son adımı bitince ağaç tam ekran gelir, yeni süs uçup yerine takılır.
+- **Seri:** Her gün uğradıkça seri uzar. Ara verilirse serinin ateşi söner, uygulama kullanıcının kendi “Neden önemli?” cevabını hatırlatır.
 - **Hayal ve gerçek:** Hedef bitince gerçek fotoğraf eklenir, ikisi yan yana görünür.
+- **Mektup kutusu:** Kullanıcı yıl sonundaki kendine istediği kadar mektup yazıp mühürler. Ahşap kutu 31 Aralık'a kadar açılmaz.
+- **Yılın Özeti:** 1 Aralık – 15 Ocak arasında atılan adımlar, en uzun seri, mektuplar, gerçek olan hayaller ve ağaç animasyonlu kartlarla gösterilir. Özet resim olarak paylaşılabilir; resimde yalnızca isim, ağaç ve sayılar vardır.
 - **Profil:** İsim, soyisim, yaş ve iş kayıtta alınır, uygulama içinden değiştirilir.
 - **Sahne sürprizleri:** Bilgisayarda aya, hediyelere ve kardan adama tıklayınca ren geyiği ayın arkasından bakar, hediyeler oynaşır, kardan adam düşen burnunu alıp takar.
 - **Advent takvimi:** Her günün bir kapağı var, içinden günün sözü çıkar. Kapaklar kullanıcının bir hayalinin resminden kesilir, açıldıkça resim aydınlanır. Açılan kapaklar tarayıcıda saklanır.
@@ -45,7 +52,7 @@ Tarayıcıdaki kod herkese açıktır. Bu yüzden korumayı ekranda değil, veri
 **Nasıl denedik?** 25 Aralık 2026'da canlı veritabanında iki ayrı hesap açtık. Ekranı atlayıp doğrudan API'ye istek
 göndererek bir hesaptan ötekinin hayallerini, adımlarını, giriş günlerini ve fotoğraflarını okumayı, değiştirmeyi,
 silmeyi ve onun adına kayıt eklemeyi denedik. Girişsiz istekleri, SVG ve 5 MB üstü dosya yüklemeyi de denedik.
-32 kontrolün hepsi beklediğimiz gibi sonuçlandı. Profil tablosu aynı kurallarla yerel veritabanında denendi.
+32 kontrolün hepsi beklediğimiz gibi sonuçlandı. Profil ve mektup tabloları aynı kurallarla yerel veritabanında denendi.
 
 ## Çalıştırma
 
@@ -65,18 +72,25 @@ npm run build    # canlı sürüm (dist/)
 
 ### Vercel'e yayın
 
-GitHub reposunu Vercel'de içe aktar, `VITE_SUPABASE_URL` ve `VITE_SUPABASE_PUBLISHABLE_KEY` değişkenlerini ekle, *Deploy*'a bas.
-Sonrasında `main`'e giden her değişiklik kendiliğinden yayınlanır.
+Yayın elle yapılır: `main`'e giren değişiklik, aşağıdaki komut çalıştırılana kadar canlı siteye geçmez.
+
+```bash
+git checkout main
+git pull
+npx vercel --prod
+```
+
+İlk kurulumda Vercel projesine `VITE_SUPABASE_URL` ve `VITE_SUPABASE_PUBLISHABLE_KEY` değişkenleri eklenir.
 
 ## Klasörler
 
 | Yol | İçerik |
 | --- | --- |
-| `src/ekranlar/` | Hayal panosu, sorular, yol haritası, yıl sonu, profil |
-| `src/bilesenler/` | Üst menü, vision board kolajı, yılbaşı ağacı, seri sayacı, demo modu ve ortak parçalar |
-| `src/giris/` | Kayıt, giriş, çıkış |
+| `src/ekranlar/` | Hayal panosu, sorular, yol haritası, mektuplar, yılın özeti, yıl sonu, profil |
+| `src/bilesenler/` | Üst menü, vision board kolajı, yılbaşı ağacı, advent takvimi, mektup kutusu, seri sayacı, demo modu ve ortak parçalar |
+| `src/giris/` | Tanıtım, aydınlatma metni, kayıt, giriş, çıkış |
 | `src/lib/` | Veri işlemleri, adım üretici, seri hesabı, tarih, fotoğraf hazırlama |
-| `src/data/` | Sorular, yollar ve örnek veri |
+| `src/data/` | Sorular, yollar, hayal türleri, takvim sözleri ve örnek veri |
 | `supabase/` | Tablolar, güvenlik kuralları, fotoğraf deposu |
 
 ## Geliştirirken
