@@ -1,4 +1,4 @@
--- Yılbaşı Ağacım: iki faktörlü doğrulamayı veritabanında da zorunlu tutar.
+-- Wishmas: iki faktörlü doğrulamayı veritabanında da zorunlu tutar.
 -- 01 ve 03'ten sonra, SQL Editor'e yapıştırıp Run'a bas. Tekrar çalıştırmak veri silmez.
 --
 -- Neden gerekli: koddan önce de geçerli bir oturum açılıyor. Kod ekranı yalnızca görüntüyü

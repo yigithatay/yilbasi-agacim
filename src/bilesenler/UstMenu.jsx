@@ -12,7 +12,7 @@ export default function UstMenu({ anaSayfa, profilAc, profilde, takvimAc, yeniKa
     <header className="sticky top-0 z-10 border-b border-white/10 bg-black/35 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-1 px-3 py-3 sm:gap-3 sm:px-4">
         <button type="button" onClick={anaSayfa} className="flex items-center gap-1.5 whitespace-nowrap text-base font-bold sm:gap-2 sm:text-lg">
-          <span aria-hidden>🎄</span> Yılbaşı Ağacım
+          <span aria-hidden>🎄</span> Wishmas
         </button>
         <div className="flex items-center gap-0.5 sm:gap-3">
           <StreakSayaci />

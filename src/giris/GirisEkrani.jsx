@@ -85,7 +85,7 @@ function GirisAkisi() {
   }
 
   return (
-    <Kart baslik={mod === 'unuttum' ? 'Şifremi unuttum' : 'Yılbaşı Ağacım'} aciklama={METIN[mod].aciklama}>
+    <Kart baslik={mod === 'unuttum' ? 'Şifremi unuttum' : 'Wishmas'} aciklama={METIN[mod].aciklama}>
       <form onSubmit={gonder} className="mt-6 space-y-4">
         {yeniHesap && <ProfilAlanlari deger={profil} degistir={setProfil} />}
 

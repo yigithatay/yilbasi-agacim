@@ -1,4 +1,4 @@
--- Yılbaşı Ağacım: profil tablosu (isim, soyisim, yaş, iş).
+-- Wishmas: profil tablosu (isim, soyisim, yaş, iş).
 -- Supabase panelinde SQL Editor'e yapıştırıp Run'a bas. Tekrar çalıştırmak veri silmez.
 
 create table if not exists public.profiles (

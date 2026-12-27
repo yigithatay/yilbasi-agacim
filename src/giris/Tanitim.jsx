@@ -17,7 +17,7 @@ export default function Tanitim({ gec }) {
     <main className="mx-auto max-w-5xl px-5 py-8 text-white sm:py-12">
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="text-center md:text-left">
-          <p className="font-semibold text-altin">🎄 Yılbaşı Ağacım</p>
+          <p className="font-semibold text-altin">🎄 Wishmas</p>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">Bu yılın hayalleri ağacında süs olsun</h1>
           <p className="mx-auto mt-4 max-w-md text-lg text-emerald-100 md:mx-0">
             Hayalini yaz, küçük adımlara bölelim. Yıl sonunda hayalinle gerçeği yan yana gör.

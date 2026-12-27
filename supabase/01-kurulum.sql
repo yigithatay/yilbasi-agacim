@@ -1,4 +1,4 @@
--- Yılbaşı Ağacım: tablolar, güvenlik kuralları (RLS) ve fotoğraf deposu.
+-- Wishmas: tablolar, güvenlik kuralları (RLS) ve fotoğraf deposu.
 -- Supabase panelinde SQL Editor'e yapıştırıp Run'a bas. Tekrar çalıştırmak veri silmez.
 
 -- 1) TABLOLAR ---------------------------------------------------------------

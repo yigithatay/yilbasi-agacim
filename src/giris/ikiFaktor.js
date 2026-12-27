@@ -17,7 +17,7 @@ export async function kurulumBaslat() {
   for (const f of liste.data.all.filter((f) => f.factor_type === 'totp' && f.status === 'unverified')) {
     await supabase.auth.mfa.unenroll({ factorId: f.id })
   }
-  const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', issuer: 'Yilbasi Agacim' }) // Türkçe harf kare kodu sıklaştırıyor
+  const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', issuer: 'Wishmas' })
   if (error) return { hata: turkceHata(error) }
   return { id: data.id, qr: data.totp.qr_code, anahtar: data.totp.secret, baglanti: data.totp.uri }
 }
