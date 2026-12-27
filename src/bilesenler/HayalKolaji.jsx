@@ -39,7 +39,7 @@ export default function HayalKolaji({ hayaller, git, adimDegisti }) {
   const seciliHayal = hayaller.find((g) => g.id === secili)
 
   return (
-    <div className="mt-8 grid items-center gap-6 rounded-2xl bg-white/10 p-4 sm:p-6 lg:grid-cols-[minmax(0,32rem)_1fr]">
+    <div className="mt-8 grid items-center gap-6 rounded-2xl bg-[#1d4439] p-4 sm:p-6 lg:grid-cols-[minmax(0,32rem)_1fr]">
       <div className="relative w-full overflow-hidden rounded-2xl bg-black/20 shadow-2xl" style={{ aspectRatio: `${PANO.en} / ${PANO.boy}` }}>
         <canvas ref={tuval} aria-hidden className="block h-full w-full" />
         {!kutular && <p className="absolute inset-0 flex items-center justify-center text-emerald-100">Panon hazırlanıyor…</p>}

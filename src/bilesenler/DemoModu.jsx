@@ -37,7 +37,7 @@ export default function DemoModu() {
         type="button"
         onClick={() => setAcik(true)}
         className={`fixed bottom-4 left-4 z-20 rounded-full px-4 py-2 text-sm font-semibold shadow-lg ${
-          demoda ? 'bg-altin text-slate-900' : 'bg-white/15 text-white backdrop-blur hover:bg-white/25'
+          demoda ? 'bg-altin text-slate-900' : 'bg-slate-900 text-white ring-2 ring-altin hover:bg-slate-800'
         }`}
       >
         ⏩ Demo{demoda && `: ${guzelTarih(bugun)}`}

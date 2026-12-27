@@ -3,7 +3,7 @@ import { SIFRE_KURALLARI } from './sifre'
 
 export function Kart({ baslik, aciklama, children }) {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-emerald-950 p-4">
+    <main className="flex min-h-dvh items-center justify-center p-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-slate-900 shadow-xl">
         <h1 className="text-2xl font-bold">{baslik}</h1>
         {aciklama && <p className="mt-1 text-slate-600">{aciklama}</p>}

@@ -21,6 +21,7 @@ Yıl sonunda hayal ettiğin fotoğrafla gerçeği yan yana gör.
 - **Hayal ve gerçek:** Hedef bitince gerçek fotoğraf eklenir, ikisi yan yana görünür.
 - **Profil:** İsim, soyisim, yaş ve iş kayıtta alınır, uygulama içinden değiştirilir.
 - **Sahne sürprizleri:** Bilgisayarda aya, hediyelere ve kardan adama tıklayınca ren geyiği ayın arkasından bakar, hediyeler oynaşır, kardan adam düşen burnunu alıp takar.
+- **Advent takvimi:** Her günün bir kapağı var, içinden günün sözü çıkar. Kapaklar kullanıcının bir hayalinin resminden kesilir, açıldıkça resim aydınlanır. Açılan kapaklar tarayıcıda saklanır.
 - **Demo modu:** Sol alttaki düğme tarihi ileri alır, böylece bir yıl birkaç dakikada gösterilebilir. Atlanan günler seriye kaydedilmez. Demodayken eklenen hayaller ve biten adımlar ise kaydedilir, bu yüzden ayrı bir hesapla deneyin.
 
 ## Teknolojiler

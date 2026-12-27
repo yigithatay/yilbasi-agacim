@@ -193,7 +193,7 @@ export default function YilbasiAgaci({ hayaller, sade = false, fotografsiz = fal
   const takili = new Set(bosYerler.slice(0, Math.max(0, sus - gerceklesen.length)))
 
   return (
-    <div className={sade ? '' : 'kar-ust relative mt-6 flex flex-col items-center gap-2 rounded-2xl bg-white/10 p-4 text-center sm:flex-row sm:gap-10 sm:px-10 sm:text-left'}>
+    <div className={sade ? '' : 'kar-ust relative mt-6 flex flex-col items-center gap-2 rounded-2xl bg-[#1d4439] p-4 text-center sm:flex-row sm:gap-10 sm:px-10 sm:text-left'}>
       <div className={sade ? 'relative w-full' : 'relative w-60 shrink-0 sm:w-72'}>
         <svg
           viewBox="20 -16 280 440"

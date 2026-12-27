@@ -22,7 +22,7 @@ async function sb() {
   return _sb
 }
 
-async function kullaniciId() {
+export async function kullaniciId() {
   const { data } = await (await sb()).auth.getSession()
   const id = data.session?.user?.id
   if (!id) throw new Error('Oturum kapanmış. Tekrar giriş yap.')
